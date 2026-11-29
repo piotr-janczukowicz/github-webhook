@@ -4,41 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookProjectsV2ReopenedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookProjectsV2ReopenedEventBuilder builder = GitHubWebhookProjectsV2ReopenedEventBuilder.builder(
-                        ProjectsV2CatalogFixtures.webhookProjectsV2ReopenedEvent())
-                .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static GitHubWebhookProjectsV2ReopenedEventBuilder valid() {
+        return GitHubWebhookProjectsV2ReopenedEventBuilder.builder(
+                ProjectsV2CatalogFixtures.webhookProjectsV2ReopenedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenProjectsV2Null() {
-        final GitHubWebhookProjectsV2ReopenedEventBuilder builder = GitHubWebhookProjectsV2ReopenedEventBuilder.builder(
-                        ProjectsV2CatalogFixtures.webhookProjectsV2ReopenedEvent())
-                .projectsV2(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectsV2");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("projectsV2", valid().projectsV2(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookProjectsV2ReopenedEventBuilder builder = GitHubWebhookProjectsV2ReopenedEventBuilder.builder(
-                        ProjectsV2CatalogFixtures.webhookProjectsV2ReopenedEvent())
-                .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookProjectsV2ReopenedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

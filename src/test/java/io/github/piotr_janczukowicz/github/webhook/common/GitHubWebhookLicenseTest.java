@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookLicenseTest {
 
-    @Test
-    void constructor_shouldThrow_whenKeyNull() {
-        final GitHubWebhookLicenseBuilder builder = GitHubWebhookLicenseBuilder.builder(
-                        CommonCatalogFixtures.webhookLicense())
-                .key(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("key");
+    private static GitHubWebhookLicenseBuilder valid() {
+        return GitHubWebhookLicenseBuilder.builder(CommonCatalogFixtures.webhookLicense());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookLicenseBuilder builder = GitHubWebhookLicenseBuilder.builder(
-                        CommonCatalogFixtures.webhookLicense())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("key", valid().key(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("spdxId", valid().spdxId(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookLicenseBuilder builder = GitHubWebhookLicenseBuilder.builder(
-                        CommonCatalogFixtures.webhookLicense())
-                .nodeId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookLicenseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSpdxIdNull() {
-        final GitHubWebhookLicenseBuilder builder = GitHubWebhookLicenseBuilder.builder(
-                        CommonCatalogFixtures.webhookLicense())
-                .spdxId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("spdxId");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

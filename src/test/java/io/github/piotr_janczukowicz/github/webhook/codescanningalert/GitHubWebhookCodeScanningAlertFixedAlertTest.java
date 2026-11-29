@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCodeScanningAlertFixedAlertTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookCodeScanningAlertFixedAlertBuilder valid() {
+        return GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
+                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert());
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("rule", valid().rule(null)),
+                Arguments.of("tool", valid().tool(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRuleNull() {
-        final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert())
-                        .rule(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("rule");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenToolNull() {
-        final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert())
-                        .tool(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tool");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookCodeScanningAlertFixedAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -2,7 +2,7 @@
   "analysis_key": "analysis_key",
   "category": "category",
   "classifications": [
-    "classifications"
+    "classification"
   ],
   "commit_sha": "commit_sha",
   "environment": "environment",

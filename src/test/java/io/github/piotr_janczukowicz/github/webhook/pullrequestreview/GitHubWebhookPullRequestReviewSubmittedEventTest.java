@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestReviewSubmittedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestReviewSubmittedEventBuilder builder =
-                GitHubWebhookPullRequestReviewSubmittedEventBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent())
-                        .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static GitHubWebhookPullRequestReviewSubmittedEventBuilder valid() {
+        return GitHubWebhookPullRequestReviewSubmittedEventBuilder.builder(
+                PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestReviewSubmittedEventBuilder builder =
-                GitHubWebhookPullRequestReviewSubmittedEventBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("review", valid().review(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenReviewNull() {
-        final GitHubWebhookPullRequestReviewSubmittedEventBuilder builder =
-                GitHubWebhookPullRequestReviewSubmittedEventBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent())
-                        .review(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestReviewSubmittedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("review");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPullRequestReviewSubmittedEventBuilder builder =
-                GitHubWebhookPullRequestReviewSubmittedEventBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

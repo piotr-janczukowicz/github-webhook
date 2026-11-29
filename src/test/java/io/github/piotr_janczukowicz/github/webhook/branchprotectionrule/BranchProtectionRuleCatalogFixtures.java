@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.branchprotectionrule;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -20,30 +15,30 @@ final class BranchProtectionRuleCatalogFixtures {
                 .adminEnforced(true)
                 .allowDeletionsEnforcementLevel(GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
                 .allowForcePushesEnforcementLevel(GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
-                .authorizedActorNames(List.of("authorized_actor_names"))
+                .authorizedActorNames(List.of("authorized_actor_name"))
                 .authorizedActorsOnly(true)
                 .authorizedDismissalActorsOnly(true)
                 .createProtected(true)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .dismissStaleReviewsOnPush(true)
-                .id(1L)
+                .id(3_000_000_000L)
                 .ignoreApprovalsFromContributors(true)
                 .linearHistoryRequirementEnforcementLevel(
                         GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
-                .lockAllowsForkSync(true)
                 .lockBranchEnforcementLevel(GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
+                .lockAllowsForkSync(true)
                 .mergeQueueEnforcementLevel(GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
                 .name("name")
                 .pullRequestReviewsEnforcementLevel(GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
-                .repositoryId(1L)
+                .repositoryId(3_000_000_000L)
                 .requireCodeOwnerReview(true)
                 .requireLastPushApproval(true)
-                .requiredApprovingReviewCount(1L)
+                .requiredApprovingReviewCount(1)
                 .requiredConversationResolutionLevel(
                         GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
                 .requiredDeploymentsEnforcementLevel(
                         GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
-                .requiredStatusChecks(List.of("required_status_checks"))
+                .requiredStatusChecks(List.of("required_status_check"))
                 .requiredStatusChecksEnforcementLevel(
                         GitHubWebhookBranchProtectionRuleAllowDeletionsEnforcementLevel.OFF)
                 .signatureRequirementEnforcementLevel(
@@ -55,23 +50,23 @@ final class BranchProtectionRuleCatalogFixtures {
 
     static GitHubWebhookBranchProtectionRuleCreatedEvent webhookBranchProtectionRuleCreatedEvent() {
         return GitHubWebhookBranchProtectionRuleCreatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .rule(webhookBranchProtectionRule())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookBranchProtectionRuleDeletedEvent webhookBranchProtectionRuleDeletedEvent() {
         return GitHubWebhookBranchProtectionRuleDeletedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .rule(webhookBranchProtectionRule())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -83,8 +78,8 @@ final class BranchProtectionRuleCatalogFixtures {
                 .authorizedDismissalActorsOnly(webhookBranchProtectionRuleEditedChangesAdminEnforced())
                 .linearHistoryRequirementEnforcementLevel(
                         webhookEditedChangesLinearHistoryRequirementEnforcementLevel())
-                .lockAllowsForkSync(webhookBranchProtectionRuleEditedChangesAdminEnforced())
                 .lockBranchEnforcementLevel(webhookEditedChangesLinearHistoryRequirementEnforcementLevel())
+                .lockAllowsForkSync(webhookBranchProtectionRuleEditedChangesAdminEnforced())
                 .pullRequestReviewsEnforcementLevel(webhookEditedChangesLinearHistoryRequirementEnforcementLevel())
                 .requireLastPushApproval(webhookBranchProtectionRuleEditedChangesAdminEnforced())
                 .requiredStatusChecks(webhookBranchProtectionRuleEditedChangesAuthorizedActorNames())
@@ -109,12 +104,12 @@ final class BranchProtectionRuleCatalogFixtures {
     static GitHubWebhookBranchProtectionRuleEditedEvent webhookBranchProtectionRuleEditedEvent() {
         return GitHubWebhookBranchProtectionRuleEditedEventBuilder.builder()
                 .changes(webhookBranchProtectionRuleEditedChanges())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .rule(webhookBranchProtectionRule())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 

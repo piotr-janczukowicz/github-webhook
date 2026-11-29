@@ -9,12 +9,12 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookGitHubAppPermissionsTest {
 
     @Test
-    void build_shouldCopyTheFixture() {
-        final GitHubWebhookGitHubAppPermissions fixture = CommonCatalogFixtures.webhookGitHubAppPermissions();
+    void constructor_shouldGiveAnEmptyMap_whenAdditionalPropertiesIsNull() {
+        final GitHubWebhookGitHubAppPermissions value = GitHubWebhookGitHubAppPermissionsBuilder.builder(
+                        CommonCatalogFixtures.webhookGitHubAppPermissions())
+                .additionalProperties(null)
+                .build();
 
-        final GitHubWebhookGitHubAppPermissions copy =
-                GitHubWebhookGitHubAppPermissionsBuilder.builder(fixture).build();
-
-        assertThat(copy).isEqualTo(fixture);
+        assertThat(value.additionalProperties()).isEmpty();
     }
 }

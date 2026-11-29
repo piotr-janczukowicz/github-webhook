@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectReopenedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectNull() {
+    void constructor_shouldRefuseNull_whenProjectIsNull() {
         final GitHubWebhookProjectReopenedEventBuilder builder = GitHubWebhookProjectReopenedEventBuilder.builder(
                         ProjectCatalogFixtures.webhookProjectReopenedEvent())
                 .project(null);
@@ -21,7 +21,7 @@ class GitHubWebhookProjectReopenedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookProjectReopenedEventBuilder builder = GitHubWebhookProjectReopenedEventBuilder.builder(
                         ProjectCatalogFixtures.webhookProjectReopenedEvent())
                 .sender(null);

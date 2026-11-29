@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPackageUpdatedPackageRegistryTest {
 
-    @Test
-    void constructor_shouldThrow_whenAboutUrlNull() {
-        final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder =
-                GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry())
-                        .aboutUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("aboutUrl");
+    private static GitHubWebhookPackageUpdatedPackageRegistryBuilder valid() {
+        return GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
+                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder =
-                GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry())
-                        .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("aboutUrl", valid().aboutUrl(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("type", valid().type(null)),
+                Arguments.of("url", valid().url(null)),
+                Arguments.of("vendor", valid().vendor(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder =
-                GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry())
-                        .type(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder =
-                GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenVendorNull() {
-        final GitHubWebhookPackageUpdatedPackageRegistryBuilder builder =
-                GitHubWebhookPackageUpdatedPackageRegistryBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry())
-                        .vendor(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("vendor");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

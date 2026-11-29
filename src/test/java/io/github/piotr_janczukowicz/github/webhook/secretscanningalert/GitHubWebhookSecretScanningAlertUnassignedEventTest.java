@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecretScanningAlertUnassignedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenAlertNull() {
+    void constructor_shouldRefuseNull_whenAlertIsNull() {
         final GitHubWebhookSecretScanningAlertUnassignedEventBuilder builder =
                 GitHubWebhookSecretScanningAlertUnassignedEventBuilder.builder(
                                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertUnassignedEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookSecretScanningAlertUnassignedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookSecretScanningAlertUnassignedEventBuilder builder =
                 GitHubWebhookSecretScanningAlertUnassignedEventBuilder.builder(
                                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertUnassignedEvent())

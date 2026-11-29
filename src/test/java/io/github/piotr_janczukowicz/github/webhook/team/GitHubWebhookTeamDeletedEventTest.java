@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookTeamDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
+    void constructor_shouldRefuseNull_whenOrganizationIsNull() {
         final GitHubWebhookTeamDeletedEventBuilder builder = GitHubWebhookTeamDeletedEventBuilder.builder(
                         TeamCatalogFixtures.webhookTeamDeletedEvent())
                 .organization(null);
@@ -21,7 +21,7 @@ class GitHubWebhookTeamDeletedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenTeamNull() {
+    void constructor_shouldRefuseNull_whenTeamIsNull() {
         final GitHubWebhookTeamDeletedEventBuilder builder = GitHubWebhookTeamDeletedEventBuilder.builder(
                         TeamCatalogFixtures.webhookTeamDeletedEvent())
                 .team(null);

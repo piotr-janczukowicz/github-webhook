@@ -1,16 +1,16 @@
 {
+  "rule": {
+    "type": "creation"
+  },
   "changes": {
     "configuration": {
       "from": "from"
     },
-    "pattern": {
-      "from": "from"
-    },
     "rule_type": {
       "from": "from"
+    },
+    "pattern": {
+      "from": "from"
     }
-  },
-  "rule": {
-    "type": "creation"
   }
 }

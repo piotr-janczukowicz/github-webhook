@@ -1,17 +1,9 @@
 package io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The location type. Because secrets may be found in different types of resources (ie. code, comments, issues, pull
- * requests, discussions), this field identifies the type of resource where the secret was found.
- */
-@CatalogSchema("webhooks/secret-scanning-alert-location-created/requestBody/properties/location/properties/type")
 public enum GitHubWebhookSecretScanningAlertLocationCreatedLocationType {
     COMMIT("commit"),
     WIKI_COMMIT("wiki_commit"),
@@ -27,41 +19,33 @@ public enum GitHubWebhookSecretScanningAlertLocationCreatedLocationType {
     PULL_REQUEST_REVIEW("pull_request_review"),
     PULL_REQUEST_REVIEW_COMMENT("pull_request_review_comment"),
     ACTIONS_LOG("actions_log"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookSecretScanningAlertLocationCreatedLocationType> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookSecretScanningAlertLocationCreatedLocationType> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookSecretScanningAlertLocationCreatedLocationType.class,
-                    GitHubWebhookSecretScanningAlertLocationCreatedLocationType::wireValue);
+                    GitHubWebhookSecretScanningAlertLocationCreatedLocationType::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookSecretScanningAlertLocationCreatedLocationType(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookSecretScanningAlertLocationCreatedLocationType(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The secret scanning alert location created location type from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookSecretScanningAlertLocationCreatedLocationType fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookSecretScanningAlertLocationCreatedLocationType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

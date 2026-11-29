@@ -1,53 +1,39 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The reason for the current state */
-@CatalogSchema(
-        "webhooks/issue-dependencies-blocked-by-added/requestBody/properties/blocked_issue/properties/state_reason")
 public enum GitHubWebhookIssueStateReason {
     COMPLETED("completed"),
     REOPENED("reopened"),
     NOT_PLANNED("not_planned"),
     DUPLICATE("duplicate"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookIssueStateReason> WIRE_INDEX =
-            EnumUtils.index(GitHubWebhookIssueStateReason.class, GitHubWebhookIssueStateReason::wireValue);
+    private static final EnumUtils.ValueIndex<GitHubWebhookIssueStateReason> VALUE_INDEX =
+            EnumUtils.index(GitHubWebhookIssueStateReason.class, GitHubWebhookIssueStateReason::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookIssueStateReason(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookIssueStateReason(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The issue state reason from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookIssueStateReason fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookIssueStateReason of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

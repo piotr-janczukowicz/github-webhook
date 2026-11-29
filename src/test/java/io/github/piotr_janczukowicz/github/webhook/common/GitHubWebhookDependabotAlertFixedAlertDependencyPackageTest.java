@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDependabotAlertFixedAlertDependencyPackageTest {
 
     @Test
-    void constructor_shouldThrow_whenEcosystemNull() {
+    void constructor_shouldRefuseNull_whenEcosystemIsNull() {
         final GitHubWebhookDependabotAlertFixedAlertDependencyPackageBuilder builder =
                 GitHubWebhookDependabotAlertFixedAlertDependencyPackageBuilder.builder(
                                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())
@@ -22,7 +22,7 @@ class GitHubWebhookDependabotAlertFixedAlertDependencyPackageTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookDependabotAlertFixedAlertDependencyPackageBuilder builder =
                 GitHubWebhookDependabotAlertFixedAlertDependencyPackageBuilder.builder(
                                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())

@@ -4,41 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCodeScanningToolTest {
 
-    @Test
-    void constructor_shouldThrow_whenAlertsThresholdNull() {
-        final GitHubWebhookCodeScanningToolBuilder builder = GitHubWebhookCodeScanningToolBuilder.builder(
-                        RepositoryRulesetCatalogFixtures.webhookCodeScanningTool())
-                .alertsThreshold(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("alertsThreshold");
+    private static GitHubWebhookCodeScanningToolBuilder valid() {
+        return GitHubWebhookCodeScanningToolBuilder.builder(RepositoryRulesetCatalogFixtures.webhookCodeScanningTool());
     }
 
-    @Test
-    void constructor_shouldThrow_whenSecurityAlertsThresholdNull() {
-        final GitHubWebhookCodeScanningToolBuilder builder = GitHubWebhookCodeScanningToolBuilder.builder(
-                        RepositoryRulesetCatalogFixtures.webhookCodeScanningTool())
-                .securityAlertsThreshold(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("securityAlertsThreshold");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("alertsThreshold", valid().alertsThreshold(null)),
+                Arguments.of("securityAlertsThreshold", valid().securityAlertsThreshold(null)),
+                Arguments.of("tool", valid().tool(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenToolNull() {
-        final GitHubWebhookCodeScanningToolBuilder builder = GitHubWebhookCodeScanningToolBuilder.builder(
-                        RepositoryRulesetCatalogFixtures.webhookCodeScanningTool())
-                .tool(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCodeScanningToolBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tool");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

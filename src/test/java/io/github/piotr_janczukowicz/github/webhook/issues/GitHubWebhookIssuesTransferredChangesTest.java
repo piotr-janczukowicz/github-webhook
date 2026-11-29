@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesTransferredChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenNewIssueNull() {
+    void constructor_shouldRefuseNull_whenNewIssueIsNull() {
         final GitHubWebhookIssuesTransferredChangesBuilder builder =
                 GitHubWebhookIssuesTransferredChangesBuilder.builder(
                                 IssuesCatalogFixtures.webhookIssuesTransferredChanges())
@@ -22,7 +22,7 @@ class GitHubWebhookIssuesTransferredChangesTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenNewRepositoryNull() {
+    void constructor_shouldRefuseNull_whenNewRepositoryIsNull() {
         final GitHubWebhookIssuesTransferredChangesBuilder builder =
                 GitHubWebhookIssuesTransferredChangesBuilder.builder(
                                 IssuesCatalogFixtures.webhookIssuesTransferredChanges())

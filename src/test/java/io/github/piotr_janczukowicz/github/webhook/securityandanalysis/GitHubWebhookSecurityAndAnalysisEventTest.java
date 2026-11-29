@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecurityAndAnalysisEventTest {
 
     @Test
-    void constructor_shouldThrow_whenChangesNull() {
+    void constructor_shouldRefuseNull_whenChangesIsNull() {
         final GitHubWebhookSecurityAndAnalysisEventBuilder builder =
                 GitHubWebhookSecurityAndAnalysisEventBuilder.builder(
                                 SecurityAndAnalysisCatalogFixtures.webhookSecurityAndAnalysisEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookSecurityAndAnalysisEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookSecurityAndAnalysisEventBuilder builder =
                 GitHubWebhookSecurityAndAnalysisEventBuilder.builder(
                                 SecurityAndAnalysisCatalogFixtures.webhookSecurityAndAnalysisEvent())

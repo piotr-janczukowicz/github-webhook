@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookNonFastForwardTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookNonFastForwardBuilder builder = GitHubWebhookNonFastForwardBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookNonFastForward())
                 .type(null);

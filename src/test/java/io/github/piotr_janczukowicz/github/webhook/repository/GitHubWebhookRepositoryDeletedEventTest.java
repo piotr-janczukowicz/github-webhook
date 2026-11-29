@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookRepositoryDeletedEventBuilder builder = GitHubWebhookRepositoryDeletedEventBuilder.builder(
                         RepositoryCatalogFixtures.webhookRepositoryDeletedEvent())
                 .repository(null);
@@ -21,7 +21,7 @@ class GitHubWebhookRepositoryDeletedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookRepositoryDeletedEventBuilder builder = GitHubWebhookRepositoryDeletedEventBuilder.builder(
                         RepositoryCatalogFixtures.webhookRepositoryDeletedEvent())
                 .sender(null);

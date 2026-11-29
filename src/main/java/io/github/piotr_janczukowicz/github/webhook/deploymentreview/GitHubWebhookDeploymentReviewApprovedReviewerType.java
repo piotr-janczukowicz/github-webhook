@@ -1,51 +1,38 @@
 package io.github.piotr_janczukowicz.github.webhook.deploymentreview;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The deployment review approved reviewer type. */
-@CatalogSchema("webhooks/deployment-review-approved/requestBody/properties/reviewers/items/properties/type")
 public enum GitHubWebhookDeploymentReviewApprovedReviewerType {
     USER("User"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookDeploymentReviewApprovedReviewerType> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookDeploymentReviewApprovedReviewerType> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookDeploymentReviewApprovedReviewerType.class,
-                    GitHubWebhookDeploymentReviewApprovedReviewerType::wireValue);
+                    GitHubWebhookDeploymentReviewApprovedReviewerType::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookDeploymentReviewApprovedReviewerType(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookDeploymentReviewApprovedReviewerType(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The deployment review approved reviewer type from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookDeploymentReviewApprovedReviewerType fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookDeploymentReviewApprovedReviewerType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

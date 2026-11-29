@@ -390,8 +390,34 @@ import io.github.piotr_janczukowicz.github.webhook.workflowrun.GitHubWebhookWork
 import java.util.Map;
 
 /** The families of webhook events by the value of the {@code X-GitHub-Event} header; generated. */
-@SuppressWarnings({"PMD.AvoidDuplicateLiterals", "java:S1192"})
 final class GitHubWebhookFamilies {
+    private static final String CREATED = "created";
+    private static final String DELETED = "deleted";
+    private static final String EDITED = "edited";
+    private static final String CANCELLED = "cancelled";
+    private static final String COMPLETED = "completed";
+    private static final String RESPONSE_DISMISSED = "response_dismissed";
+    private static final String RESPONSE_SUBMITTED = "response_submitted";
+    private static final String REQUESTED = "requested";
+    private static final String REOPENED = "reopened";
+    private static final String UPDATED = "updated";
+    private static final String DISMISSED = "dismissed";
+    private static final String CLOSED = "closed";
+    private static final String LABELED = "labeled";
+    private static final String LOCKED = "locked";
+    private static final String PINNED = "pinned";
+    private static final String TRANSFERRED = "transferred";
+    private static final String UNLABELED = "unlabeled";
+    private static final String UNLOCKED = "unlocked";
+    private static final String UNPINNED = "unpinned";
+    private static final String ADDED = "added";
+    private static final String REMOVED = "removed";
+    private static final String RENAMED = "renamed";
+    private static final String ASSIGNED = "assigned";
+    private static final String OPENED = "opened";
+    private static final String UNASSIGNED = "unassigned";
+    private static final String ARCHIVED = "archived";
+    private static final String PUBLISHED = "published";
 
     static final Map<String, GitHubWebhookFamily> BY_EVENT = Map.ofEntries(
             Map.entry(
@@ -406,24 +432,22 @@ final class GitHubWebhookFamilies {
                     "branch_protection_rule",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookBranchProtectionRuleCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookBranchProtectionRuleDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookBranchProtectionRuleEditedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookBranchProtectionRuleCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookBranchProtectionRuleDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookBranchProtectionRuleEditedEvent.class)),
                             GitHubWebhookBranchProtectionRuleUnknownActionEvent::new)),
             Map.entry(
                     "bypass_request_secret_scanning",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
+                                    Map.entry(CANCELLED, GitHubWebhookBypassRequestSecretScanningCancelledEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookBypassRequestSecretScanningCompletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookBypassRequestSecretScanningCreatedEvent.class),
                                     Map.entry(
-                                            "cancelled", GitHubWebhookBypassRequestSecretScanningCancelledEvent.class),
-                                    Map.entry(
-                                            "completed", GitHubWebhookBypassRequestSecretScanningCompletedEvent.class),
-                                    Map.entry("created", GitHubWebhookBypassRequestSecretScanningCreatedEvent.class),
-                                    Map.entry(
-                                            "response_dismissed",
+                                            RESPONSE_DISMISSED,
                                             GitHubWebhookBypassRequestSecretScanningResponseDismissedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookBypassRequestSecretScanningResponseSubmittedEvent.class)),
                             GitHubWebhookBypassRequestSecretScanningUnknownActionEvent::new)),
             Map.entry("cache_sync", GitHubWebhookFamily.single(GitHubWebhookCacheSyncEvent.class)),
@@ -431,8 +455,8 @@ final class GitHubWebhookFamilies {
                     "check_run",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("completed", GitHubWebhookCheckRunCompletedEvent.class),
-                                    Map.entry("created", GitHubWebhookCheckRunCreatedEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookCheckRunCompletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookCheckRunCreatedEvent.class),
                                     Map.entry("requested_action", GitHubWebhookCheckRunRequestedActionEvent.class),
                                     Map.entry("rerequested", GitHubWebhookCheckRunRerequestedEvent.class)),
                             GitHubWebhookCheckRunUnknownActionEvent::new)),
@@ -440,8 +464,8 @@ final class GitHubWebhookFamilies {
                     "check_suite",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("completed", GitHubWebhookCheckSuiteCompletedEvent.class),
-                                    Map.entry("requested", GitHubWebhookCheckSuiteRequestedEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookCheckSuiteCompletedEvent.class),
+                                    Map.entry(REQUESTED, GitHubWebhookCheckSuiteRequestedEvent.class),
                                     Map.entry("rerequested", GitHubWebhookCheckSuiteRerequestedEvent.class)),
                             GitHubWebhookCheckSuiteUnknownActionEvent::new)),
             Map.entry(
@@ -452,9 +476,9 @@ final class GitHubWebhookFamilies {
                                             "appeared_in_branch",
                                             GitHubWebhookCodeScanningAlertAppearedInBranchEvent.class),
                                     Map.entry("closed_by_user", GitHubWebhookCodeScanningAlertClosedByUserEvent.class),
-                                    Map.entry("created", GitHubWebhookCodeScanningAlertCreatedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookCodeScanningAlertCreatedEvent.class),
                                     Map.entry("fixed", GitHubWebhookCodeScanningAlertFixedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookCodeScanningAlertReopenedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookCodeScanningAlertReopenedEvent.class),
                                     Map.entry(
                                             "reopened_by_user",
                                             GitHubWebhookCodeScanningAlertReopenedByUserEvent.class),
@@ -465,24 +489,24 @@ final class GitHubWebhookFamilies {
             Map.entry(
                     "commit_comment",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("created", GitHubWebhookCommitCommentCreatedEvent.class)),
+                            Map.ofEntries(Map.entry(CREATED, GitHubWebhookCommitCommentCreatedEvent.class)),
                             GitHubWebhookCommitCommentUnknownActionEvent::new)),
             Map.entry("create", GitHubWebhookFamily.single(GitHubWebhookCreateEvent.class)),
             Map.entry(
                     "custom_property_values",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("updated", GitHubWebhookCustomPropertyValuesUpdatedEvent.class)),
+                            Map.ofEntries(Map.entry(UPDATED, GitHubWebhookCustomPropertyValuesUpdatedEvent.class)),
                             GitHubWebhookCustomPropertyValuesUnknownActionEvent::new)),
             Map.entry(
                     "custom_property",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookCustomPropertyCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookCustomPropertyDeletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookCustomPropertyCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookCustomPropertyDeletedEvent.class),
                                     Map.entry(
                                             "promote_to_enterprise",
                                             GitHubWebhookCustomPropertyPromoteToEnterpriseEvent.class),
-                                    Map.entry("updated", GitHubWebhookCustomPropertyUpdatedEvent.class)),
+                                    Map.entry(UPDATED, GitHubWebhookCustomPropertyUpdatedEvent.class)),
                             GitHubWebhookCustomPropertyUnknownActionEvent::new)),
             Map.entry("delete", GitHubWebhookFamily.single(GitHubWebhookDeleteEvent.class)),
             Map.entry(
@@ -494,30 +518,30 @@ final class GitHubWebhookFamilies {
                                             GitHubWebhookDependabotAlertAssigneesChangedEvent.class),
                                     Map.entry("auto_dismissed", GitHubWebhookDependabotAlertAutoDismissedEvent.class),
                                     Map.entry("auto_reopened", GitHubWebhookDependabotAlertAutoReopenedEvent.class),
-                                    Map.entry("created", GitHubWebhookDependabotAlertCreatedEvent.class),
-                                    Map.entry("dismissed", GitHubWebhookDependabotAlertDismissedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookDependabotAlertCreatedEvent.class),
+                                    Map.entry(DISMISSED, GitHubWebhookDependabotAlertDismissedEvent.class),
                                     Map.entry("fixed", GitHubWebhookDependabotAlertFixedEvent.class),
                                     Map.entry("reintroduced", GitHubWebhookDependabotAlertReintroducedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookDependabotAlertReopenedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookDependabotAlertReopenedEvent.class),
                                     Map.entry("withdrawn", GitHubWebhookDependabotAlertWithdrawnEvent.class)),
                             GitHubWebhookDependabotAlertUnknownActionEvent::new)),
             Map.entry(
                     "deploy_key",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookDeployKeyCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookDeployKeyDeletedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookDeployKeyCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookDeployKeyDeletedEvent.class)),
                             GitHubWebhookDeployKeyUnknownActionEvent::new)),
             Map.entry(
                     "deployment",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("created", GitHubWebhookDeploymentCreatedEvent.class)),
+                            Map.ofEntries(Map.entry(CREATED, GitHubWebhookDeploymentCreatedEvent.class)),
                             GitHubWebhookDeploymentUnknownActionEvent::new)),
             Map.entry(
                     "deployment_protection_rule",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("requested", GitHubWebhookDeploymentProtectionRuleRequestedEvent.class)),
+                                    Map.entry(REQUESTED, GitHubWebhookDeploymentProtectionRuleRequestedEvent.class)),
                             GitHubWebhookDeploymentProtectionRuleUnknownActionEvent::new)),
             Map.entry(
                     "deployment_review",
@@ -525,12 +549,12 @@ final class GitHubWebhookFamilies {
                             Map.ofEntries(
                                     Map.entry("approved", GitHubWebhookDeploymentReviewApprovedEvent.class),
                                     Map.entry("rejected", GitHubWebhookDeploymentReviewRejectedEvent.class),
-                                    Map.entry("requested", GitHubWebhookDeploymentReviewRequestedEvent.class)),
+                                    Map.entry(REQUESTED, GitHubWebhookDeploymentReviewRequestedEvent.class)),
                             GitHubWebhookDeploymentReviewUnknownActionEvent::new)),
             Map.entry(
                     "deployment_status",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("created", GitHubWebhookDeploymentStatusCreatedEvent.class)),
+                            Map.ofEntries(Map.entry(CREATED, GitHubWebhookDeploymentStatusCreatedEvent.class)),
                             GitHubWebhookDeploymentStatusUnknownActionEvent::new)),
             Map.entry(
                     "discussion",
@@ -538,45 +562,45 @@ final class GitHubWebhookFamilies {
                             Map.ofEntries(
                                     Map.entry("answered", GitHubWebhookDiscussionAnsweredEvent.class),
                                     Map.entry("category_changed", GitHubWebhookDiscussionCategoryChangedEvent.class),
-                                    Map.entry("closed", GitHubWebhookDiscussionClosedEvent.class),
-                                    Map.entry("created", GitHubWebhookDiscussionCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookDiscussionDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookDiscussionEditedEvent.class),
-                                    Map.entry("labeled", GitHubWebhookDiscussionLabeledEvent.class),
-                                    Map.entry("locked", GitHubWebhookDiscussionLockedEvent.class),
-                                    Map.entry("pinned", GitHubWebhookDiscussionPinnedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookDiscussionReopenedEvent.class),
-                                    Map.entry("transferred", GitHubWebhookDiscussionTransferredEvent.class),
+                                    Map.entry(CLOSED, GitHubWebhookDiscussionClosedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookDiscussionCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookDiscussionDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookDiscussionEditedEvent.class),
+                                    Map.entry(LABELED, GitHubWebhookDiscussionLabeledEvent.class),
+                                    Map.entry(LOCKED, GitHubWebhookDiscussionLockedEvent.class),
+                                    Map.entry(PINNED, GitHubWebhookDiscussionPinnedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookDiscussionReopenedEvent.class),
+                                    Map.entry(TRANSFERRED, GitHubWebhookDiscussionTransferredEvent.class),
                                     Map.entry("unanswered", GitHubWebhookDiscussionUnansweredEvent.class),
-                                    Map.entry("unlabeled", GitHubWebhookDiscussionUnlabeledEvent.class),
-                                    Map.entry("unlocked", GitHubWebhookDiscussionUnlockedEvent.class),
-                                    Map.entry("unpinned", GitHubWebhookDiscussionUnpinnedEvent.class)),
+                                    Map.entry(UNLABELED, GitHubWebhookDiscussionUnlabeledEvent.class),
+                                    Map.entry(UNLOCKED, GitHubWebhookDiscussionUnlockedEvent.class),
+                                    Map.entry(UNPINNED, GitHubWebhookDiscussionUnpinnedEvent.class)),
                             GitHubWebhookDiscussionUnknownActionEvent::new)),
             Map.entry(
                     "discussion_comment",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookDiscussionCommentCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookDiscussionCommentDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookDiscussionCommentEditedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookDiscussionCommentCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookDiscussionCommentDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookDiscussionCommentEditedEvent.class)),
                             GitHubWebhookDiscussionCommentUnknownActionEvent::new)),
             Map.entry(
                     "dismissal_request_code_scanning",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookDismissalRequestCodeScanningCreatedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookDismissalRequestCodeScanningCreatedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookDismissalRequestCodeScanningResponseSubmittedEvent.class)),
                             GitHubWebhookDismissalRequestCodeScanningUnknownActionEvent::new)),
             Map.entry(
                     "dismissal_request_dependabot",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("cancelled", GitHubWebhookDismissalRequestDependabotCancelledEvent.class),
-                                    Map.entry("created", GitHubWebhookDismissalRequestDependabotCreatedEvent.class),
+                                    Map.entry(CANCELLED, GitHubWebhookDismissalRequestDependabotCancelledEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookDismissalRequestDependabotCreatedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookDismissalRequestDependabotResponseSubmittedEvent.class)),
                             GitHubWebhookDismissalRequestDependabotUnknownActionEvent::new)),
             Map.entry(
@@ -584,13 +608,12 @@ final class GitHubWebhookFamilies {
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry(
-                                            "cancelled",
+                                            CANCELLED,
                                             GitHubWebhookDismissalRequestLicenseComplianceCancelledEvent.class),
                                     Map.entry(
-                                            "created",
-                                            GitHubWebhookDismissalRequestLicenseComplianceCreatedEvent.class),
+                                            CREATED, GitHubWebhookDismissalRequestLicenseComplianceCreatedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookDismissalRequestLicenseComplianceResponseSubmittedEvent
                                                     .class)),
                             GitHubWebhookDismissalRequestLicenseComplianceUnknownActionEvent::new)),
@@ -599,17 +622,15 @@ final class GitHubWebhookFamilies {
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry(
-                                            "cancelled",
-                                            GitHubWebhookDismissalRequestSecretScanningCancelledEvent.class),
+                                            CANCELLED, GitHubWebhookDismissalRequestSecretScanningCancelledEvent.class),
                                     Map.entry(
-                                            "completed",
-                                            GitHubWebhookDismissalRequestSecretScanningCompletedEvent.class),
-                                    Map.entry("created", GitHubWebhookDismissalRequestSecretScanningCreatedEvent.class),
+                                            COMPLETED, GitHubWebhookDismissalRequestSecretScanningCompletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookDismissalRequestSecretScanningCreatedEvent.class),
                                     Map.entry(
-                                            "response_dismissed",
+                                            RESPONSE_DISMISSED,
                                             GitHubWebhookDismissalRequestSecretScanningResponseDismissedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookDismissalRequestSecretScanningResponseSubmittedEvent.class)),
                             GitHubWebhookDismissalRequestSecretScanningUnknownActionEvent::new)),
             Map.entry(
@@ -627,16 +648,14 @@ final class GitHubWebhookFamilies {
                     "exemption_request_push_ruleset",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
+                                    Map.entry(CANCELLED, GitHubWebhookExemptionRequestPushRulesetCancelledEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookExemptionRequestPushRulesetCompletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookExemptionRequestPushRulesetCreatedEvent.class),
                                     Map.entry(
-                                            "cancelled", GitHubWebhookExemptionRequestPushRulesetCancelledEvent.class),
-                                    Map.entry(
-                                            "completed", GitHubWebhookExemptionRequestPushRulesetCompletedEvent.class),
-                                    Map.entry("created", GitHubWebhookExemptionRequestPushRulesetCreatedEvent.class),
-                                    Map.entry(
-                                            "response_dismissed",
+                                            RESPONSE_DISMISSED,
                                             GitHubWebhookExemptionRequestPushRulesetResponseDismissedEvent.class),
                                     Map.entry(
-                                            "response_submitted",
+                                            RESPONSE_SUBMITTED,
                                             GitHubWebhookExemptionRequestPushRulesetResponseSubmittedEvent.class)),
                             GitHubWebhookExemptionRequestPushRulesetUnknownActionEvent::new)),
             Map.entry("fork", GitHubWebhookFamily.single(GitHubWebhookForkEvent.class)),
@@ -650,8 +669,8 @@ final class GitHubWebhookFamilies {
                     "installation",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookInstallationCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookInstallationDeletedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookInstallationCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookInstallationDeletedEvent.class),
                                     Map.entry(
                                             "new_permissions_accepted",
                                             GitHubWebhookInstallationNewPermissionsAcceptedEvent.class),
@@ -662,13 +681,13 @@ final class GitHubWebhookFamilies {
                     "installation_repositories",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("added", GitHubWebhookInstallationRepositoriesAddedEvent.class),
-                                    Map.entry("removed", GitHubWebhookInstallationRepositoriesRemovedEvent.class)),
+                                    Map.entry(ADDED, GitHubWebhookInstallationRepositoriesAddedEvent.class),
+                                    Map.entry(REMOVED, GitHubWebhookInstallationRepositoriesRemovedEvent.class)),
                             GitHubWebhookInstallationRepositoriesUnknownActionEvent::new)),
             Map.entry(
                     "installation_target",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("renamed", GitHubWebhookInstallationTargetRenamedEvent.class)),
+                            Map.ofEntries(Map.entry(RENAMED, GitHubWebhookInstallationTargetRenamedEvent.class)),
                             GitHubWebhookInstallationTargetUnknownActionEvent::new)),
             Map.entry(
                     "issue_dependencies",
@@ -698,53 +717,53 @@ final class GitHubWebhookFamilies {
                     "issue_comment",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookIssueCommentCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookIssueCommentDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookIssueCommentEditedEvent.class),
-                                    Map.entry("pinned", GitHubWebhookIssueCommentPinnedEvent.class),
-                                    Map.entry("unpinned", GitHubWebhookIssueCommentUnpinnedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookIssueCommentCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookIssueCommentDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookIssueCommentEditedEvent.class),
+                                    Map.entry(PINNED, GitHubWebhookIssueCommentPinnedEvent.class),
+                                    Map.entry(UNPINNED, GitHubWebhookIssueCommentUnpinnedEvent.class)),
                             GitHubWebhookIssueCommentUnknownActionEvent::new)),
             Map.entry(
                     "issues",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("assigned", GitHubWebhookIssuesAssignedEvent.class),
-                                    Map.entry("closed", GitHubWebhookIssuesClosedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookIssuesDeletedEvent.class),
+                                    Map.entry(ASSIGNED, GitHubWebhookIssuesAssignedEvent.class),
+                                    Map.entry(CLOSED, GitHubWebhookIssuesClosedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookIssuesDeletedEvent.class),
                                     Map.entry("demilestoned", GitHubWebhookIssuesDemilestonedEvent.class),
-                                    Map.entry("edited", GitHubWebhookIssuesEditedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookIssuesEditedEvent.class),
                                     Map.entry("field_added", GitHubWebhookIssuesFieldAddedEvent.class),
                                     Map.entry("field_removed", GitHubWebhookIssuesFieldRemovedEvent.class),
-                                    Map.entry("labeled", GitHubWebhookIssuesLabeledEvent.class),
-                                    Map.entry("locked", GitHubWebhookIssuesLockedEvent.class),
+                                    Map.entry(LABELED, GitHubWebhookIssuesLabeledEvent.class),
+                                    Map.entry(LOCKED, GitHubWebhookIssuesLockedEvent.class),
                                     Map.entry("milestoned", GitHubWebhookIssuesMilestonedEvent.class),
-                                    Map.entry("opened", GitHubWebhookIssuesOpenedEvent.class),
-                                    Map.entry("pinned", GitHubWebhookIssuesPinnedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookIssuesReopenedEvent.class),
+                                    Map.entry(OPENED, GitHubWebhookIssuesOpenedEvent.class),
+                                    Map.entry(PINNED, GitHubWebhookIssuesPinnedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookIssuesReopenedEvent.class),
                                     Map.entry("status_changed", GitHubWebhookIssuesStatusChangedEvent.class),
-                                    Map.entry("transferred", GitHubWebhookIssuesTransferredEvent.class),
+                                    Map.entry(TRANSFERRED, GitHubWebhookIssuesTransferredEvent.class),
                                     Map.entry("typed", GitHubWebhookIssuesTypedEvent.class),
-                                    Map.entry("unassigned", GitHubWebhookIssuesUnassignedEvent.class),
-                                    Map.entry("unlabeled", GitHubWebhookIssuesUnlabeledEvent.class),
-                                    Map.entry("unlocked", GitHubWebhookIssuesUnlockedEvent.class),
-                                    Map.entry("unpinned", GitHubWebhookIssuesUnpinnedEvent.class),
+                                    Map.entry(UNASSIGNED, GitHubWebhookIssuesUnassignedEvent.class),
+                                    Map.entry(UNLABELED, GitHubWebhookIssuesUnlabeledEvent.class),
+                                    Map.entry(UNLOCKED, GitHubWebhookIssuesUnlockedEvent.class),
+                                    Map.entry(UNPINNED, GitHubWebhookIssuesUnpinnedEvent.class),
                                     Map.entry("untyped", GitHubWebhookIssuesUntypedEvent.class)),
                             GitHubWebhookIssuesUnknownActionEvent::new)),
             Map.entry(
                     "label",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("archived", GitHubWebhookLabelArchivedEvent.class),
-                                    Map.entry("created", GitHubWebhookLabelCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookLabelDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookLabelEditedEvent.class),
+                                    Map.entry(ARCHIVED, GitHubWebhookLabelArchivedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookLabelCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookLabelDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookLabelEditedEvent.class),
                                     Map.entry("unarchived", GitHubWebhookLabelUnarchivedEvent.class)),
                             GitHubWebhookLabelUnknownActionEvent::new)),
             Map.entry(
                     "marketplace_purchase",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("cancelled", GitHubWebhookMarketplacePurchaseCancelledEvent.class),
+                                    Map.entry(CANCELLED, GitHubWebhookMarketplacePurchaseCancelledEvent.class),
                                     Map.entry("changed", GitHubWebhookMarketplacePurchaseChangedEvent.class),
                                     Map.entry(
                                             "pending_change", GitHubWebhookMarketplacePurchasePendingChangeEvent.class),
@@ -757,16 +776,16 @@ final class GitHubWebhookFamilies {
                     "member",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("added", GitHubWebhookMemberAddedEvent.class),
-                                    Map.entry("edited", GitHubWebhookMemberEditedEvent.class),
-                                    Map.entry("removed", GitHubWebhookMemberRemovedEvent.class)),
+                                    Map.entry(ADDED, GitHubWebhookMemberAddedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookMemberEditedEvent.class),
+                                    Map.entry(REMOVED, GitHubWebhookMemberRemovedEvent.class)),
                             GitHubWebhookMemberUnknownActionEvent::new)),
             Map.entry(
                     "membership",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("added", GitHubWebhookMembershipAddedEvent.class),
-                                    Map.entry("removed", GitHubWebhookMembershipRemovedEvent.class)),
+                                    Map.entry(ADDED, GitHubWebhookMembershipAddedEvent.class),
+                                    Map.entry(REMOVED, GitHubWebhookMembershipRemovedEvent.class)),
                             GitHubWebhookMembershipUnknownActionEvent::new)),
             Map.entry(
                     "merge_group",
@@ -778,17 +797,17 @@ final class GitHubWebhookFamilies {
             Map.entry(
                     "meta",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("deleted", GitHubWebhookMetaDeletedEvent.class)),
+                            Map.ofEntries(Map.entry(DELETED, GitHubWebhookMetaDeletedEvent.class)),
                             GitHubWebhookMetaUnknownActionEvent::new)),
             Map.entry(
                     "milestone",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("closed", GitHubWebhookMilestoneClosedEvent.class),
-                                    Map.entry("created", GitHubWebhookMilestoneCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookMilestoneDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookMilestoneEditedEvent.class),
-                                    Map.entry("opened", GitHubWebhookMilestoneOpenedEvent.class)),
+                                    Map.entry(CLOSED, GitHubWebhookMilestoneClosedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookMilestoneCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookMilestoneDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookMilestoneEditedEvent.class),
+                                    Map.entry(OPENED, GitHubWebhookMilestoneOpenedEvent.class)),
                             GitHubWebhookMilestoneUnknownActionEvent::new)),
             Map.entry(
                     "org_block",
@@ -801,32 +820,32 @@ final class GitHubWebhookFamilies {
                     "organization",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("deleted", GitHubWebhookOrganizationDeletedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookOrganizationDeletedEvent.class),
                                     Map.entry("member_added", GitHubWebhookOrganizationMemberAddedEvent.class),
                                     Map.entry("member_invited", GitHubWebhookOrganizationMemberInvitedEvent.class),
                                     Map.entry("member_removed", GitHubWebhookOrganizationMemberRemovedEvent.class),
-                                    Map.entry("renamed", GitHubWebhookOrganizationRenamedEvent.class)),
+                                    Map.entry(RENAMED, GitHubWebhookOrganizationRenamedEvent.class)),
                             GitHubWebhookOrganizationUnknownActionEvent::new)),
             Map.entry(
                     "organization_custom_property_values",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(Map.entry(
-                                    "updated", GitHubWebhookOrganizationCustomPropertyValuesUpdatedEvent.class)),
+                                    UPDATED, GitHubWebhookOrganizationCustomPropertyValuesUpdatedEvent.class)),
                             GitHubWebhookOrganizationCustomPropertyValuesUnknownActionEvent::new)),
             Map.entry(
                     "organization_custom_property",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookOrganizationCustomPropertyCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookOrganizationCustomPropertyDeletedEvent.class),
-                                    Map.entry("updated", GitHubWebhookOrganizationCustomPropertyUpdatedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookOrganizationCustomPropertyCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookOrganizationCustomPropertyDeletedEvent.class),
+                                    Map.entry(UPDATED, GitHubWebhookOrganizationCustomPropertyUpdatedEvent.class)),
                             GitHubWebhookOrganizationCustomPropertyUnknownActionEvent::new)),
             Map.entry(
                     "package",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("published", GitHubWebhookPackagePublishedEvent.class),
-                                    Map.entry("updated", GitHubWebhookPackageUpdatedEvent.class)),
+                                    Map.entry(PUBLISHED, GitHubWebhookPackagePublishedEvent.class),
+                                    Map.entry(UPDATED, GitHubWebhookPackageUpdatedEvent.class)),
                             GitHubWebhookPackageUnknownActionEvent::new)),
             Map.entry("page_build", GitHubWebhookFamily.single(GitHubWebhookPageBuildEvent.class)),
             Map.entry(
@@ -834,8 +853,8 @@ final class GitHubWebhookFamilies {
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry("approved", GitHubWebhookPersonalAccessTokenRequestApprovedEvent.class),
-                                    Map.entry("cancelled", GitHubWebhookPersonalAccessTokenRequestCancelledEvent.class),
-                                    Map.entry("created", GitHubWebhookPersonalAccessTokenRequestCreatedEvent.class),
+                                    Map.entry(CANCELLED, GitHubWebhookPersonalAccessTokenRequestCancelledEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookPersonalAccessTokenRequestCreatedEvent.class),
                                     Map.entry("denied", GitHubWebhookPersonalAccessTokenRequestDeniedEvent.class)),
                             GitHubWebhookPersonalAccessTokenRequestUnknownActionEvent::new)),
             Map.entry("ping", GitHubWebhookFamily.single(GitHubWebhookPingEvent.class)),
@@ -843,50 +862,50 @@ final class GitHubWebhookFamilies {
                     "project",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("closed", GitHubWebhookProjectClosedEvent.class),
-                                    Map.entry("created", GitHubWebhookProjectCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectEditedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookProjectReopenedEvent.class)),
+                                    Map.entry(CLOSED, GitHubWebhookProjectClosedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookProjectCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectEditedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookProjectReopenedEvent.class)),
                             GitHubWebhookProjectUnknownActionEvent::new)),
             Map.entry(
                     "project_card",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry("converted", GitHubWebhookProjectCardConvertedEvent.class),
-                                    Map.entry("created", GitHubWebhookProjectCardCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectCardDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectCardEditedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookProjectCardCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectCardDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectCardEditedEvent.class),
                                     Map.entry("moved", GitHubWebhookProjectCardMovedEvent.class)),
                             GitHubWebhookProjectCardUnknownActionEvent::new)),
             Map.entry(
                     "project_column",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookProjectColumnCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectColumnDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectColumnEditedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookProjectColumnCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectColumnDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectColumnEditedEvent.class),
                                     Map.entry("moved", GitHubWebhookProjectColumnMovedEvent.class)),
                             GitHubWebhookProjectColumnUnknownActionEvent::new)),
             Map.entry(
                     "projects_v2",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("closed", GitHubWebhookProjectsV2ClosedEvent.class),
-                                    Map.entry("created", GitHubWebhookProjectsV2CreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectsV2DeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectsV2EditedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookProjectsV2ReopenedEvent.class)),
+                                    Map.entry(CLOSED, GitHubWebhookProjectsV2ClosedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookProjectsV2CreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectsV2DeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectsV2EditedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookProjectsV2ReopenedEvent.class)),
                             GitHubWebhookProjectsV2UnknownActionEvent::new)),
             Map.entry(
                     "projects_v2_item",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("archived", GitHubWebhookProjectsV2ItemArchivedEvent.class),
+                                    Map.entry(ARCHIVED, GitHubWebhookProjectsV2ItemArchivedEvent.class),
                                     Map.entry("converted", GitHubWebhookProjectsV2ItemConvertedEvent.class),
-                                    Map.entry("created", GitHubWebhookProjectsV2ItemCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectsV2ItemDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectsV2ItemEditedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookProjectsV2ItemCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectsV2ItemDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectsV2ItemEditedEvent.class),
                                     Map.entry("reordered", GitHubWebhookProjectsV2ItemReorderedEvent.class),
                                     Map.entry("restored", GitHubWebhookProjectsV2ItemRestoredEvent.class)),
                             GitHubWebhookProjectsV2ItemUnknownActionEvent::new)),
@@ -894,59 +913,59 @@ final class GitHubWebhookFamilies {
                     "projects_v2_status_update",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookProjectsV2StatusUpdateCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookProjectsV2StatusUpdateDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookProjectsV2StatusUpdateEditedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookProjectsV2StatusUpdateCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookProjectsV2StatusUpdateDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookProjectsV2StatusUpdateEditedEvent.class)),
                             GitHubWebhookProjectsV2StatusUpdateUnknownActionEvent::new)),
             Map.entry("public", GitHubWebhookFamily.single(GitHubWebhookPublicEvent.class)),
             Map.entry(
                     "pull_request",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("assigned", GitHubWebhookPullRequestAssignedEvent.class),
+                                    Map.entry(ASSIGNED, GitHubWebhookPullRequestAssignedEvent.class),
                                     Map.entry(
                                             "auto_merge_disabled",
                                             GitHubWebhookPullRequestAutoMergeDisabledEvent.class),
                                     Map.entry(
                                             "auto_merge_enabled", GitHubWebhookPullRequestAutoMergeEnabledEvent.class),
-                                    Map.entry("closed", GitHubWebhookPullRequestClosedEvent.class),
+                                    Map.entry(CLOSED, GitHubWebhookPullRequestClosedEvent.class),
                                     Map.entry(
                                             "converted_to_draft", GitHubWebhookPullRequestConvertedToDraftEvent.class),
                                     Map.entry("demilestoned", GitHubWebhookPullRequestDemilestonedEvent.class),
                                     Map.entry("dequeued", GitHubWebhookPullRequestDequeuedEvent.class),
-                                    Map.entry("edited", GitHubWebhookPullRequestEditedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookPullRequestEditedEvent.class),
                                     Map.entry("enqueued", GitHubWebhookPullRequestEnqueuedEvent.class),
-                                    Map.entry("labeled", GitHubWebhookPullRequestLabeledEvent.class),
-                                    Map.entry("locked", GitHubWebhookPullRequestLockedEvent.class),
+                                    Map.entry(LABELED, GitHubWebhookPullRequestLabeledEvent.class),
+                                    Map.entry(LOCKED, GitHubWebhookPullRequestLockedEvent.class),
                                     Map.entry("milestoned", GitHubWebhookPullRequestMilestonedEvent.class),
-                                    Map.entry("opened", GitHubWebhookPullRequestOpenedEvent.class),
+                                    Map.entry(OPENED, GitHubWebhookPullRequestOpenedEvent.class),
                                     Map.entry("ready_for_review", GitHubWebhookPullRequestReadyForReviewEvent.class),
-                                    Map.entry("reopened", GitHubWebhookPullRequestReopenedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookPullRequestReopenedEvent.class),
                                     Map.entry(
                                             "review_request_removed",
                                             GitHubWebhookPullRequestReviewRequestRemovedEvent.class),
                                     Map.entry("review_requested", GitHubWebhookPullRequestReviewRequestedEvent.class),
                                     Map.entry("stacked", GitHubWebhookPullRequestStackedEvent.class),
                                     Map.entry("synchronize", GitHubWebhookPullRequestSynchronizeEvent.class),
-                                    Map.entry("unassigned", GitHubWebhookPullRequestUnassignedEvent.class),
-                                    Map.entry("unlabeled", GitHubWebhookPullRequestUnlabeledEvent.class),
-                                    Map.entry("unlocked", GitHubWebhookPullRequestUnlockedEvent.class)),
+                                    Map.entry(UNASSIGNED, GitHubWebhookPullRequestUnassignedEvent.class),
+                                    Map.entry(UNLABELED, GitHubWebhookPullRequestUnlabeledEvent.class),
+                                    Map.entry(UNLOCKED, GitHubWebhookPullRequestUnlockedEvent.class)),
                             GitHubWebhookPullRequestUnknownActionEvent::new)),
             Map.entry(
                     "pull_request_review",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("dismissed", GitHubWebhookPullRequestReviewDismissedEvent.class),
-                                    Map.entry("edited", GitHubWebhookPullRequestReviewEditedEvent.class),
+                                    Map.entry(DISMISSED, GitHubWebhookPullRequestReviewDismissedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookPullRequestReviewEditedEvent.class),
                                     Map.entry("submitted", GitHubWebhookPullRequestReviewSubmittedEvent.class)),
                             GitHubWebhookPullRequestReviewUnknownActionEvent::new)),
             Map.entry(
                     "pull_request_review_comment",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookPullRequestReviewCommentCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookPullRequestReviewCommentDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookPullRequestReviewCommentEditedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookPullRequestReviewCommentCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookPullRequestReviewCommentDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookPullRequestReviewCommentEditedEvent.class)),
                             GitHubWebhookPullRequestReviewCommentUnknownActionEvent::new)),
             Map.entry(
                     "pull_request_review_thread",
@@ -960,18 +979,18 @@ final class GitHubWebhookFamilies {
                     "registry_package",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("published", GitHubWebhookRegistryPackagePublishedEvent.class),
-                                    Map.entry("updated", GitHubWebhookRegistryPackageUpdatedEvent.class)),
+                                    Map.entry(PUBLISHED, GitHubWebhookRegistryPackagePublishedEvent.class),
+                                    Map.entry(UPDATED, GitHubWebhookRegistryPackageUpdatedEvent.class)),
                             GitHubWebhookRegistryPackageUnknownActionEvent::new)),
             Map.entry(
                     "release",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookReleaseCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookReleaseDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookReleaseEditedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookReleaseCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookReleaseDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookReleaseEditedEvent.class),
                                     Map.entry("prereleased", GitHubWebhookReleasePrereleasedEvent.class),
-                                    Map.entry("published", GitHubWebhookReleasePublishedEvent.class),
+                                    Map.entry(PUBLISHED, GitHubWebhookReleasePublishedEvent.class),
                                     Map.entry("released", GitHubWebhookReleaseReleasedEvent.class),
                                     Map.entry("unpublished", GitHubWebhookReleaseUnpublishedEvent.class)),
                             GitHubWebhookReleaseUnknownActionEvent::new)),
@@ -985,21 +1004,21 @@ final class GitHubWebhookFamilies {
                                     Map.entry(
                                             "anonymous_access_enabled",
                                             GitHubWebhookRepositoryAnonymousAccessEnabledEvent.class),
-                                    Map.entry("archived", GitHubWebhookRepositoryArchivedEvent.class),
-                                    Map.entry("created", GitHubWebhookRepositoryCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookRepositoryDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookRepositoryEditedEvent.class),
+                                    Map.entry(ARCHIVED, GitHubWebhookRepositoryArchivedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookRepositoryCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookRepositoryDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookRepositoryEditedEvent.class),
                                     Map.entry("privatized", GitHubWebhookRepositoryPrivatizedEvent.class),
                                     Map.entry("publicized", GitHubWebhookRepositoryPublicizedEvent.class),
-                                    Map.entry("renamed", GitHubWebhookRepositoryRenamedEvent.class),
-                                    Map.entry("transferred", GitHubWebhookRepositoryTransferredEvent.class),
+                                    Map.entry(RENAMED, GitHubWebhookRepositoryRenamedEvent.class),
+                                    Map.entry(TRANSFERRED, GitHubWebhookRepositoryTransferredEvent.class),
                                     Map.entry("unarchived", GitHubWebhookRepositoryUnarchivedEvent.class)),
                             GitHubWebhookRepositoryUnknownActionEvent::new)),
             Map.entry(
                     "repository_advisory",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("published", GitHubWebhookRepositoryAdvisoryPublishedEvent.class),
+                                    Map.entry(PUBLISHED, GitHubWebhookRepositoryAdvisoryPublishedEvent.class),
                                     Map.entry("reported", GitHubWebhookRepositoryAdvisoryReportedEvent.class)),
                             GitHubWebhookRepositoryAdvisoryUnknownActionEvent::new)),
             Map.entry("repository_dispatch", GitHubWebhookFamily.single(GitHubWebhookRepositoryDispatchEvent.class)),
@@ -1008,9 +1027,9 @@ final class GitHubWebhookFamilies {
                     "repository_ruleset",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookRepositoryRulesetCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookRepositoryRulesetDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookRepositoryRulesetEditedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookRepositoryRulesetCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookRepositoryRulesetDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookRepositoryRulesetEditedEvent.class)),
                             GitHubWebhookRepositoryRulesetUnknownActionEvent::new)),
             Map.entry(
                     "repository_vulnerability_alert",
@@ -1025,8 +1044,8 @@ final class GitHubWebhookFamilies {
                     "secret_scanning_alert",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("assigned", GitHubWebhookSecretScanningAlertAssignedEvent.class),
-                                    Map.entry("created", GitHubWebhookSecretScanningAlertCreatedEvent.class),
+                                    Map.entry(ASSIGNED, GitHubWebhookSecretScanningAlertAssignedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookSecretScanningAlertCreatedEvent.class),
                                     Map.entry(
                                             "metadata_created",
                                             GitHubWebhookSecretScanningAlertMetadataCreatedEvent.class),
@@ -1036,29 +1055,29 @@ final class GitHubWebhookFamilies {
                                     Map.entry(
                                             "publicly_leaked",
                                             GitHubWebhookSecretScanningAlertPubliclyLeakedEvent.class),
-                                    Map.entry("reopened", GitHubWebhookSecretScanningAlertReopenedEvent.class),
+                                    Map.entry(REOPENED, GitHubWebhookSecretScanningAlertReopenedEvent.class),
                                     Map.entry("resolved", GitHubWebhookSecretScanningAlertResolvedEvent.class),
-                                    Map.entry("unassigned", GitHubWebhookSecretScanningAlertUnassignedEvent.class),
+                                    Map.entry(UNASSIGNED, GitHubWebhookSecretScanningAlertUnassignedEvent.class),
                                     Map.entry("validated", GitHubWebhookSecretScanningAlertValidatedEvent.class)),
                             GitHubWebhookSecretScanningAlertUnknownActionEvent::new)),
             Map.entry(
                     "secret_scanning_alert_location",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookSecretScanningAlertLocationCreatedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookSecretScanningAlertLocationCreatedEvent.class)),
                             GitHubWebhookSecretScanningAlertLocationUnknownActionEvent::new)),
             Map.entry(
                     "secret_scanning_public_monitoring_alert",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry(
-                                            "created",
+                                            CREATED,
                                             GitHubWebhookSecretScanningPublicMonitoringAlertCreatedEvent.class),
                                     Map.entry(
-                                            "dismissed",
+                                            DISMISSED,
                                             GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEvent.class),
                                     Map.entry(
-                                            "reopened",
+                                            REOPENED,
                                             GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEvent.class),
                                     Map.entry(
                                             "validated",
@@ -1067,14 +1086,14 @@ final class GitHubWebhookFamilies {
             Map.entry(
                     "secret_scanning_scan",
                     GitHubWebhookFamily.withActions(
-                            Map.ofEntries(Map.entry("completed", GitHubWebhookSecretScanningScanCompletedEvent.class)),
+                            Map.ofEntries(Map.entry(COMPLETED, GitHubWebhookSecretScanningScanCompletedEvent.class)),
                             GitHubWebhookSecretScanningScanUnknownActionEvent::new)),
             Map.entry(
                     "security_advisory",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("published", GitHubWebhookSecurityAdvisoryPublishedEvent.class),
-                                    Map.entry("updated", GitHubWebhookSecurityAdvisoryUpdatedEvent.class),
+                                    Map.entry(PUBLISHED, GitHubWebhookSecurityAdvisoryPublishedEvent.class),
+                                    Map.entry(UPDATED, GitHubWebhookSecurityAdvisoryUpdatedEvent.class),
                                     Map.entry("withdrawn", GitHubWebhookSecurityAdvisoryWithdrawnEvent.class)),
                             GitHubWebhookSecurityAdvisoryUnknownActionEvent::new)),
             Map.entry("security_and_analysis", GitHubWebhookFamily.single(GitHubWebhookSecurityAndAnalysisEvent.class)),
@@ -1082,9 +1101,9 @@ final class GitHubWebhookFamilies {
                     "sponsorship",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("cancelled", GitHubWebhookSponsorshipCancelledEvent.class),
-                                    Map.entry("created", GitHubWebhookSponsorshipCreatedEvent.class),
-                                    Map.entry("edited", GitHubWebhookSponsorshipEditedEvent.class),
+                                    Map.entry(CANCELLED, GitHubWebhookSponsorshipCancelledEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookSponsorshipCreatedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookSponsorshipEditedEvent.class),
                                     Map.entry(
                                             "pending_cancellation",
                                             GitHubWebhookSponsorshipPendingCancellationEvent.class),
@@ -1097,8 +1116,8 @@ final class GitHubWebhookFamilies {
                     "star",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookStarCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookStarDeletedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookStarCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookStarDeletedEvent.class)),
                             GitHubWebhookStarUnknownActionEvent::new)),
             Map.entry("status", GitHubWebhookFamily.single(GitHubWebhookStatusEvent.class)),
             Map.entry(
@@ -1117,9 +1136,9 @@ final class GitHubWebhookFamilies {
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
                                     Map.entry("added_to_repository", GitHubWebhookTeamAddedToRepositoryEvent.class),
-                                    Map.entry("created", GitHubWebhookTeamCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookTeamDeletedEvent.class),
-                                    Map.entry("edited", GitHubWebhookTeamEditedEvent.class),
+                                    Map.entry(CREATED, GitHubWebhookTeamCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookTeamDeletedEvent.class),
+                                    Map.entry(EDITED, GitHubWebhookTeamEditedEvent.class),
                                     Map.entry(
                                             "removed_from_repository",
                                             GitHubWebhookTeamRemovedFromRepositoryEvent.class)),
@@ -1129,8 +1148,8 @@ final class GitHubWebhookFamilies {
                     "user",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("created", GitHubWebhookUserCreatedEvent.class),
-                                    Map.entry("deleted", GitHubWebhookUserDeletedEvent.class)),
+                                    Map.entry(CREATED, GitHubWebhookUserCreatedEvent.class),
+                                    Map.entry(DELETED, GitHubWebhookUserDeletedEvent.class)),
                             GitHubWebhookUserUnknownActionEvent::new)),
             Map.entry(
                     "watch",
@@ -1142,7 +1161,7 @@ final class GitHubWebhookFamilies {
                     "workflow_job",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("completed", GitHubWebhookWorkflowJobCompletedEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookWorkflowJobCompletedEvent.class),
                                     Map.entry("in_progress", GitHubWebhookWorkflowJobInProgressEvent.class),
                                     Map.entry("queued", GitHubWebhookWorkflowJobQueuedEvent.class),
                                     Map.entry("waiting", GitHubWebhookWorkflowJobWaitingEvent.class)),
@@ -1151,9 +1170,9 @@ final class GitHubWebhookFamilies {
                     "workflow_run",
                     GitHubWebhookFamily.withActions(
                             Map.ofEntries(
-                                    Map.entry("completed", GitHubWebhookWorkflowRunCompletedEvent.class),
+                                    Map.entry(COMPLETED, GitHubWebhookWorkflowRunCompletedEvent.class),
                                     Map.entry("in_progress", GitHubWebhookWorkflowRunInProgressEvent.class),
-                                    Map.entry("requested", GitHubWebhookWorkflowRunRequestedEvent.class)),
+                                    Map.entry(REQUESTED, GitHubWebhookWorkflowRunRequestedEvent.class)),
                             GitHubWebhookWorkflowRunUnknownActionEvent::new)));
 
     private GitHubWebhookFamilies() {}

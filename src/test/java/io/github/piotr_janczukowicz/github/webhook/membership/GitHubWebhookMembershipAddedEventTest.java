@@ -4,41 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMembershipAddedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookMembershipAddedEventBuilder builder = GitHubWebhookMembershipAddedEventBuilder.builder(
-                        MembershipCatalogFixtures.webhookMembershipAddedEvent())
-                .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static GitHubWebhookMembershipAddedEventBuilder valid() {
+        return GitHubWebhookMembershipAddedEventBuilder.builder(
+                MembershipCatalogFixtures.webhookMembershipAddedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenScopeNull() {
-        final GitHubWebhookMembershipAddedEventBuilder builder = GitHubWebhookMembershipAddedEventBuilder.builder(
-                        MembershipCatalogFixtures.webhookMembershipAddedEvent())
-                .scope(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("scope");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("scope", valid().scope(null)),
+                Arguments.of("team", valid().team(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenTeamNull() {
-        final GitHubWebhookMembershipAddedEventBuilder builder = GitHubWebhookMembershipAddedEventBuilder.builder(
-                        MembershipCatalogFixtures.webhookMembershipAddedEvent())
-                .team(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMembershipAddedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("team");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

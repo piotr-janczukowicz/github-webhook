@@ -1,14 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.checksuite;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookCheckRunPullRequest;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubAppPermissions;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleCommit;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsActions;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsOrganizationProjects;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsProfile;
@@ -16,7 +8,6 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckSuit
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckSuiteCompletedCheckSuiteStatus;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunConclusion;
-import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUserType;
 import java.time.Instant;
 import java.util.List;
 
@@ -28,17 +19,17 @@ final class CheckSuiteCatalogFixtures {
 
     static GitHubWebhookApp webhookApp() {
         return GitHubWebhookAppBuilder.builder()
-                .clientId("client_id")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .description("description")
                 .events(List.of(GitHubWebhookAppEvent.BRANCH_PROTECTION_RULE))
-                .externalUrl("https://api.github.com/external_url")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
+                .externalUrl("external_url")
+                .htmlUrl("html_url")
+                .id(3_000_000_000L)
+                .clientId("client_id")
                 .name("name")
                 .nodeId("node_id")
-                .owner(webhookUser())
-                .permissions(webhookIssuesReopenedIssuePerformedViaGithubAppPermissions())
+                .owner(CommonCatalogFixtures.webhookUser())
+                .permissions(CommonCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubAppPermissions())
                 .slug("slug")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
@@ -49,32 +40,32 @@ final class CheckSuiteCatalogFixtures {
                 .after("after")
                 .app(webhookApp())
                 .before("before")
-                .checkRunsUrl("https://api.github.com/check_runs_url")
+                .checkRunsUrl("check_runs_url")
                 .conclusion(GitHubWebhookCheckSuiteCompletedCheckSuiteConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .headBranch("head_branch")
-                .headCommit(webhookSimpleCommit())
+                .headCommit(CommonCatalogFixtures.webhookSimpleCommit())
                 .headSha("head_sha")
-                .id(1L)
-                .latestCheckRunsCount(1L)
+                .id(3_000_000_000L)
+                .latestCheckRunsCount(1)
                 .nodeId("node_id")
-                .pullRequests(List.of(webhookCheckRunPullRequest()))
+                .pullRequests(List.of(CommonCatalogFixtures.webhookCheckRunPullRequest()))
                 .rerequestable(true)
                 .runsRerequestable(true)
                 .status(GitHubWebhookCheckSuiteCompletedCheckSuiteStatus.REQUESTED)
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
+                .url("url")
                 .build();
     }
 
     static GitHubWebhookCheckSuiteCompletedEvent webhookCheckSuiteCompletedEvent() {
         return GitHubWebhookCheckSuiteCompletedEventBuilder.builder()
                 .checkSuite(webhookCheckSuiteCompletedCheckSuite())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -83,36 +74,36 @@ final class CheckSuiteCatalogFixtures {
                 .after("after")
                 .app(webhookCheckSuiteRequestedCheckSuiteApp())
                 .before("before")
-                .checkRunsUrl("https://api.github.com/check_runs_url")
+                .checkRunsUrl("check_runs_url")
                 .conclusion(GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .headBranch("head_branch")
-                .headCommit(webhookSimpleCommit())
+                .headCommit(CommonCatalogFixtures.webhookSimpleCommit())
                 .headSha("head_sha")
-                .id(1L)
-                .latestCheckRunsCount(1L)
+                .id(3_000_000_000L)
+                .latestCheckRunsCount(1)
                 .nodeId("node_id")
-                .pullRequests(List.of(webhookCheckRunPullRequest()))
+                .pullRequests(List.of(CommonCatalogFixtures.webhookCheckRunPullRequest()))
                 .rerequestable(true)
                 .runsRerequestable(true)
                 .status(GitHubWebhookCheckSuiteRequestedCheckSuiteStatus.REQUESTED)
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
+                .url("url")
                 .build();
     }
 
     static GitHubWebhookCheckSuiteRequestedCheckSuiteApp webhookCheckSuiteRequestedCheckSuiteApp() {
         return GitHubWebhookCheckSuiteRequestedCheckSuiteAppBuilder.builder()
-                .clientId("client_id")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .description("description")
                 .events(List.of(GitHubWebhookCheckSuiteRequestedCheckSuiteAppEvent.BRANCH_PROTECTION_RULE))
-                .externalUrl("https://api.github.com/external_url")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
+                .externalUrl("external_url")
+                .htmlUrl("html_url")
+                .id(3_000_000_000L)
+                .clientId("client_id")
                 .name("name")
                 .nodeId("node_id")
-                .owner(webhookUser())
+                .owner(CommonCatalogFixtures.webhookUser())
                 .permissions(webhookCheckSuiteRequestedCheckSuiteAppPermissions())
                 .slug("slug")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
@@ -169,11 +160,11 @@ final class CheckSuiteCatalogFixtures {
     static GitHubWebhookCheckSuiteRequestedEvent webhookCheckSuiteRequestedEvent() {
         return GitHubWebhookCheckSuiteRequestedEventBuilder.builder()
                 .checkSuite(webhookCheckSuiteRequestedCheckSuite())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -182,36 +173,36 @@ final class CheckSuiteCatalogFixtures {
                 .after("after")
                 .app(webhookCheckSuiteRerequestedCheckSuiteApp())
                 .before("before")
-                .checkRunsUrl("https://api.github.com/check_runs_url")
+                .checkRunsUrl("check_runs_url")
                 .conclusion(GitHubWebhookDeploymentWorkflowRunConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .headBranch("head_branch")
-                .headCommit(webhookSimpleCommit())
+                .headCommit(CommonCatalogFixtures.webhookSimpleCommit())
                 .headSha("head_sha")
-                .id(1L)
-                .latestCheckRunsCount(1L)
+                .id(3_000_000_000L)
+                .latestCheckRunsCount(1)
                 .nodeId("node_id")
-                .pullRequests(List.of(webhookCheckRunPullRequest()))
+                .pullRequests(List.of(CommonCatalogFixtures.webhookCheckRunPullRequest()))
                 .rerequestable(true)
                 .runsRerequestable(true)
                 .status(GitHubWebhookCheckSuiteRequestedCheckSuiteStatus.REQUESTED)
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
+                .url("url")
                 .build();
     }
 
     static GitHubWebhookCheckSuiteRerequestedCheckSuiteApp webhookCheckSuiteRerequestedCheckSuiteApp() {
         return GitHubWebhookCheckSuiteRerequestedCheckSuiteAppBuilder.builder()
-                .clientId("client_id")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .description("description")
                 .events(List.of(GitHubWebhookCheckSuiteRerequestedCheckSuiteAppEvent.BRANCH_PROTECTION_RULE))
-                .externalUrl("https://api.github.com/external_url")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
+                .externalUrl("external_url")
+                .htmlUrl("html_url")
+                .id(3_000_000_000L)
+                .clientId("client_id")
                 .name("name")
                 .nodeId("node_id")
-                .owner(webhookUser())
+                .owner(CommonCatalogFixtures.webhookUser())
                 .permissions(webhookCheckSuiteRequestedCheckSuiteAppPermissions())
                 .slug("slug")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
@@ -221,38 +212,11 @@ final class CheckSuiteCatalogFixtures {
     static GitHubWebhookCheckSuiteRerequestedEvent webhookCheckSuiteRerequestedEvent() {
         return GitHubWebhookCheckSuiteRerequestedEventBuilder.builder()
                 .checkSuite(webhookCheckSuiteRerequestedCheckSuite())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
-                .build();
-    }
-
-    static GitHubWebhookUser webhookUser() {
-        return GitHubWebhookUserBuilder.builder()
-                .avatarUrl("https://api.github.com/avatar_url")
-                .deleted(true)
-                .email("email")
-                .eventsUrl("https://api.github.com/events_url{/id}")
-                .followersUrl("https://api.github.com/followers_url")
-                .followingUrl("https://api.github.com/following_url{/id}")
-                .gistsUrl("https://api.github.com/gists_url{/id}")
-                .gravatarId("gravatar_id")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
-                .login("login")
-                .name("name")
-                .nodeId("node_id")
-                .organizationsUrl("https://api.github.com/organizations_url")
-                .receivedEventsUrl("https://api.github.com/received_events_url")
-                .reposUrl("https://api.github.com/repos_url")
-                .siteAdmin(true)
-                .starredUrl("https://api.github.com/starred_url{/id}")
-                .subscriptionsUrl("https://api.github.com/subscriptions_url")
-                .type(GitHubWebhookUserType.BOT)
-                .url("https://api.github.com/url")
-                .userViewType("user_view_type")
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

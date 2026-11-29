@@ -20,7 +20,7 @@ class GitHubWebhookOrganizationCustomPropertyUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookOrganizationCustomPropertyUnknownActionEvent("future", null));
 

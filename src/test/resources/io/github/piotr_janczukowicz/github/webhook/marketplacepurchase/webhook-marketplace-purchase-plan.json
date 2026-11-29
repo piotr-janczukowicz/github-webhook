@@ -1,10 +1,10 @@
 {
   "bullets": [
-    "bullets"
+    "bullet"
   ],
   "description": "description",
   "has_free_trial": true,
-  "id": 1,
+  "id": 3000000000,
   "monthly_price_in_cents": 1,
   "name": "name",
   "price_model": "FREE",

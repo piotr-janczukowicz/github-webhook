@@ -2,8 +2,8 @@
   "color": "color",
   "default": true,
   "description": "description",
-  "id": 1,
+  "id": 3000000000,
   "name": "name",
   "node_id": "node_id",
-  "url": "https://api.github.com/url"
+  "url": "url"
 }

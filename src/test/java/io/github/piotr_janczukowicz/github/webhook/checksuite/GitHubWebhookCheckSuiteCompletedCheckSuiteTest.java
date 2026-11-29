@@ -4,116 +4,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCheckSuiteCompletedCheckSuiteTest {
 
-    @Test
-    void constructor_shouldThrow_whenAppNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .app(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("app");
+    private static GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder valid() {
+        return GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
+                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCheckRunsUrlNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .checkRunsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("checkRunsUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("app", valid().app(null)),
+                Arguments.of("checkRunsUrl", valid().checkRunsUrl(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("headCommit", valid().headCommit(null)),
+                Arguments.of("headSha", valid().headSha(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("pullRequests", valid().pullRequests(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .createdAt(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadCommitNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .headCommit(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headCommit");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadShaNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .headSha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headSha");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPullRequestsNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .pullRequests(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequests");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder builder =
-                GitHubWebhookCheckSuiteCompletedCheckSuiteBuilder.builder(
-                                CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

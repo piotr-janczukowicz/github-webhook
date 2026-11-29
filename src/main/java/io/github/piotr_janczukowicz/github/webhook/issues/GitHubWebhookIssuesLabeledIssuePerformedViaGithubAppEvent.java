@@ -1,15 +1,9 @@
 package io.github.piotr_janczukowicz.github.webhook.issues;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The list of events for the GitHub app */
-@CatalogSchema(
-        "webhooks/issues-labeled/requestBody/properties/issue/properties/performed_via_github_app/properties/events/items")
 public enum GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent {
     BRANCH_PROTECTION_RULE("branch_protection_rule"),
     CHECK_RUN("check_run"),
@@ -58,41 +52,33 @@ public enum GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent {
     WORKFLOW_RUN("workflow_run"),
     PULL_REQUEST_REVIEW_THREAD("pull_request_review_thread"),
     REMINDER("reminder"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent.class,
-                    GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent::wireValue);
+                    GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The issues labeled issue performed via github app event from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookIssuesLabeledIssuePerformedViaGithubAppEvent of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

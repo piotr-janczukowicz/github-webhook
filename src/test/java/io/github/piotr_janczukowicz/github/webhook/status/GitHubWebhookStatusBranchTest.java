@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookStatusBranchTest {
 
     @Test
-    void constructor_shouldThrow_whenCommitNull() {
+    void constructor_shouldRefuseNull_whenCommitIsNull() {
         final GitHubWebhookStatusBranchBuilder builder = GitHubWebhookStatusBranchBuilder.builder(
                         StatusCatalogFixtures.webhookStatusBranch())
                 .commit(null);
@@ -21,7 +21,7 @@ class GitHubWebhookStatusBranchTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookStatusBranchBuilder builder = GitHubWebhookStatusBranchBuilder.builder(
                         StatusCatalogFixtures.webhookStatusBranch())
                 .name(null);

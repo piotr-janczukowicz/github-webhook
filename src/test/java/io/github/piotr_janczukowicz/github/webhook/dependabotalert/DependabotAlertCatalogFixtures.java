@@ -1,17 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.dependabotalert;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookAdvisoryVulnerabilityFirstPatchedVersion;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -24,60 +13,60 @@ final class DependabotAlertCatalogFixtures {
     static GitHubWebhookDependabotAlertAssigneesChangedEvent webhookDependabotAlertAssigneesChangedEvent() {
         return GitHubWebhookDependabotAlertAssigneesChangedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertAutoDismissedEvent webhookDependabotAlertAutoDismissedEvent() {
         return GitHubWebhookDependabotAlertAutoDismissedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertAutoReopenedEvent webhookDependabotAlertAutoReopenedEvent() {
         return GitHubWebhookDependabotAlertAutoReopenedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertCreatedEvent webhookDependabotAlertCreatedEvent() {
         return GitHubWebhookDependabotAlertCreatedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertDismissalRequest webhookDependabotAlertDismissalRequest() {
         return GitHubWebhookDependabotAlertDismissalRequestBuilder.builder()
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .id(1L)
-                .requester(webhookDependabotAlertDismissalRequestRequester())
+                .id(3_000_000_000L)
                 .status(GitHubWebhookDependabotAlertDismissalRequestStatus.PENDING)
-                .url("https://api.github.com/url")
+                .requester(webhookDependabotAlertDismissalRequestRequester())
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .url("url")
                 .build();
     }
 
     static GitHubWebhookDependabotAlertDismissalRequestRequester webhookDependabotAlertDismissalRequestRequester() {
         return GitHubWebhookDependabotAlertDismissalRequestRequesterBuilder.builder()
-                .id(1L)
+                .id(3_000_000_000L)
                 .login("login")
                 .build();
     }
@@ -85,70 +74,71 @@ final class DependabotAlertCatalogFixtures {
     static GitHubWebhookDependabotAlertDismissedEvent webhookDependabotAlertDismissedEvent() {
         return GitHubWebhookDependabotAlertDismissedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertFixedAlert webhookDependabotAlertFixedAlert() {
         return GitHubWebhookDependabotAlertFixedAlertBuilder.builder()
-                .assignees(List.of(webhookSimpleUser()))
-                .autoDismissedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .number(1)
+                .state(GitHubWebhookDependabotAlertFixedAlertState.AUTO_DISMISSED)
                 .dependency(webhookDependabotAlertFixedAlertDependency())
-                .dismissalRequest(webhookDependabotAlertDismissalRequest())
-                .dismissedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .dismissedBy(webhookSimpleUser())
-                .dismissedComment("dismissed_comment")
-                .dismissedReason(GitHubWebhookDependabotAlertFixedAlertDismissedReason.FIX_STARTED)
-                .fixedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .htmlUrl("https://api.github.com/html_url")
-                .number(1L)
-                .reachability(webhookDependabotAlertFixedAlertReachability())
                 .securityAdvisory(webhookDependabotAlertFixedAlertSecurityAdvisory())
                 .securityVulnerability(webhookDependabotAlertFixedAlertSecurityVulnerability())
-                .state(GitHubWebhookDependabotAlertFixedAlertState.AUTO_DISMISSED)
+                .url("url")
+                .htmlUrl("html_url")
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
+                .dismissedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .dismissedBy(CommonCatalogFixtures.webhookSimpleUser())
+                .dismissedReason(GitHubWebhookDependabotAlertFixedAlertDismissedReason.FIX_STARTED)
+                .dismissedComment("dismissed_comment")
+                .fixedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .autoDismissedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .dismissalRequest(webhookDependabotAlertDismissalRequest())
+                .assignees(List.of(CommonCatalogFixtures.webhookSimpleUser()))
+                .reachability(webhookDependabotAlertFixedAlertReachability())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertFixedAlertDependency webhookDependabotAlertFixedAlertDependency() {
         return GitHubWebhookDependabotAlertFixedAlertDependencyBuilder.builder()
+                .packageValue(CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())
                 .manifestPath("manifest_path")
-                .packageValue(webhookDependabotAlertFixedAlertDependencyPackage())
-                .relationship(GitHubWebhookDependabotAlertFixedAlertDependencyRelationship.UNKNOWN)
-                .scope(GitHubWebhookDependabotAlertFixedAlertDependencyScope.DEVELOPMENT)
                 .versionRequirement("version_requirement")
+                .scope(GitHubWebhookDependabotAlertFixedAlertDependencyScope.DEVELOPMENT)
+                .relationship(GitHubWebhookDependabotAlertFixedAlertDependencyRelationship.UNKNOWN)
                 .build();
     }
 
     static GitHubWebhookDependabotAlertFixedAlertReachability webhookDependabotAlertFixedAlertReachability() {
         return GitHubWebhookDependabotAlertFixedAlertReachabilityBuilder.builder()
-                .reason(GitHubWebhookDependabotAlertFixedAlertReachabilityReason.UNKNOWN)
                 .verdict(GitHubWebhookDependabotAlertFixedAlertReachabilityVerdict.REACHABLE)
+                .reason(GitHubWebhookDependabotAlertFixedAlertReachabilityReason.UNKNOWN)
                 .build();
     }
 
     static GitHubWebhookDependabotAlertFixedAlertSecurityAdvisory webhookDependabotAlertFixedAlertSecurityAdvisory() {
         return GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryBuilder.builder()
-                .classification(GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryClassification.GENERAL)
-                .cveId("cve_id")
-                .cvssSeverities(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
-                .cwes(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
-                .description("description")
-                .epss(webhookDependabotAlertFixedAlertSecurityAdvisoryEpss())
                 .ghsaId("ghsa_id")
-                .identifiers(List.of(webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier()))
-                .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .references(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
-                .severity(GitHubWebhookDependabotAlertFixedAlertSecurityAdvisorySeverity.LOW)
+                .cveId("cve_id")
                 .summary("summary")
-                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .description("description")
                 .vulnerabilities(List.of(webhookDependabotAlertFixedAlertSecurityVulnerability()))
+                .severity(GitHubWebhookDependabotAlertFixedAlertSecurityAdvisorySeverity.LOW)
+                .classification(GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryClassification.GENERAL)
+                .cvssSeverities(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
+                .epss(webhookDependabotAlertFixedAlertSecurityAdvisoryEpss())
+                .cwes(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
+                .identifiers(
+                        List.of(CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier()))
+                .references(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
+                .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .withdrawnAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
@@ -164,87 +154,87 @@ final class DependabotAlertCatalogFixtures {
     static GitHubWebhookDependabotAlertFixedAlertSecurityVulnerability
             webhookDependabotAlertFixedAlertSecurityVulnerability() {
         return GitHubWebhookDependabotAlertFixedAlertSecurityVulnerabilityBuilder.builder()
-                .firstPatchedVersion(webhookAdvisoryVulnerabilityFirstPatchedVersion())
-                .packageValue(webhookDependabotAlertFixedAlertDependencyPackage())
+                .packageValue(CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())
                 .severity(GitHubWebhookDependabotAlertFixedAlertSecurityAdvisorySeverity.LOW)
                 .vulnerableVersionRange("vulnerable_version_range")
+                .firstPatchedVersion(CommonCatalogFixtures.webhookAdvisoryVulnerabilityFirstPatchedVersion())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertFixedEvent webhookDependabotAlertFixedEvent() {
         return GitHubWebhookDependabotAlertFixedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertReintroducedEvent webhookDependabotAlertReintroducedEvent() {
         return GitHubWebhookDependabotAlertReintroducedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertReopenedEvent webhookDependabotAlertReopenedEvent() {
         return GitHubWebhookDependabotAlertReopenedEventBuilder.builder()
                 .alert(webhookDependabotAlertFixedAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDependabotAlertWithdrawnAlert webhookDependabotAlertWithdrawnAlert() {
         return GitHubWebhookDependabotAlertWithdrawnAlertBuilder.builder()
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .dependency(webhookDependabotAlertWithdrawnAlertDependency())
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .nodeId("node_id")
-                .number(1L)
-                .securityAdvisory(webhookDependabotAlertWithdrawnAlertSecurityAdvisory())
+                .number(1)
                 .state(GitHubWebhookDependabotAlertWithdrawnAlertState.WITHDRAWN)
-                .url("https://api.github.com/url")
+                .dependency(webhookDependabotAlertWithdrawnAlertDependency())
+                .securityAdvisory(webhookDependabotAlertWithdrawnAlertSecurityAdvisory())
+                .url("url")
+                .htmlUrl("html_url")
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .withdrawnAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
 
     static GitHubWebhookDependabotAlertWithdrawnAlertDependency webhookDependabotAlertWithdrawnAlertDependency() {
         return GitHubWebhookDependabotAlertWithdrawnAlertDependencyBuilder.builder()
+                .packageValue(CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())
                 .manifestPath("manifest_path")
-                .packageValue(webhookDependabotAlertFixedAlertDependencyPackage())
-                .relationship(GitHubWebhookDependabotAlertFixedAlertDependencyRelationship.UNKNOWN)
-                .scope(GitHubWebhookDependabotAlertFixedAlertDependencyScope.DEVELOPMENT)
                 .versionRequirement("version_requirement")
+                .scope(GitHubWebhookDependabotAlertFixedAlertDependencyScope.DEVELOPMENT)
+                .relationship(GitHubWebhookDependabotAlertFixedAlertDependencyRelationship.UNKNOWN)
                 .build();
     }
 
     static GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisory
             webhookDependabotAlertWithdrawnAlertSecurityAdvisory() {
         return GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisoryBuilder.builder()
-                .cveId("cve_id")
                 .ghsaId("ghsa_id")
+                .cveId("cve_id")
                 .build();
     }
 
     static GitHubWebhookDependabotAlertWithdrawnEvent webhookDependabotAlertWithdrawnEvent() {
         return GitHubWebhookDependabotAlertWithdrawnEventBuilder.builder()
                 .alert(webhookDependabotAlertWithdrawnAlert())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

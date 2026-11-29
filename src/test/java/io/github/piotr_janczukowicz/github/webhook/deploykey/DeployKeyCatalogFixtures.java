@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.deploykey;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 
 final class DeployKeyCatalogFixtures {
@@ -16,12 +11,12 @@ final class DeployKeyCatalogFixtures {
 
     static GitHubWebhookDeployKeyCreatedEvent webhookDeployKeyCreatedEvent() {
         return GitHubWebhookDeployKeyCreatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .key(webhookDeployKeyCreatedKey())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -29,25 +24,25 @@ final class DeployKeyCatalogFixtures {
         return GitHubWebhookDeployKeyCreatedKeyBuilder.builder()
                 .addedBy("added_by")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .enabled(true)
-                .id(1L)
+                .id(3_000_000_000L)
                 .key("key")
                 .lastUsed("last_used")
                 .readOnly(true)
                 .title("title")
-                .url("https://api.github.com/url")
+                .url("url")
                 .verified(true)
+                .enabled(true)
                 .build();
     }
 
     static GitHubWebhookDeployKeyDeletedEvent webhookDeployKeyDeletedEvent() {
         return GitHubWebhookDeployKeyDeletedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .key(webhookDeployKeyCreatedKey())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

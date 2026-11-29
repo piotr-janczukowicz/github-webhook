@@ -4,92 +4,36 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestReviewEditedReviewTest {
 
-    @Test
-    void constructor_shouldThrow_whenLinksNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .links(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("links");
+    private static GitHubWebhookPullRequestReviewEditedReviewBuilder valid() {
+        return GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
+                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview());
     }
 
-    @Test
-    void constructor_shouldThrow_whenAuthorAssociationNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .authorAssociation(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("authorAssociation");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("links", valid().links(null)),
+                Arguments.of("authorAssociation", valid().authorAssociation(null)),
+                Arguments.of("commitId", valid().commitId(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("pullRequestUrl", valid().pullRequestUrl(null)),
+                Arguments.of("state", valid().state(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitIdNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .commitId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestReviewEditedReviewBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commitId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPullRequestUrlNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .pullRequestUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequestUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookPullRequestReviewEditedReviewBuilder builder =
-                GitHubWebhookPullRequestReviewEditedReviewBuilder.builder(
-                                PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview())
-                        .state(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -1,8 +1,8 @@
 {
+  "type": "code_scanning_alert_dismissal",
   "data": [
     {
       "alert_number": "alert_number"
     }
-  ],
-  "type": "code_scanning_alert_dismissal"
+  ]
 }

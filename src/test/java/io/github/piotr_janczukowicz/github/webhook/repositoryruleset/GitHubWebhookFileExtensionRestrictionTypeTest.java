@@ -1,42 +1,18 @@
 package io.github.piotr_janczukowicz.github.webhook.repositoryruleset;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
-
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 
 @UnitTest
-class GitHubWebhookFileExtensionRestrictionTypeTest {
+class GitHubWebhookFileExtensionRestrictionTypeTest
+        extends AbstractOpenStringEnumTest<GitHubWebhookFileExtensionRestrictionType> {
 
-    @ParameterizedTest
-    @CsvSource({"'file_extension_restriction',FILE_EXTENSION_RESTRICTION"})
-    void fromWire_shouldReturnConstant_whenKnownValue(
-            final String wire, final GitHubWebhookFileExtensionRestrictionType value) {
-        final GitHubWebhookFileExtensionRestrictionType decoded =
-                GitHubWebhookFileExtensionRestrictionType.fromWire(wire);
-
-        assertSoftly(softly -> {
-            softly.assertThat(decoded).isEqualTo(value);
-            softly.assertThat(decoded.wireValue()).isEqualTo(wire);
-        });
-    }
-
-    @Test
-    void fromWire_shouldReturnUnknown_whenValueNotKnown() {
-        final GitHubWebhookFileExtensionRestrictionType decoded =
-                GitHubWebhookFileExtensionRestrictionType.fromWire("a value this library does not know");
-
-        assertThat(decoded).isEqualTo(GitHubWebhookFileExtensionRestrictionType.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldThrowNullPointerException_whenValueNull() {
-        final Throwable thrown = catchThrowable(() -> GitHubWebhookFileExtensionRestrictionType.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("value");
+    GitHubWebhookFileExtensionRestrictionTypeTest() {
+        super(
+                GitHubWebhookFileExtensionRestrictionType.class,
+                GitHubWebhookFileExtensionRestrictionType::of,
+                GitHubWebhookFileExtensionRestrictionType::value,
+                "unknown-value",
+                GitHubWebhookFileExtensionRestrictionType.UNRECOGNIZED);
     }
 }

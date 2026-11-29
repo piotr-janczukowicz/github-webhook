@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppTest {
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder.builder(
-                                IssueCommentCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubApp())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder valid() {
+        return GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder.builder(
+                IssueCommentCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubApp());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder.builder(
-                                IssueCommentCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubApp())
-                        .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder.builder(
-                                IssueCommentCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubApp())
-                        .nodeId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

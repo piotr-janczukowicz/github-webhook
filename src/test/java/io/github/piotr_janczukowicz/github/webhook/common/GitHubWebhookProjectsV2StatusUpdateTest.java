@@ -4,41 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookProjectsV2StatusUpdateTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookProjectsV2StatusUpdateBuilder builder = GitHubWebhookProjectsV2StatusUpdateBuilder.builder(
-                        CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookProjectsV2StatusUpdateBuilder valid() {
+        return GitHubWebhookProjectsV2StatusUpdateBuilder.builder(
+                CommonCatalogFixtures.webhookProjectsV2StatusUpdate());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookProjectsV2StatusUpdateBuilder builder = GitHubWebhookProjectsV2StatusUpdateBuilder.builder(
-                        CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookProjectsV2StatusUpdateBuilder builder = GitHubWebhookProjectsV2StatusUpdateBuilder.builder(
-                        CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
-                .updatedAt(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookProjectsV2StatusUpdateBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -16,11 +16,11 @@
   "linear_history_requirement_enforcement_level": {
     "from": "off"
   },
-  "lock_allows_fork_sync": {
-    "from": true
-  },
   "lock_branch_enforcement_level": {
     "from": "off"
+  },
+  "lock_allows_fork_sync": {
+    "from": true
   },
   "pull_request_reviews_enforcement_level": {
     "from": "off"

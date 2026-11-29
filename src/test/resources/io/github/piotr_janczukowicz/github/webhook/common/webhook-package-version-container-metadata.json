@@ -1,9 +1,9 @@
 {
   "labels": {
-    "key": {}
+    "key": "value"
   },
   "manifest": {
-    "key": {}
+    "key": "value"
   },
   "tag": {
     "digest": "digest",

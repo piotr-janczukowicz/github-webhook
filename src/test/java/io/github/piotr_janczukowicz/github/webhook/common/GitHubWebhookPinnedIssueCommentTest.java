@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPinnedIssueCommentTest {
 
     @Test
-    void constructor_shouldThrow_whenPinnedAtNull() {
+    void constructor_shouldRefuseNull_whenPinnedAtIsNull() {
         final GitHubWebhookPinnedIssueCommentBuilder builder = GitHubWebhookPinnedIssueCommentBuilder.builder(
                         CommonCatalogFixtures.webhookPinnedIssueComment())
                 .pinnedAt(null);

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMergeGroupDestroyedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenMergeGroupNull() {
+    void constructor_shouldRefuseNull_whenMergeGroupIsNull() {
         final GitHubWebhookMergeGroupDestroyedEventBuilder builder =
                 GitHubWebhookMergeGroupDestroyedEventBuilder.builder(
                                 MergeGroupCatalogFixtures.webhookMergeGroupDestroyedEvent())

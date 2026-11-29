@@ -1,52 +1,39 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The issue assignee type. */
-@CatalogSchema("webhooks/issue-comment-created/requestBody/properties/issue/properties/assignee/properties/type")
 public enum GitHubWebhookIssueAssigneeType {
     BOT("Bot"),
     USER("User"),
     ORGANIZATION("Organization"),
     MANNEQUIN("Mannequin"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookIssueAssigneeType> WIRE_INDEX =
-            EnumUtils.index(GitHubWebhookIssueAssigneeType.class, GitHubWebhookIssueAssigneeType::wireValue);
+    private static final EnumUtils.ValueIndex<GitHubWebhookIssueAssigneeType> VALUE_INDEX =
+            EnumUtils.index(GitHubWebhookIssueAssigneeType.class, GitHubWebhookIssueAssigneeType::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookIssueAssigneeType(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookIssueAssigneeType(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The issue assignee type from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookIssueAssigneeType fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookIssueAssigneeType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

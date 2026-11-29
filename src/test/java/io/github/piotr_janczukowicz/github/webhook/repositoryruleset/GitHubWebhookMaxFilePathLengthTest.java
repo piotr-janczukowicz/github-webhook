@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMaxFilePathLengthTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookMaxFilePathLengthBuilder builder = GitHubWebhookMaxFilePathLengthBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookMaxFilePathLength())
                 .type(null);

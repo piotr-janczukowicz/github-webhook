@@ -4,74 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSimpleCommitTest {
 
-    @Test
-    void constructor_shouldThrow_whenAuthorNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .author(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("author");
+    private static GitHubWebhookSimpleCommitBuilder valid() {
+        return GitHubWebhookSimpleCommitBuilder.builder(CommonCatalogFixtures.webhookSimpleCommit());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitterNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .committer(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("committer");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("author", valid().author(null)),
+                Arguments.of("committer", valid().committer(null)),
+                Arguments.of("id", valid().id(null)),
+                Arguments.of("message", valid().message(null)),
+                Arguments.of("timestamp", valid().timestamp(null)),
+                Arguments.of("treeId", valid().treeId(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenIdNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .id(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSimpleCommitBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("id");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenMessageNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .message(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("message");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTimestampNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .timestamp(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("timestamp");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTreeIdNull() {
-        final GitHubWebhookSimpleCommitBuilder builder = GitHubWebhookSimpleCommitBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleCommit())
-                .treeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("treeId");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

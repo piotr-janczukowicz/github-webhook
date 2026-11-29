@@ -1,16 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.securityadvisory;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookAdvisoryVulnerabilityFirstPatchedVersion;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -22,35 +12,35 @@ final class SecurityAdvisoryCatalogFixtures {
 
     static GitHubWebhookSecurityAdvisoryPublishedEvent webhookSecurityAdvisoryPublishedEvent() {
         return GitHubWebhookSecurityAdvisoryPublishedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .securityAdvisory(webhookSecurityAdvisoryUpdatedSecurityAdvisory())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSecurityAdvisoryUpdatedEvent webhookSecurityAdvisoryUpdatedEvent() {
         return GitHubWebhookSecurityAdvisoryUpdatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .securityAdvisory(webhookSecurityAdvisoryUpdatedSecurityAdvisory())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisory webhookSecurityAdvisoryUpdatedSecurityAdvisory() {
         return GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryBuilder.builder()
-                .cvssSeverities(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
-                .cwes(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
+                .cvssSeverities(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
+                .cwes(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
                 .description("description")
                 .ghsaId("ghsa_id")
                 .identifiers(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifier()))
                 .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .references(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
+                .references(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
                 .severity("severity")
                 .summary("summary")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
@@ -70,8 +60,8 @@ final class SecurityAdvisoryCatalogFixtures {
     static GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerability
             webhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerability() {
         return GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerabilityBuilder.builder()
-                .firstPatchedVersion(webhookAdvisoryVulnerabilityFirstPatchedVersion())
-                .packageValue(webhookDependabotAlertFixedAlertDependencyPackage())
+                .firstPatchedVersion(CommonCatalogFixtures.webhookAdvisoryVulnerabilityFirstPatchedVersion())
+                .packageValue(CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage())
                 .severity("severity")
                 .vulnerableVersionRange("vulnerable_version_range")
                 .build();
@@ -79,24 +69,24 @@ final class SecurityAdvisoryCatalogFixtures {
 
     static GitHubWebhookSecurityAdvisoryWithdrawnEvent webhookSecurityAdvisoryWithdrawnEvent() {
         return GitHubWebhookSecurityAdvisoryWithdrawnEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .securityAdvisory(webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisory webhookSecurityAdvisoryWithdrawnSecurityAdvisory() {
         return GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder()
-                .cvssSeverities(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
-                .cwes(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
+                .cvssSeverities(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
+                .cwes(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
                 .description("description")
                 .ghsaId("ghsa_id")
                 .identifiers(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifier()))
                 .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .references(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
+                .references(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference()))
                 .severity("severity")
                 .summary("summary")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))

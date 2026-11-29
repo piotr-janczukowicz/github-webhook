@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMemberAddedChangesRoleNameTest {
 
     @Test
-    void constructor_shouldThrow_whenToNull() {
+    void constructor_shouldRefuseNull_whenToIsNull() {
         final GitHubWebhookMemberAddedChangesRoleNameBuilder builder =
                 GitHubWebhookMemberAddedChangesRoleNameBuilder.builder(
                                 MemberCatalogFixtures.webhookMemberAddedChangesRoleName())

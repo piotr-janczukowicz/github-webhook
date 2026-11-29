@@ -1,10 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.mergegroup;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.OffsetDateTime;
 
 final class MergeGroupCatalogFixtures {
@@ -15,50 +11,50 @@ final class MergeGroupCatalogFixtures {
 
     static GitHubWebhookMergeGroup webhookMergeGroup() {
         return GitHubWebhookMergeGroupBuilder.builder()
-                .baseRef("base_ref")
-                .baseSha("base_sha")
-                .headCommit(webhookSimpleCommit())
-                .headRef("head_ref")
                 .headSha("head_sha")
+                .headRef("head_ref")
+                .baseSha("base_sha")
+                .baseRef("base_ref")
+                .headCommit(webhookSimpleCommit())
                 .build();
     }
 
     static GitHubWebhookMergeGroupChecksRequestedEvent webhookMergeGroupChecksRequestedEvent() {
         return GitHubWebhookMergeGroupChecksRequestedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .mergeGroup(webhookMergeGroup())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookMergeGroupDestroyedEvent webhookMergeGroupDestroyedEvent() {
         return GitHubWebhookMergeGroupDestroyedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .mergeGroup(webhookMergeGroup())
-                .organization(webhookOrganizationSimple())
                 .reason(GitHubWebhookMergeGroupDestroyedReason.MERGED)
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .mergeGroup(webhookMergeGroup())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSimpleCommit webhookSimpleCommit() {
         return GitHubWebhookSimpleCommitBuilder.builder()
-                .author(webhookSimpleCommitAuthor())
-                .committer(webhookSimpleCommitAuthor())
                 .id("7638417db6d59f3c431d3e1f261cc637155684cd")
+                .treeId("tree_id")
                 .message("Fix #42")
                 .timestamp(OffsetDateTime.parse("2026-01-01T00:00:00Z"))
-                .treeId("tree_id")
+                .author(webhookSimpleCommitAuthor())
+                .committer(webhookSimpleCommitAuthor())
                 .build();
     }
 
     static GitHubWebhookSimpleCommitAuthor webhookSimpleCommitAuthor() {
         return GitHubWebhookSimpleCommitAuthorBuilder.builder()
-                .email("monalisa.octocat@example.com")
                 .name("Monalisa Octocat")
+                .email("monalisa.octocat@example.com")
                 .build();
     }
 }

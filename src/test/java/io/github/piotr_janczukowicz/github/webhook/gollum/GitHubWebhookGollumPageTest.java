@@ -4,63 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookGollumPageTest {
 
-    @Test
-    void constructor_shouldThrow_whenActionNull() {
-        final GitHubWebhookGollumPageBuilder builder = GitHubWebhookGollumPageBuilder.builder(
-                        GollumCatalogFixtures.webhookGollumPage())
-                .action(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("action");
+    private static GitHubWebhookGollumPageBuilder valid() {
+        return GitHubWebhookGollumPageBuilder.builder(GollumCatalogFixtures.webhookGollumPage());
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookGollumPageBuilder builder = GitHubWebhookGollumPageBuilder.builder(
-                        GollumCatalogFixtures.webhookGollumPage())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("action", valid().action(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("pageName", valid().pageName(null)),
+                Arguments.of("sha", valid().sha(null)),
+                Arguments.of("title", valid().title(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenPageNameNull() {
-        final GitHubWebhookGollumPageBuilder builder = GitHubWebhookGollumPageBuilder.builder(
-                        GollumCatalogFixtures.webhookGollumPage())
-                .pageName(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookGollumPageBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pageName");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookGollumPageBuilder builder = GitHubWebhookGollumPageBuilder.builder(
-                        GollumCatalogFixtures.webhookGollumPage())
-                .sha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTitleNull() {
-        final GitHubWebhookGollumPageBuilder builder = GitHubWebhookGollumPageBuilder.builder(
-                        GollumCatalogFixtures.webhookGollumPage())
-                .title(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("title");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

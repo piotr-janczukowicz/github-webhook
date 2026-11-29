@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSponsorshipTierTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookSponsorshipTierBuilder builder = GitHubWebhookSponsorshipTierBuilder.builder(
-                        SponsorshipCatalogFixtures.webhookSponsorshipTier())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookSponsorshipTierBuilder valid() {
+        return GitHubWebhookSponsorshipTierBuilder.builder(SponsorshipCatalogFixtures.webhookSponsorshipTier());
     }
 
-    @Test
-    void constructor_shouldThrow_whenDescriptionNull() {
-        final GitHubWebhookSponsorshipTierBuilder builder = GitHubWebhookSponsorshipTierBuilder.builder(
-                        SponsorshipCatalogFixtures.webhookSponsorshipTier())
-                .description(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("description");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("description", valid().description(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookSponsorshipTierBuilder builder = GitHubWebhookSponsorshipTierBuilder.builder(
-                        SponsorshipCatalogFixtures.webhookSponsorshipTier())
-                .name(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSponsorshipTierBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookSponsorshipTierBuilder builder = GitHubWebhookSponsorshipTierBuilder.builder(
-                        SponsorshipCatalogFixtures.webhookSponsorshipTier())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

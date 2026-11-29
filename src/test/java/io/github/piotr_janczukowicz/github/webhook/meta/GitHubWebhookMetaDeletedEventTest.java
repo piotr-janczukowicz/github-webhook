@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMetaDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenHookNull() {
+    void constructor_shouldRefuseNull_whenHookIsNull() {
         final GitHubWebhookMetaDeletedEventBuilder builder = GitHubWebhookMetaDeletedEventBuilder.builder(
                         MetaCatalogFixtures.webhookMetaDeletedEvent())
                 .hook(null);

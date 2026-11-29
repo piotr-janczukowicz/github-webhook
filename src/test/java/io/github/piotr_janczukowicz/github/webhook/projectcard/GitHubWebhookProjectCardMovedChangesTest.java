@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectCardMovedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenColumnIdNull() {
+    void constructor_shouldRefuseNull_whenColumnIdIsNull() {
         final GitHubWebhookProjectCardMovedChangesBuilder builder = GitHubWebhookProjectCardMovedChangesBuilder.builder(
                         ProjectCardCatalogFixtures.webhookProjectCardMovedChanges())
                 .columnId(null);

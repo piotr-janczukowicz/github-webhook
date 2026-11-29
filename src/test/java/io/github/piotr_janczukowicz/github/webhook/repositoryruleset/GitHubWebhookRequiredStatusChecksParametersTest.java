@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRequiredStatusChecksParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenRequiredStatusChecksNull() {
+    void constructor_shouldRefuseNull_whenRequiredStatusChecksIsNull() {
         final GitHubWebhookRequiredStatusChecksParametersBuilder builder =
                 GitHubWebhookRequiredStatusChecksParametersBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRequiredStatusChecksParameters())

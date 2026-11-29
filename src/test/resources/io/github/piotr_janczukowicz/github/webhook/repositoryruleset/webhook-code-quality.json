@@ -1,6 +1,6 @@
 {
+  "type": "code_quality",
   "parameters": {
     "severity": "errors"
-  },
-  "type": "code_quality"
+  }
 }

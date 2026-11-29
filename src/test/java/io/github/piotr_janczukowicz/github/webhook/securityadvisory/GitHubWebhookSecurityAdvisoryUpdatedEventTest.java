@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecurityAdvisoryUpdatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenSecurityAdvisoryNull() {
+    void constructor_shouldRefuseNull_whenSecurityAdvisoryIsNull() {
         final GitHubWebhookSecurityAdvisoryUpdatedEventBuilder builder =
                 GitHubWebhookSecurityAdvisoryUpdatedEventBuilder.builder(
                                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryUpdatedEvent())

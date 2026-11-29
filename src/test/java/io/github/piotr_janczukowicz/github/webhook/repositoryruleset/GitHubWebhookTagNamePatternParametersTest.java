@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookTagNamePatternParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenOperatorNull() {
+    void constructor_shouldRefuseNull_whenOperatorIsNull() {
         final GitHubWebhookTagNamePatternParametersBuilder builder =
                 GitHubWebhookTagNamePatternParametersBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookTagNamePatternParameters())
@@ -22,7 +22,7 @@ class GitHubWebhookTagNamePatternParametersTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPatternNull() {
+    void constructor_shouldRefuseNull_whenPatternIsNull() {
         final GitHubWebhookTagNamePatternParametersBuilder builder =
                 GitHubWebhookTagNamePatternParametersBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookTagNamePatternParameters())

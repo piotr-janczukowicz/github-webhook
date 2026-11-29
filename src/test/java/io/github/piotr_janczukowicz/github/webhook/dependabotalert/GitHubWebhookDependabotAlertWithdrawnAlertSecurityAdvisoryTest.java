@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisoryTest {
 
     @Test
-    void constructor_shouldThrow_whenGhsaIdNull() {
+    void constructor_shouldRefuseNull_whenGhsaIdIsNull() {
         final GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisoryBuilder builder =
                 GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisoryBuilder.builder(
                                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnAlertSecurityAdvisory())

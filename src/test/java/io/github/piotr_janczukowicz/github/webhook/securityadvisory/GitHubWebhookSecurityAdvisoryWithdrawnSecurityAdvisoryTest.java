@@ -4,140 +4,40 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryTest {
 
-    @Test
-    void constructor_shouldThrow_whenCwesNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .cwes(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("cwes");
+    private static GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder valid() {
+        return GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
+                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory());
     }
 
-    @Test
-    void constructor_shouldThrow_whenDescriptionNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .description(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("description");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("cwes", valid().cwes(null)),
+                Arguments.of("description", valid().description(null)),
+                Arguments.of("ghsaId", valid().ghsaId(null)),
+                Arguments.of("identifiers", valid().identifiers(null)),
+                Arguments.of("publishedAt", valid().publishedAt(null)),
+                Arguments.of("references", valid().references(null)),
+                Arguments.of("severity", valid().severity(null)),
+                Arguments.of("summary", valid().summary(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("vulnerabilities", valid().vulnerabilities(null)),
+                Arguments.of("withdrawnAt", valid().withdrawnAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenGhsaIdNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .ghsaId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ghsaId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenIdentifiersNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .identifiers(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("identifiers");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPublishedAtNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .publishedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("publishedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReferencesNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .references(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("references");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSeverityNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .severity(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("severity");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSummaryNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .summary(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("summary");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenVulnerabilitiesNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .vulnerabilities(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("vulnerabilities");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenWithdrawnAtNull() {
-        final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder builder =
-                GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryBuilder.builder(
-                                SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory())
-                        .withdrawnAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("withdrawnAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

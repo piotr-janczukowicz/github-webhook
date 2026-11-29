@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDiscussionCommentEditedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenChangesNull() {
-        final GitHubWebhookDiscussionCommentEditedEventBuilder builder =
-                GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent())
-                        .changes(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("changes");
+    private static GitHubWebhookDiscussionCommentEditedEventBuilder valid() {
+        return GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
+                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommentNull() {
-        final GitHubWebhookDiscussionCommentEditedEventBuilder builder =
-                GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent())
-                        .comment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("comment");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("changes", valid().changes(null)),
+                Arguments.of("comment", valid().comment(null)),
+                Arguments.of("discussion", valid().discussion(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenDiscussionNull() {
-        final GitHubWebhookDiscussionCommentEditedEventBuilder builder =
-                GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent())
-                        .discussion(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDiscussionCommentEditedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("discussion");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookDiscussionCommentEditedEventBuilder builder =
-                GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookDiscussionCommentEditedEventBuilder builder =
-                GitHubWebhookDiscussionCommentEditedEventBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

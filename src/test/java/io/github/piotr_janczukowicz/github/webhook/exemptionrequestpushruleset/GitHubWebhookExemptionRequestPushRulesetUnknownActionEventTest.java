@@ -20,7 +20,7 @@ class GitHubWebhookExemptionRequestPushRulesetUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookExemptionRequestPushRulesetUnknownActionEvent("future", null));
 

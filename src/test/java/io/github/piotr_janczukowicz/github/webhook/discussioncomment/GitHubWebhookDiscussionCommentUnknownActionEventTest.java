@@ -20,7 +20,7 @@ class GitHubWebhookDiscussionCommentUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookDiscussionCommentUnknownActionEvent("future", null));
 

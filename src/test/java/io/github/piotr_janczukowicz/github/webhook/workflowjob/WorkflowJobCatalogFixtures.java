@@ -1,12 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.workflowjob;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDeployment;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -22,49 +16,49 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .headBranch("head_branch")
                 .headSha("head_sha")
                 .htmlUrl("html_url")
-                .id(1L)
-                .labels(List.of("labels"))
+                .id(3_000_000_000L)
+                .labels(List.of("label"))
                 .name("name")
                 .nodeId("node_id")
-                .runAttempt(1L)
-                .runId(1L)
+                .runAttempt(1)
+                .runId(3_000_000_000L)
                 .runUrl("run_url")
-                .runnerGroupId(1L)
+                .runnerGroupId(3_000_000_000L)
                 .runnerGroupName("runner_group_name")
-                .runnerId(1L)
+                .runnerId(3_000_000_000L)
                 .runnerName("runner_name")
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobStatus.QUEUED)
+                .headBranch("head_branch")
+                .workflowName("workflow_name")
                 .steps(List.of(webhookWorkflowStep()))
                 .url("url")
-                .workflowName("workflow_name")
                 .build();
     }
 
     static GitHubWebhookWorkflowJobCompletedEvent webhookWorkflowJobCompletedEvent() {
         return GitHubWebhookWorkflowJobCompletedEventBuilder.builder()
-                .deployment(webhookDeployment())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .workflowJob(webhookWorkflowJob())
+                .deployment(CommonCatalogFixtures.webhookDeployment())
                 .build();
     }
 
     static GitHubWebhookWorkflowJobInProgressEvent webhookWorkflowJobInProgressEvent() {
         return GitHubWebhookWorkflowJobInProgressEventBuilder.builder()
-                .deployment(webhookDeployment())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .workflowJob(webhookWorkflowJobInProgressWorkflowJob())
+                .deployment(CommonCatalogFixtures.webhookDeployment())
                 .build();
     }
 
@@ -74,25 +68,25 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobInProgressWorkflowJobConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .headBranch("head_branch")
                 .headSha("head_sha")
                 .htmlUrl("html_url")
-                .id(1L)
-                .labels(List.of("labels"))
+                .id(3_000_000_000L)
+                .labels(List.of("label"))
                 .name("name")
                 .nodeId("node_id")
-                .runAttempt(1L)
-                .runId(1L)
+                .runAttempt(1)
+                .runId(3_000_000_000L)
                 .runUrl("run_url")
-                .runnerGroupId(1L)
+                .runnerGroupId(3_000_000_000L)
                 .runnerGroupName("runner_group_name")
-                .runnerId(1L)
+                .runnerId(3_000_000_000L)
                 .runnerName("runner_name")
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobInProgressWorkflowJobStatus.IN_PROGRESS)
+                .headBranch("head_branch")
+                .workflowName("workflow_name")
                 .steps(List.of(webhookWorkflowJobInProgressWorkflowJobStep()))
                 .url("url")
-                .workflowName("workflow_name")
                 .build();
     }
 
@@ -101,7 +95,7 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobInProgressWorkflowJobStepConclusion.FAILURE)
                 .name("name")
-                .number(1L)
+                .number(1)
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobInProgressWorkflowJobStepStatus.IN_PROGRESS)
                 .build();
@@ -109,41 +103,41 @@ final class WorkflowJobCatalogFixtures {
 
     static GitHubWebhookWorkflowJobQueuedEvent webhookWorkflowJobQueuedEvent() {
         return GitHubWebhookWorkflowJobQueuedEventBuilder.builder()
-                .deployment(webhookDeployment())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .workflowJob(webhookWorkflowJobQueuedWorkflowJob())
+                .deployment(CommonCatalogFixtures.webhookDeployment())
                 .build();
     }
 
     static GitHubWebhookWorkflowJobQueuedWorkflowJob webhookWorkflowJobQueuedWorkflowJob() {
         return GitHubWebhookWorkflowJobQueuedWorkflowJobBuilder.builder()
-                .checkRunUrl("https://api.github.com/check_run_url")
+                .checkRunUrl("check_run_url")
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion("conclusion")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .headBranch("head_branch")
                 .headSha("head_sha")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
-                .labels(List.of("labels"))
+                .htmlUrl("html_url")
+                .id(3_000_000_000L)
+                .labels(List.of("label"))
                 .name("name")
                 .nodeId("node_id")
-                .runAttempt(1L)
-                .runId(1L)
-                .runUrl("https://api.github.com/run_url")
-                .runnerGroupId(1L)
+                .runAttempt(1)
+                .runId(3_000_000_000L)
+                .runUrl("run_url")
+                .runnerGroupId(3_000_000_000L)
                 .runnerGroupName("runner_group_name")
-                .runnerId(1L)
+                .runnerId(3_000_000_000L)
                 .runnerName("runner_name")
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobStatus.QUEUED)
-                .steps(List.of(webhookWorkflowJobQueuedWorkflowJobStep()))
-                .url("https://api.github.com/url")
+                .headBranch("head_branch")
                 .workflowName("workflow_name")
+                .steps(List.of(webhookWorkflowJobQueuedWorkflowJobStep()))
+                .url("url")
                 .build();
     }
 
@@ -152,7 +146,7 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobInProgressWorkflowJobStepConclusion.FAILURE)
                 .name("name")
-                .number(1L)
+                .number(1)
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobQueuedWorkflowJobStepStatus.COMPLETED)
                 .build();
@@ -160,41 +154,41 @@ final class WorkflowJobCatalogFixtures {
 
     static GitHubWebhookWorkflowJobWaitingEvent webhookWorkflowJobWaitingEvent() {
         return GitHubWebhookWorkflowJobWaitingEventBuilder.builder()
-                .deployment(webhookDeployment())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .workflowJob(webhookWorkflowJobWaitingWorkflowJob())
+                .deployment(CommonCatalogFixtures.webhookDeployment())
                 .build();
     }
 
     static GitHubWebhookWorkflowJobWaitingWorkflowJob webhookWorkflowJobWaitingWorkflowJob() {
         return GitHubWebhookWorkflowJobWaitingWorkflowJobBuilder.builder()
-                .checkRunUrl("https://api.github.com/check_run_url")
+                .checkRunUrl("check_run_url")
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion("conclusion")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .headBranch("head_branch")
                 .headSha("head_sha")
-                .htmlUrl("https://api.github.com/html_url")
-                .id(1L)
-                .labels(List.of("labels"))
+                .htmlUrl("html_url")
+                .id(3_000_000_000L)
+                .labels(List.of("label"))
                 .name("name")
                 .nodeId("node_id")
-                .runAttempt(1L)
-                .runId(1L)
-                .runUrl("https://api.github.com/run_url")
-                .runnerGroupId(1L)
+                .runAttempt(1)
+                .runId(3_000_000_000L)
+                .runUrl("run_url")
+                .runnerGroupId(3_000_000_000L)
                 .runnerGroupName("runner_group_name")
-                .runnerId(1L)
+                .runnerId(3_000_000_000L)
                 .runnerName("runner_name")
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .headBranch("head_branch")
+                .workflowName("workflow_name")
                 .status(GitHubWebhookWorkflowJobStatus.QUEUED)
                 .steps(List.of(webhookWorkflowJobWaitingWorkflowJobStep()))
-                .url("https://api.github.com/url")
-                .workflowName("workflow_name")
+                .url("url")
                 .build();
     }
 
@@ -203,7 +197,7 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobInProgressWorkflowJobStepConclusion.FAILURE)
                 .name("name")
-                .number(1L)
+                .number(1)
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus.COMPLETED)
                 .build();
@@ -214,7 +208,7 @@ final class WorkflowJobCatalogFixtures {
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookWorkflowJobInProgressWorkflowJobStepConclusion.FAILURE)
                 .name("name")
-                .number(1L)
+                .number(1)
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .status(GitHubWebhookWorkflowJobInProgressWorkflowJobStatus.IN_PROGRESS)
                 .build();

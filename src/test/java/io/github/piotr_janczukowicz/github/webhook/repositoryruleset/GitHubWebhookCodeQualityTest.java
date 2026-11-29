@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCodeQualityTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookCodeQualityBuilder builder = GitHubWebhookCodeQualityBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookCodeQuality())
                 .type(null);

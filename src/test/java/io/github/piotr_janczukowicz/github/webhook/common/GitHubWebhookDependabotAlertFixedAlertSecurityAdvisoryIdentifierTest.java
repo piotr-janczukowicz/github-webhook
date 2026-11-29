@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierBuilder builder =
                 GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierBuilder.builder(
                                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier())
@@ -22,7 +22,7 @@ class GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenValueNull() {
+    void constructor_shouldRefuseNull_whenValueIsNull() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierBuilder builder =
                 GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierBuilder.builder(
                                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier())

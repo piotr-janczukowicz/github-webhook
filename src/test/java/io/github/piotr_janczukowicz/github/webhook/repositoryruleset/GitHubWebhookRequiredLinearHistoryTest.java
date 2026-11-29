@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRequiredLinearHistoryTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookRequiredLinearHistoryBuilder builder = GitHubWebhookRequiredLinearHistoryBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookRequiredLinearHistory())
                 .type(null);

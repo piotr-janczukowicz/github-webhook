@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCodeCoverageTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookCodeCoverageBuilder builder = GitHubWebhookCodeCoverageBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookCodeCoverage())
                 .type(null);

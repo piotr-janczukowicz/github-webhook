@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.marketplacepurchase;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -23,13 +18,13 @@ final class MarketplacePurchaseCatalogFixtures {
                 .nextBillingDate("next_billing_date")
                 .onFreeTrial(true)
                 .plan(webhookMarketplacePurchasePlan())
-                .unitCount(1L)
+                .unitCount(1)
                 .build();
     }
 
     static GitHubWebhookMarketplacePurchaseAccount webhookMarketplacePurchaseAccount() {
         return GitHubWebhookMarketplacePurchaseAccountBuilder.builder()
-                .id(1L)
+                .id(3_000_000_000L)
                 .login("login")
                 .nodeId("node_id")
                 .organizationBillingEmail("organization_billing_email")
@@ -40,13 +35,13 @@ final class MarketplacePurchaseCatalogFixtures {
     static GitHubWebhookMarketplacePurchaseCancelledEvent webhookMarketplacePurchaseCancelledEvent() {
         return GitHubWebhookMarketplacePurchaseCancelledEventBuilder.builder()
                 .effectiveDate(Instant.parse("2026-01-01T00:00:00Z"))
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .marketplacePurchase(webhookMarketplacePurchase())
-                .organization(webhookOrganizationSimple())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .previousMarketplacePurchase(webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -58,20 +53,20 @@ final class MarketplacePurchaseCatalogFixtures {
                 .nextBillingDate("next_billing_date")
                 .onFreeTrial(true)
                 .plan(webhookMarketplacePurchasePlan())
-                .unitCount(1L)
+                .unitCount(1)
                 .build();
     }
 
     static GitHubWebhookMarketplacePurchaseChangedEvent webhookMarketplacePurchaseChangedEvent() {
         return GitHubWebhookMarketplacePurchaseChangedEventBuilder.builder()
                 .effectiveDate(Instant.parse("2026-01-01T00:00:00Z"))
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .marketplacePurchase(webhookMarketplacePurchase())
-                .organization(webhookOrganizationSimple())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .previousMarketplacePurchase(webhookMarketplacePurchaseChangedPreviousMarketplacePurchase())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -84,7 +79,7 @@ final class MarketplacePurchaseCatalogFixtures {
                 .nextBillingDate("next_billing_date")
                 .onFreeTrial(true)
                 .plan(webhookMarketplacePurchasePlan())
-                .unitCount(1L)
+                .unitCount(1)
                 .build();
     }
 
@@ -92,53 +87,53 @@ final class MarketplacePurchaseCatalogFixtures {
             webhookMarketplacePurchasePendingChangeCancelledEvent() {
         return GitHubWebhookMarketplacePurchasePendingChangeCancelledEventBuilder.builder()
                 .effectiveDate(Instant.parse("2026-01-01T00:00:00Z"))
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .marketplacePurchase(webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase())
-                .organization(webhookOrganizationSimple())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .previousMarketplacePurchase(webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookMarketplacePurchasePendingChangeEvent webhookMarketplacePurchasePendingChangeEvent() {
         return GitHubWebhookMarketplacePurchasePendingChangeEventBuilder.builder()
                 .effectiveDate(Instant.parse("2026-01-01T00:00:00Z"))
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .marketplacePurchase(webhookMarketplacePurchase())
-                .organization(webhookOrganizationSimple())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .previousMarketplacePurchase(webhookMarketplacePurchase())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookMarketplacePurchasePlan webhookMarketplacePurchasePlan() {
         return GitHubWebhookMarketplacePurchasePlanBuilder.builder()
-                .bullets(List.of("bullets"))
+                .bullets(List.of("bullet"))
                 .description("description")
                 .hasFreeTrial(true)
-                .id(1L)
-                .monthlyPriceInCents(1L)
+                .id(3_000_000_000L)
+                .monthlyPriceInCents(1)
                 .name("name")
                 .priceModel(GitHubWebhookMarketplacePurchasePlanPriceModel.FREE)
                 .unitName("unit_name")
-                .yearlyPriceInCents(1L)
+                .yearlyPriceInCents(1)
                 .build();
     }
 
     static GitHubWebhookMarketplacePurchasePurchasedEvent webhookMarketplacePurchasePurchasedEvent() {
         return GitHubWebhookMarketplacePurchasePurchasedEventBuilder.builder()
                 .effectiveDate(Instant.parse("2026-01-01T00:00:00Z"))
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .marketplacePurchase(webhookMarketplacePurchase())
-                .organization(webhookOrganizationSimple())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .previousMarketplacePurchase(webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

@@ -1,7 +1,7 @@
 {
   "commit": {
     "sha": "sha",
-    "url": "https://api.github.com/url"
+    "url": "url"
   },
   "name": "name",
   "protected": true

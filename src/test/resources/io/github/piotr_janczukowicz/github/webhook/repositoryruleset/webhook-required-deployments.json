@@ -1,8 +1,8 @@
 {
+  "type": "required_deployments",
   "parameters": {
     "required_deployment_environments": [
-      "required_deployment_environments"
+      "required_deployment_environment"
     ]
-  },
-  "type": "required_deployments"
+  }
 }

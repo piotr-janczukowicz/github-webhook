@@ -4,118 +4,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookInstallationTest {
 
-    @Test
-    void constructor_shouldThrow_whenAccessTokensUrlNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .accessTokensUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("accessTokensUrl");
+    private static GitHubWebhookInstallationBuilder valid() {
+        return GitHubWebhookInstallationBuilder.builder(CommonCatalogFixtures.webhookInstallation());
     }
 
-    @Test
-    void constructor_shouldThrow_whenAppSlugNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .appSlug(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("appSlug");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("repositorySelection", valid().repositorySelection(null)),
+                Arguments.of("accessTokensUrl", valid().accessTokensUrl(null)),
+                Arguments.of("repositoriesUrl", valid().repositoriesUrl(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("targetType", valid().targetType(null)),
+                Arguments.of("permissions", valid().permissions(null)),
+                Arguments.of("events", valid().events(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("appSlug", valid().appSlug(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .createdAt(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookInstallationBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenEventsNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .events(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("events");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPermissionsNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .permissions(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("permissions");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoriesUrlNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .repositoriesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoriesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositorySelectionNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .repositorySelection(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositorySelection");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTargetTypeNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .targetType(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("targetType");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookInstallationBuilder builder = GitHubWebhookInstallationBuilder.builder(
-                        CommonCatalogFixtures.webhookInstallation())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

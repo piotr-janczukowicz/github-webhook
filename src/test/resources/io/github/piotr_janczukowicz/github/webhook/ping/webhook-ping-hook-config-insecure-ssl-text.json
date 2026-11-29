@@ -1,0 +1,6 @@
+{
+  "content_type": "\"json\"",
+  "insecure_ssl": "text",
+  "secret": "\"********\"",
+  "url": "https://example.com/webhook"
+}

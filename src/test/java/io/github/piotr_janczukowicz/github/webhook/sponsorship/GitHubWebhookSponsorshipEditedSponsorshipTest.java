@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSponsorshipEditedSponsorshipTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookSponsorshipEditedSponsorshipBuilder builder =
-                GitHubWebhookSponsorshipEditedSponsorshipBuilder.builder(
-                                SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookSponsorshipEditedSponsorshipBuilder valid() {
+        return GitHubWebhookSponsorshipEditedSponsorshipBuilder.builder(
+                SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookSponsorshipEditedSponsorshipBuilder builder =
-                GitHubWebhookSponsorshipEditedSponsorshipBuilder.builder(
-                                SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("privacyLevel", valid().privacyLevel(null)),
+                Arguments.of("tier", valid().tier(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenPrivacyLevelNull() {
-        final GitHubWebhookSponsorshipEditedSponsorshipBuilder builder =
-                GitHubWebhookSponsorshipEditedSponsorshipBuilder.builder(
-                                SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship())
-                        .privacyLevel(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSponsorshipEditedSponsorshipBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("privacyLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTierNull() {
-        final GitHubWebhookSponsorshipEditedSponsorshipBuilder builder =
-                GitHubWebhookSponsorshipEditedSponsorshipBuilder.builder(
-                                SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship())
-                        .tier(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tier");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesStatusChangedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenStatusNull() {
+    void constructor_shouldRefuseNull_whenStatusIsNull() {
         final GitHubWebhookIssuesStatusChangedChangesBuilder builder =
                 GitHubWebhookIssuesStatusChangedChangesBuilder.builder(
                                 IssuesCatalogFixtures.webhookIssuesStatusChangedChanges())

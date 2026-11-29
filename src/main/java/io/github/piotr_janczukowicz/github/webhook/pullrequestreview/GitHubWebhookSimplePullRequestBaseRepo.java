@@ -13,125 +13,13 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositor
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositorySquashMergeCommitMessage;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositorySquashMergeCommitTitle;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositoryVisibility;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
-import io.github.piotr_janczukowicz.openapi.model.SuppressSchemaTypeMismatch;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A git repository
- *
- * @param allowAutoMerge Whether to allow auto-merge for pull requests.
- * @param allowForking Whether to allow private forks
- * @param allowMergeCommit Whether to allow merge commits for pull requests.
- * @param allowRebaseMerge Whether to allow rebase merges for pull requests.
- * @param allowSquashMerge Whether to allow squash merges for pull requests.
- * @param allowUpdateBranch allow_update_branch
- * @param archiveUrl archive_url
- * @param archived Whether the repository is archived.
- * @param assigneesUrl assignees_url
- * @param blobsUrl blobs_url
- * @param branchesUrl branches_url
- * @param cloneUrl clone_url
- * @param collaboratorsUrl collaborators_url
- * @param commentsUrl comments_url
- * @param commitsUrl commits_url
- * @param compareUrl compare_url
- * @param contentsUrl contents_url
- * @param contributorsUrl contributors_url
- * @param createdAt created_at
- * @param defaultBranch The default branch of the repository.
- * @param deleteBranchOnMerge Whether to delete head branches when pull requests are merged
- * @param deploymentsUrl deployments_url
- * @param description description
- * @param disabled Returns whether or not this repository is disabled.
- * @param downloadsUrl downloads_url
- * @param eventsUrl events_url
- * @param fork fork
- * @param forks forks
- * @param forksCount forks_count
- * @param forksUrl forks_url
- * @param fullName full_name
- * @param gitCommitsUrl git_commits_url
- * @param gitRefsUrl git_refs_url
- * @param gitTagsUrl git_tags_url
- * @param gitUrl git_url
- * @param hasDiscussions Whether discussions are enabled.
- * @param hasDownloads Whether downloads are enabled.
- * @param hasIssues Whether issues are enabled.
- * @param hasPages has_pages
- * @param hasProjects Whether projects are enabled.
- * @param hasPullRequests Whether pull requests are enabled.
- * @param hasWiki Whether the wiki is enabled.
- * @param homepage homepage
- * @param hooksUrl hooks_url
- * @param htmlUrl html_url
- * @param id Unique identifier of the repository
- * @param isTemplate is_template
- * @param issueCommentUrl issue_comment_url
- * @param issueEventsUrl issue_events_url
- * @param issuesUrl issues_url
- * @param keysUrl keys_url
- * @param labelsUrl labels_url
- * @param language language
- * @param languagesUrl languages_url
- * @param license license
- * @param masterBranch master_branch
- * @param mergeCommitMessage The default value for a merge commit message. - {@code PR_TITLE} - default to the pull
- *     request's title. - {@code PR_BODY} - default to the pull request's body. - {@code BLANK} - default to a blank
- *     commit message.
- * @param mergeCommitTitle The default value for a merge commit title. - {@code PR_TITLE} - default to the pull
- *     request's title. - {@code MERGE_MESSAGE} - default to the classic title for a merge message (e.g., Merge pull
- *     request #123 from branch-name).
- * @param mergesUrl merges_url
- * @param milestonesUrl milestones_url
- * @param mirrorUrl mirror_url
- * @param name The name of the repository.
- * @param nodeId node_id
- * @param notificationsUrl notifications_url
- * @param openIssues open_issues
- * @param openIssuesCount open_issues_count
- * @param organization organization
- * @param owner owner
- * @param permissions permissions
- * @param privateValue Whether the repository is private or public.
- * @param publicValue public
- * @param pullRequestCreationPolicy The policy controlling who can create pull requests: all or collaborators_only.
- * @param pullsUrl pulls_url
- * @param pushedAt pushed_at
- * @param releasesUrl releases_url
- * @param roleName role_name
- * @param size size
- * @param squashMergeCommitMessage The default value for a squash merge commit message: - {@code PR_BODY} - default to
- *     the pull request's body. - {@code COMMIT_MESSAGES} - default to the branch's commit messages. - {@code BLANK} -
- *     default to a blank commit message.
- * @param squashMergeCommitTitle The default value for a squash merge commit title: - {@code PR_TITLE} - default to the
- *     pull request's title. - {@code COMMIT_OR_PR_TITLE} - default to the commit's title (if only one commit) or the
- *     pull request's title (when more than one commit).
- * @param sshUrl ssh_url
- * @param stargazers stargazers
- * @param stargazersCount stargazers_count
- * @param stargazersUrl stargazers_url
- * @param statusesUrl statuses_url
- * @param subscribersUrl subscribers_url
- * @param subscriptionUrl subscription_url
- * @param svnUrl svn_url
- * @param tagsUrl tags_url
- * @param teamsUrl teams_url
- * @param topics topics
- * @param treesUrl trees_url
- * @param updatedAt updated_at
- * @param url url
- * @param visibility visibility
- * @param watchers watchers
- * @param watchersCount watchers_count
- * @param webCommitSignoffRequired Whether to require contributors to sign off on web-based commits
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema(
-        "webhooks/pull-request-review-dismissed/requestBody/properties/pull_request/properties/base/properties/repo")
 public record GitHubWebhookSimplePullRequestBaseRepo(
         @Nullable Boolean allowAutoMerge,
         @Nullable Boolean allowForking,
@@ -151,34 +39,32 @@ public record GitHubWebhookSimplePullRequestBaseRepo(
         String compareUrl,
         String contentsUrl,
         String contributorsUrl,
-
-        @SuppressSchemaTypeMismatch("epoch seconds or an ISO-8601 string, read as an Instant")
         Instant createdAt,
-
         String defaultBranch,
         @Nullable Boolean deleteBranchOnMerge,
         String deploymentsUrl,
-        @Nullable String description,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         @Nullable Boolean disabled,
         String downloadsUrl,
         String eventsUrl,
         boolean fork,
-        long forks,
-        long forksCount,
+        int forks,
+        int forksCount,
         String forksUrl,
         String fullName,
         String gitCommitsUrl,
         String gitRefsUrl,
         String gitTagsUrl,
         String gitUrl,
-        boolean hasDiscussions,
         boolean hasDownloads,
         boolean hasIssues,
         boolean hasPages,
         boolean hasProjects,
-        @Nullable Boolean hasPullRequests,
         boolean hasWiki,
-        @Nullable String homepage,
+        boolean hasDiscussions,
+        @Nullable Boolean hasPullRequests,
+        @Nullable GitHubWebhookRepositoryPullRequestCreationPolicy pullRequestCreationPolicy,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String homepage,
         String hooksUrl,
         String htmlUrl,
         long id,
@@ -188,39 +74,35 @@ public record GitHubWebhookSimplePullRequestBaseRepo(
         String issuesUrl,
         String keysUrl,
         String labelsUrl,
-        @Nullable String language,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String language,
         String languagesUrl,
-        @Nullable GitHubWebhookLicense license,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookLicense license,
         @Nullable String masterBranch,
         @Nullable GitHubWebhookRepositoryMergeCommitMessage mergeCommitMessage,
         @Nullable GitHubWebhookRepositoryMergeCommitTitle mergeCommitTitle,
         String mergesUrl,
         String milestonesUrl,
-        @Nullable String mirrorUrl,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String mirrorUrl,
         String name,
         String nodeId,
         String notificationsUrl,
-        long openIssues,
-        long openIssuesCount,
+        int openIssues,
+        int openIssuesCount,
         @Nullable String organization,
-        @Nullable GitHubWebhookPullRequestAutoMergeEnabledBy owner,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser owner,
         @Nullable GitHubWebhookRepositoryPermissions permissions,
         @JsonProperty("private") boolean privateValue,
-        @Nullable @JsonProperty("public") Boolean publicValue,
-        @Nullable GitHubWebhookRepositoryPullRequestCreationPolicy pullRequestCreationPolicy,
+        @JsonProperty("public") @Nullable Boolean publicValue,
         String pullsUrl,
-
-        @Nullable @SuppressSchemaTypeMismatch("epoch seconds or an ISO-8601 string, read as an Instant")
-        Instant pushedAt,
-
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant pushedAt,
         String releasesUrl,
         @Nullable String roleName,
         long size,
         @Nullable GitHubWebhookRepositorySquashMergeCommitMessage squashMergeCommitMessage,
         @Nullable GitHubWebhookRepositorySquashMergeCommitTitle squashMergeCommitTitle,
         String sshUrl,
-        @Nullable Long stargazers,
-        long stargazersCount,
+        @Nullable Integer stargazers,
+        int stargazersCount,
         String stargazersUrl,
         String statusesUrl,
         String subscribersUrl,
@@ -233,8 +115,8 @@ public record GitHubWebhookSimplePullRequestBaseRepo(
         Instant updatedAt,
         String url,
         GitHubWebhookRepositoryVisibility visibility,
-        long watchers,
-        long watchersCount,
+        int watchers,
+        int watchersCount,
         @Nullable Boolean webCommitSignoffRequired) {
     public GitHubWebhookSimplePullRequestBaseRepo {
         requireNonNull(archiveUrl, "archiveUrl");

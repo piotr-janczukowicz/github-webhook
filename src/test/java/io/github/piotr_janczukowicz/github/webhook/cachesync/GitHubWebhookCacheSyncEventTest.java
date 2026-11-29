@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCacheSyncEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenAfterNull() {
-        final GitHubWebhookCacheSyncEventBuilder builder = GitHubWebhookCacheSyncEventBuilder.builder(
-                        CacheSyncCatalogFixtures.webhookCacheSyncEvent())
-                .after(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("after");
+    private static GitHubWebhookCacheSyncEventBuilder valid() {
+        return GitHubWebhookCacheSyncEventBuilder.builder(CacheSyncCatalogFixtures.webhookCacheSyncEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBeforeNull() {
-        final GitHubWebhookCacheSyncEventBuilder builder = GitHubWebhookCacheSyncEventBuilder.builder(
-                        CacheSyncCatalogFixtures.webhookCacheSyncEvent())
-                .before(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("before");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("after", valid().after(null)),
+                Arguments.of("before", valid().before(null)),
+                Arguments.of("cacheLocation", valid().cacheLocation(null)),
+                Arguments.of("ref", valid().ref(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCacheLocationNull() {
-        final GitHubWebhookCacheSyncEventBuilder builder = GitHubWebhookCacheSyncEventBuilder.builder(
-                        CacheSyncCatalogFixtures.webhookCacheSyncEvent())
-                .cacheLocation(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCacheSyncEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("cacheLocation");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookCacheSyncEventBuilder builder = GitHubWebhookCacheSyncEventBuilder.builder(
-                        CacheSyncCatalogFixtures.webhookCacheSyncEvent())
-                .ref(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

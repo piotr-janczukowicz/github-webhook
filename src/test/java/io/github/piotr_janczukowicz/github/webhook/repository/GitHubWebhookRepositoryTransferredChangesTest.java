@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryTransferredChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenOwnerNull() {
+    void constructor_shouldRefuseNull_whenOwnerIsNull() {
         final GitHubWebhookRepositoryTransferredChangesBuilder builder =
                 GitHubWebhookRepositoryTransferredChangesBuilder.builder(
                                 RepositoryCatalogFixtures.webhookRepositoryTransferredChanges())

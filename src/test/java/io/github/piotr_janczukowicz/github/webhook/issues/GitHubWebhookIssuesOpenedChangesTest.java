@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesOpenedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenOldRepositoryNull() {
+    void constructor_shouldRefuseNull_whenOldRepositoryIsNull() {
         final GitHubWebhookIssuesOpenedChangesBuilder builder = GitHubWebhookIssuesOpenedChangesBuilder.builder(
                         IssuesCatalogFixtures.webhookIssuesOpenedChanges())
                 .oldRepository(null);

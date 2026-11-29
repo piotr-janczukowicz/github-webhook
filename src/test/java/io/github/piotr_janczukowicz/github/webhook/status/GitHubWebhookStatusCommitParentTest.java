@@ -4,41 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookStatusCommitParentTest {
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookStatusCommitParentBuilder builder = GitHubWebhookStatusCommitParentBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusCommitParent())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static GitHubWebhookStatusCommitParentBuilder valid() {
+        return GitHubWebhookStatusCommitParentBuilder.builder(StatusCatalogFixtures.webhookStatusCommitParent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookStatusCommitParentBuilder builder = GitHubWebhookStatusCommitParentBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusCommitParent())
-                .sha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("sha", valid().sha(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookStatusCommitParentBuilder builder = GitHubWebhookStatusCommitParentBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusCommitParent())
-                .url(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookStatusCommitParentBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

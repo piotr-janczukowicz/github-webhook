@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookStatusCheckConfigurationTest {
 
     @Test
-    void constructor_shouldThrow_whenContextNull() {
+    void constructor_shouldRefuseNull_whenContextIsNull() {
         final GitHubWebhookStatusCheckConfigurationBuilder builder =
                 GitHubWebhookStatusCheckConfigurationBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookStatusCheckConfiguration())

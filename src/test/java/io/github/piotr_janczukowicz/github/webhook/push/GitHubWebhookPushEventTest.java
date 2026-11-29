@@ -4,85 +4,35 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPushEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenAfterNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .after(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("after");
+    private static GitHubWebhookPushEventBuilder valid() {
+        return GitHubWebhookPushEventBuilder.builder(PushCatalogFixtures.webhookPushEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBeforeNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .before(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("before");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("after", valid().after(null)),
+                Arguments.of("before", valid().before(null)),
+                Arguments.of("commits", valid().commits(null)),
+                Arguments.of("compare", valid().compare(null)),
+                Arguments.of("pusher", valid().pusher(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("repository", valid().repository(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitsNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .commits(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPushEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commits");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCompareNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .compare(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("compare");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPusherNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .pusher(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pusher");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .ref(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPushEventBuilder builder = GitHubWebhookPushEventBuilder.builder(
-                        PushCatalogFixtures.webhookPushEvent())
-                .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

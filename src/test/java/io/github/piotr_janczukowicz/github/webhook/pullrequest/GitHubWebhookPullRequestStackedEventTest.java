@@ -4,41 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestStackedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestStackedEventBuilder builder = GitHubWebhookPullRequestStackedEventBuilder.builder(
-                        PullRequestCatalogFixtures.webhookPullRequestStackedEvent())
-                .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static GitHubWebhookPullRequestStackedEventBuilder valid() {
+        return GitHubWebhookPullRequestStackedEventBuilder.builder(
+                PullRequestCatalogFixtures.webhookPullRequestStackedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestStackedEventBuilder builder = GitHubWebhookPullRequestStackedEventBuilder.builder(
-                        PullRequestCatalogFixtures.webhookPullRequestStackedEvent())
-                .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPullRequestStackedEventBuilder builder = GitHubWebhookPullRequestStackedEventBuilder.builder(
-                        PullRequestCatalogFixtures.webhookPullRequestStackedEvent())
-                .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestStackedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

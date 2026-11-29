@@ -20,7 +20,7 @@ class GitHubWebhookUserUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubWebhookUserUnknownActionEvent("future", null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("payload");

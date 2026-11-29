@@ -4,47 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadTest {
 
-    @Test
-    void constructor_shouldThrow_whenLabelNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures
-                                        .webhookPullRequestReviewCommentCreatedPullRequestHead())
-                        .label(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("label");
+    private static GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder valid() {
+        return GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder.builder(
+                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedPullRequestHead());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures
-                                        .webhookPullRequestReviewCommentCreatedPullRequestHead())
-                        .ref(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("label", valid().label(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("sha", valid().sha(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures
-                                        .webhookPullRequestReviewCommentCreatedPullRequestHead())
-                        .sha(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestReviewCommentCreatedPullRequestHeadBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

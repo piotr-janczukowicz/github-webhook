@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSponsorshipTierChangedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenTierNull() {
+    void constructor_shouldRefuseNull_whenTierIsNull() {
         final GitHubWebhookSponsorshipTierChangedChangesBuilder builder =
                 GitHubWebhookSponsorshipTierChangedChangesBuilder.builder(
                                 SponsorshipCatalogFixtures.webhookSponsorshipTierChangedChanges())

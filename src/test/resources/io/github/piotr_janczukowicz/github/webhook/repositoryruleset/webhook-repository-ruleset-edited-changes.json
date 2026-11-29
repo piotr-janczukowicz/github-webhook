@@ -1,13 +1,19 @@
 {
+  "name": {
+    "from": "from"
+  },
+  "enforcement": {
+    "from": "from"
+  },
   "conditions": {
     "added": [
       {
         "ref_name": {
-          "exclude": [
-            "exclude"
-          ],
           "include": [
             "include"
+          ],
+          "exclude": [
+            "exclude"
           ]
         }
       }
@@ -15,53 +21,47 @@
     "deleted": [
       {
         "ref_name": {
-          "exclude": [
-            "exclude"
-          ],
           "include": [
             "include"
+          ],
+          "exclude": [
+            "exclude"
           ]
         }
       }
     ],
     "updated": [
       {
+        "condition": {
+          "ref_name": {
+            "include": [
+              "include"
+            ],
+            "exclude": [
+              "exclude"
+            ]
+          }
+        },
         "changes": {
           "condition_type": {
             "from": "from"
           },
-          "exclude": {
-            "from": [
-              "from"
-            ]
+          "target": {
+            "from": "from"
           },
           "include": {
             "from": [
               "from"
             ]
           },
-          "target": {
-            "from": "from"
-          }
-        },
-        "condition": {
-          "ref_name": {
-            "exclude": [
-              "exclude"
-            ],
-            "include": [
-              "include"
+          "exclude": {
+            "from": [
+              "from"
             ]
           }
         }
       }
     ]
-  },
-  "enforcement": {
-    "from": "from"
-  },
-  "name": {
-    "from": "from"
   },
   "rules": {
     "added": [
@@ -76,19 +76,19 @@
     ],
     "updated": [
       {
+        "rule": {
+          "type": "creation"
+        },
         "changes": {
           "configuration": {
             "from": "from"
           },
-          "pattern": {
-            "from": "from"
-          },
           "rule_type": {
             "from": "from"
+          },
+          "pattern": {
+            "from": "from"
           }
-        },
-        "rule": {
-          "type": "creation"
         }
       }
     ]

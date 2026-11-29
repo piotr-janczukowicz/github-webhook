@@ -2,5 +2,5 @@
   "content_type": "json",
   "insecure_ssl": "insecure_ssl",
   "secret": "secret",
-  "url": "https://api.github.com/url"
+  "url": "url"
 }

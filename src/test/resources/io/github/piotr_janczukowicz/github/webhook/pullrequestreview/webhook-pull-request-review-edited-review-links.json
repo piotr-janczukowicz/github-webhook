@@ -1,8 +1,8 @@
 {
   "html": {
-    "href": "https://api.github.com/href{/id}"
+    "href": "href"
   },
   "pull_request": {
-    "href": "https://api.github.com/href{/id}"
+    "href": "href"
   }
 }

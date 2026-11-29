@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesEditedChangesBodyTest {
 
     @Test
-    void constructor_shouldThrow_whenFromNull() {
+    void constructor_shouldRefuseNull_whenFromIsNull() {
         final GitHubWebhookIssuesEditedChangesBodyBuilder builder = GitHubWebhookIssuesEditedChangesBodyBuilder.builder(
                         CommonCatalogFixtures.webhookIssuesEditedChangesBody())
                 .from(null);

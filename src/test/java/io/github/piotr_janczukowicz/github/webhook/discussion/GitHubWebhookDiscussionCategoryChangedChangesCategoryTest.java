@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDiscussionCategoryChangedChangesCategoryTest {
 
     @Test
-    void constructor_shouldThrow_whenFromNull() {
+    void constructor_shouldRefuseNull_whenFromIsNull() {
         final GitHubWebhookDiscussionCategoryChangedChangesCategoryBuilder builder =
                 GitHubWebhookDiscussionCategoryChangedChangesCategoryBuilder.builder(
                                 DiscussionCatalogFixtures.webhookDiscussionCategoryChangedChangesCategory())

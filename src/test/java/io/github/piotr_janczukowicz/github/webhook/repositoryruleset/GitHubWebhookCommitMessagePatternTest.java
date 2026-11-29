@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCommitMessagePatternTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookCommitMessagePatternBuilder builder = GitHubWebhookCommitMessagePatternBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookCommitMessagePattern())
                 .type(null);

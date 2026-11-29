@@ -3,12 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.repositoryruleset;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-/** A repository rule. */
-@JsonTypeInfo(
-        use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.EXISTING_PROPERTY,
-        property = "type",
-        visible = true)
 @JsonSubTypes({
     @JsonSubTypes.Type(value = GitHubWebhookCreation.class, name = "creation"),
     @JsonSubTypes.Type(value = GitHubWebhookUpdate.class, name = "update"),
@@ -36,6 +30,12 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
     @JsonSubTypes.Type(value = GitHubWebhookFileExtensionRestriction.class, name = "file_extension_restriction"),
     @JsonSubTypes.Type(value = GitHubWebhookMaxFileSize.class, name = "max_file_size")
 })
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "type",
+        visible = true,
+        defaultImpl = GitHubWebhookRepositoryRulesetRuleUnknown.class)
 public sealed interface GitHubWebhookRepositoryRulesetRule
         permits GitHubWebhookCreation,
                 GitHubWebhookUpdate,
@@ -61,4 +61,5 @@ public sealed interface GitHubWebhookRepositoryRulesetRule
                 GitHubWebhookFilePathRestriction,
                 GitHubWebhookMaxFilePathLength,
                 GitHubWebhookFileExtensionRestriction,
-                GitHubWebhookMaxFileSize {}
+                GitHubWebhookMaxFileSize,
+                GitHubWebhookRepositoryRulesetRuleUnknown {}

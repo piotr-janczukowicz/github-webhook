@@ -1,16 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.registrypackage;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDeploymentReviewApprovedApprover;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookPackagePublishedPackagePackageVersionPackageFile;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookPackageUpdatedPackagePackageVersionDockerMetadata;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookPackageVersionContainerMetadata;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookRubyGemsMetadata;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -21,14 +11,23 @@ final class RegistryPackageCatalogFixtures {
         throw new UnsupportedOperationException("Utility class");
     }
 
+    static GitHubWebhookNugetMetadataValueDetails webhookNugetMetadataValueDetails() {
+        return GitHubWebhookNugetMetadataValueDetailsBuilder.builder()
+                .url("url")
+                .branch("branch")
+                .commit("commit")
+                .type("type")
+                .build();
+    }
+
     static GitHubWebhookRegistryPackagePublishedEvent webhookRegistryPackagePublishedEvent() {
         return GitHubWebhookRegistryPackagePublishedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .registryPackage(webhookRegistryPackagePublishedRegistryPackage())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -38,7 +37,7 @@ final class RegistryPackageCatalogFixtures {
                 .description("description")
                 .ecosystem("ecosystem")
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .name("name")
                 .namespace("namespace")
                 .owner(webhookRegistryPackageUpdatedRegistryPackageOwner())
@@ -53,26 +52,27 @@ final class RegistryPackageCatalogFixtures {
             webhookRegistryPackagePublishedRegistryPackagePackageVersion() {
         return GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionBuilder.builder()
                 .author(webhookRegistryPackageUpdatedRegistryPackageOwner())
-                .body(Map.of("key", "body"))
+                .body(GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionBody.of("text"))
                 .bodyHtml("body_html")
-                .containerMetadata(webhookPackageVersionContainerMetadata())
+                .containerMetadata(CommonCatalogFixtures.webhookPackageVersionContainerMetadata())
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .description("description")
-                .dockerMetadata(List.of(webhookPackageUpdatedPackagePackageVersionDockerMetadata()))
+                .dockerMetadata(
+                        List.of(CommonCatalogFixtures.webhookPackageUpdatedPackagePackageVersionDockerMetadata()))
                 .draft(true)
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .installationCommand("installation_command")
                 .manifest("manifest")
-                .metadata(List.of(Map.of("key", Map.of())))
+                .metadata(List.of(Map.of("key", "value")))
                 .name("name")
                 .npmMetadata(webhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata())
                 .nugetMetadata(List.of(webhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata()))
-                .packageFiles(List.of(webhookPackagePublishedPackagePackageVersionPackageFile()))
+                .packageFiles(List.of(CommonCatalogFixtures.webhookPackagePublishedPackagePackageVersionPackageFile()))
                 .packageUrl("package_url")
                 .prerelease(true)
                 .release(webhookRegistryPackagePublishedRegistryPackagePackageVersionRelease())
-                .rubygemsMetadata(List.of(webhookRubyGemsMetadata()))
+                .rubygemsMetadata(List.of(CommonCatalogFixtures.webhookRubyGemsMetadata()))
                 .summary("summary")
                 .tagName("tag_name")
                 .targetCommitish("target_commitish")
@@ -85,63 +85,63 @@ final class RegistryPackageCatalogFixtures {
     static GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata
             webhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata() {
         return GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataBuilder.builder()
-                .author(Map.of("key", "author"))
-                .bin(Map.of("key", Map.of()))
-                .bugs(Map.of("key", "bugs"))
-                .commitOid("commit_oid")
-                .contributors(List.of("contributors"))
-                .cpu(List.of("cpu"))
-                .deletedById(1L)
-                .dependencies(Map.of("key", Map.of()))
+                .name("name")
+                .version("version")
+                .npmUser("npm_user")
+                .author(GitHubWebhookNpmMetadataAuthor.of("text"))
+                .bugs(GitHubWebhookNpmMetadataBugs.of("text"))
+                .dependencies(Map.of("key", "value"))
+                .devDependencies(Map.of("key", "value"))
+                .peerDependencies(Map.of("key", "value"))
+                .optionalDependencies(Map.of("key", "value"))
                 .description("description")
-                .devDependencies(Map.of("key", Map.of()))
-                .directories(Map.of("key", "directories"))
-                .dist(Map.of("key", "dist"))
-                .engines(Map.of("key", Map.of()))
-                .files(List.of("files"))
+                .dist(GitHubWebhookNpmMetadataDist.of("text"))
                 .gitHead("git_head")
-                .hasShrinkwrap(true)
                 .homepage("homepage")
-                .id("id")
-                .installationCommand("installation_command")
-                .keywords(List.of("keywords"))
                 .license("license")
                 .main("main")
-                .maintainers(List.of("maintainers"))
-                .man(Map.of("key", Map.of()))
-                .name("name")
+                .repository(GitHubWebhookNpmMetadataRepository.of("text"))
+                .scripts(Map.of("key", "value"))
+                .id("id")
                 .nodeVersion("node_version")
-                .npmUser("npm_user")
                 .npmVersion("npm_version")
-                .optionalDependencies(Map.of("key", Map.of()))
-                .os(List.of("os"))
-                .peerDependencies(Map.of("key", Map.of()))
-                .publishedViaActions(true)
+                .hasShrinkwrap(true)
+                .maintainers(List.of("maintainer"))
+                .contributors(List.of("contributor"))
+                .engines(Map.of("key", "value"))
+                .keywords(List.of("keyword"))
+                .files(List.of("file"))
+                .bin(Map.of("key", "value"))
+                .man(Map.of("key", "value"))
+                .directories(GitHubWebhookNpmMetadataDirectories.of("text"))
+                .os(List.of("o"))
+                .cpu(List.of("cpu"))
                 .readme("readme")
-                .releaseId(1L)
-                .repository(Map.of("key", "repository"))
-                .scripts(Map.of("key", Map.of()))
-                .version("version")
+                .installationCommand("installation_command")
+                .releaseId(3_000_000_000L)
+                .commitOid("commit_oid")
+                .publishedViaActions(true)
+                .deletedById(3_000_000_000L)
                 .build();
     }
 
     static GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata
             webhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata() {
         return GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataBuilder.builder()
-                .id(Map.of("key", "id"))
+                .id(GitHubWebhookNugetMetadataId.of("text"))
                 .name("name")
-                .value(Map.of("key", true))
+                .value(GitHubWebhookNugetMetadataValue.of(true))
                 .build();
     }
 
     static GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionRelease
             webhookRegistryPackagePublishedRegistryPackagePackageVersionRelease() {
         return GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseBuilder.builder()
-                .author(webhookDeploymentReviewApprovedApprover())
+                .author(CommonCatalogFixtures.webhookDeploymentReviewApprovedApprover())
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .draft(true)
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .name("name")
                 .prerelease(true)
                 .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
@@ -164,12 +164,12 @@ final class RegistryPackageCatalogFixtures {
 
     static GitHubWebhookRegistryPackageUpdatedEvent webhookRegistryPackageUpdatedEvent() {
         return GitHubWebhookRegistryPackageUpdatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .registryPackage(webhookRegistryPackageUpdatedRegistryPackage())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -178,13 +178,13 @@ final class RegistryPackageCatalogFixtures {
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .ecosystem("ecosystem")
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .name("name")
                 .namespace("namespace")
                 .owner(webhookRegistryPackageUpdatedRegistryPackageOwner())
                 .packageType("package_type")
                 .packageVersion(webhookRegistryPackageUpdatedRegistryPackagePackageVersion())
-                .registry(Map.of("key", Map.of()))
+                .registry(Map.of("key", "value"))
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
@@ -198,7 +198,7 @@ final class RegistryPackageCatalogFixtures {
                 .gistsUrl("gists_url")
                 .gravatarId("gravatar_id")
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .login("login")
                 .nodeId("node_id")
                 .organizationsUrl("organizations_url")
@@ -221,19 +221,20 @@ final class RegistryPackageCatalogFixtures {
                 .bodyHtml("body_html")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .description("description")
-                .dockerMetadata(List.of(webhookPackageUpdatedPackagePackageVersionDockerMetadata()))
+                .dockerMetadata(
+                        List.of(CommonCatalogFixtures.webhookPackageUpdatedPackagePackageVersionDockerMetadata()))
                 .draft(true)
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .installationCommand("installation_command")
                 .manifest("manifest")
-                .metadata(List.of(Map.of("key", Map.of())))
+                .metadata(List.of(Map.of("key", "value")))
                 .name("name")
                 .packageFiles(List.of(webhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFile()))
                 .packageUrl("package_url")
                 .prerelease(true)
                 .release(webhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease())
-                .rubygemsMetadata(List.of(webhookRubyGemsMetadata()))
+                .rubygemsMetadata(List.of(CommonCatalogFixtures.webhookRubyGemsMetadata()))
                 .summary("summary")
                 .tagName("tag_name")
                 .targetCommitish("target_commitish")
@@ -249,12 +250,12 @@ final class RegistryPackageCatalogFixtures {
                 .contentType("content_type")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .downloadUrl("download_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .md5("md5")
                 .name("name")
                 .sha1("sha1")
                 .sha256("sha256")
-                .size(1L)
+                .size(3_000_000_000L)
                 .state("state")
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
@@ -267,7 +268,7 @@ final class RegistryPackageCatalogFixtures {
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .draft(true)
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .name("name")
                 .prerelease(true)
                 .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))

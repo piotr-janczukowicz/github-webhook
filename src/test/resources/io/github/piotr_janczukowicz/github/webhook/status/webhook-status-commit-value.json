@@ -15,9 +15,9 @@
   "message": "message",
   "tree": {
     "sha": "sha",
-    "url": "https://api.github.com/url"
+    "url": "url"
   },
-  "url": "https://api.github.com/url",
+  "url": "url",
   "verification": {
     "payload": "payload",
     "reason": "expired_key",

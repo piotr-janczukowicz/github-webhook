@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssueLabelTest {
 
     @Test
-    void ofText_shouldSetOnlyTheName() {
+    void ofText_shouldSetOnlyName() {
         final GitHubWebhookIssueLabel value = GitHubWebhookIssueLabel.ofText("text");
 
         assertThat(value)
@@ -18,7 +18,7 @@ class GitHubWebhookIssueLabelTest {
     }
 
     @Test
-    void ofText_shouldThrowNullPointerException_whenTextNull() {
+    void ofText_shouldRefuseNull_whenTextIsNull() {
         final Throwable thrown = catchThrowable(() -> GitHubWebhookIssueLabel.ofText(null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("text");

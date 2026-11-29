@@ -1,53 +1,40 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The merge method to use. */
-@CatalogSchema(
-        "webhooks/deployment-protection-rule-requested/requestBody/properties/pull_requests/items/properties/auto_merge/properties/merge_method")
 public enum GitHubWebhookPullRequestAutoMergeMergeMethod {
     MERGE("merge"),
     SQUASH("squash"),
     REBASE("rebase"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookPullRequestAutoMergeMergeMethod> WIRE_INDEX = EnumUtils.index(
-            GitHubWebhookPullRequestAutoMergeMergeMethod.class,
-            GitHubWebhookPullRequestAutoMergeMergeMethod::wireValue);
+    private static final EnumUtils.ValueIndex<GitHubWebhookPullRequestAutoMergeMergeMethod> VALUE_INDEX =
+            EnumUtils.index(
+                    GitHubWebhookPullRequestAutoMergeMergeMethod.class,
+                    GitHubWebhookPullRequestAutoMergeMergeMethod::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookPullRequestAutoMergeMergeMethod(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookPullRequestAutoMergeMergeMethod(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The pull request auto merge merge method from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookPullRequestAutoMergeMergeMethod fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookPullRequestAutoMergeMergeMethod of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

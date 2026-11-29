@@ -9,59 +9,21 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymen
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunHeadRepository;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunReferencedWorkflow;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunStatus;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The deployment workflow run payload.
- *
- * @param actor actor
- * @param artifactsUrl artifacts_url
- * @param cancelUrl cancel_url
- * @param checkSuiteId check_suite_id
- * @param checkSuiteNodeId check_suite_node_id
- * @param checkSuiteUrl check_suite_url
- * @param conclusion conclusion
- * @param createdAt created_at
- * @param displayTitle display_title
- * @param event event
- * @param headBranch head_branch
- * @param headRepository head_repository
- * @param headSha head_sha
- * @param htmlUrl html_url
- * @param id id
- * @param jobsUrl jobs_url
- * @param logsUrl logs_url
- * @param name name
- * @param nodeId node_id
- * @param path path
- * @param pullRequests pull_requests
- * @param referencedWorkflows referenced_workflows
- * @param repository repository
- * @param rerunUrl rerun_url
- * @param runAttempt run_attempt
- * @param runNumber run_number
- * @param runStartedAt run_started_at
- * @param status status
- * @param triggeringActor triggering_actor
- * @param updatedAt updated_at
- * @param url url
- * @param workflowId workflow_id
- * @param workflowUrl workflow_url
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/deployment-created/requestBody/properties/workflow_run")
 public record GitHubWebhookDeploymentWorkflowRun(
-        @Nullable GitHubWebhookUser actor,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser actor,
         @Nullable String artifactsUrl,
         @Nullable String cancelUrl,
         long checkSuiteId,
         String checkSuiteNodeId,
         @Nullable String checkSuiteUrl,
-        @Nullable GitHubWebhookDeploymentWorkflowRunConclusion conclusion,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookDeploymentWorkflowRunConclusion conclusion,
         Instant createdAt,
         String displayTitle,
         String event,
@@ -79,8 +41,8 @@ public record GitHubWebhookDeploymentWorkflowRun(
         @Nullable List<GitHubWebhookDeploymentWorkflowRunReferencedWorkflow> referencedWorkflows,
         @Nullable GitHubWebhookDeploymentWorkflowRunHeadRepository repository,
         @Nullable String rerunUrl,
-        long runAttempt,
-        long runNumber,
+        int runAttempt,
+        int runNumber,
         Instant runStartedAt,
         GitHubWebhookDeploymentWorkflowRunStatus status,
         @Nullable GitHubWebhookUser triggeringActor,

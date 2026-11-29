@@ -10,19 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesFieldAddedIssueFieldTest {
 
     @Test
-    void constructor_shouldThrow_whenFieldTypeNull() {
-        final GitHubWebhookIssuesFieldAddedIssueFieldBuilder builder =
-                GitHubWebhookIssuesFieldAddedIssueFieldBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesFieldAddedIssueField())
-                        .fieldType(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("fieldType");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookIssuesFieldAddedIssueFieldBuilder builder =
                 GitHubWebhookIssuesFieldAddedIssueFieldBuilder.builder(
                                 IssuesCatalogFixtures.webhookIssuesFieldAddedIssueField())
@@ -31,5 +19,17 @@ class GitHubWebhookIssuesFieldAddedIssueFieldTest {
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenFieldTypeIsNull() {
+        final GitHubWebhookIssuesFieldAddedIssueFieldBuilder builder =
+                GitHubWebhookIssuesFieldAddedIssueFieldBuilder.builder(
+                                IssuesCatalogFixtures.webhookIssuesFieldAddedIssueField())
+                        .fieldType(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("fieldType");
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectEditedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectNull() {
+    void constructor_shouldRefuseNull_whenProjectIsNull() {
         final GitHubWebhookProjectEditedEventBuilder builder = GitHubWebhookProjectEditedEventBuilder.builder(
                         ProjectCatalogFixtures.webhookProjectEditedEvent())
                 .project(null);

@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookWorkflowRunInProgressEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookWorkflowRunInProgressEventBuilder builder =
-                GitHubWebhookWorkflowRunInProgressEventBuilder.builder(
-                                WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static GitHubWebhookWorkflowRunInProgressEventBuilder valid() {
+        return GitHubWebhookWorkflowRunInProgressEventBuilder.builder(
+                WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookWorkflowRunInProgressEventBuilder builder =
-                GitHubWebhookWorkflowRunInProgressEventBuilder.builder(
-                                WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("workflowRun", valid().workflowRun(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenWorkflowRunNull() {
-        final GitHubWebhookWorkflowRunInProgressEventBuilder builder =
-                GitHubWebhookWorkflowRunInProgressEventBuilder.builder(
-                                WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressEvent())
-                        .workflowRun(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookWorkflowRunInProgressEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("workflowRun");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

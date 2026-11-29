@@ -1,13 +1,13 @@
 {
   "_links": {
     "html": {
-      "href": "https://api.github.com/href{/id}"
+      "href": "href"
     },
     "pull_request": {
-      "href": "https://api.github.com/href{/id}"
+      "href": "href"
     },
     "self": {
-      "href": "https://api.github.com/href{/id}"
+      "href": "href"
     }
   },
   "author_association": "COLLABORATOR",
@@ -15,9 +15,9 @@
   "commit_id": "commit_id",
   "created_at": "2026-01-01T00:00:00Z",
   "diff_hunk": "diff_hunk",
-  "html_url": "https://api.github.com/html_url",
-  "id": 1,
-  "in_reply_to_id": 1,
+  "html_url": "html_url",
+  "id": 3000000000,
+  "in_reply_to_id": 3000000000,
   "line": 1,
   "node_id": "node_id",
   "original_commit_id": "original_commit_id",
@@ -26,8 +26,8 @@
   "original_start_line": 1,
   "path": "path",
   "position": 1,
-  "pull_request_review_id": 1,
-  "pull_request_url": "https://api.github.com/pull_request_url",
+  "pull_request_review_id": 3000000000,
+  "pull_request_url": "pull_request_url",
   "reactions": {
     "+1": 1,
     "-1": 1,
@@ -38,36 +38,36 @@
     "laugh": 1,
     "rocket": 1,
     "total_count": 1,
-    "url": "https://api.github.com/url"
+    "url": "url"
   },
   "side": "LEFT",
   "start_line": 1,
   "start_side": "LEFT",
   "subject_type": "line",
   "updated_at": "2026-01-01T00:00:00Z",
-  "url": "https://api.github.com/url",
+  "url": "url",
   "user": {
-    "avatar_url": "https://api.github.com/avatar_url",
+    "avatar_url": "avatar_url",
     "deleted": true,
     "email": "email",
-    "events_url": "https://api.github.com/events_url{/id}",
-    "followers_url": "https://api.github.com/followers_url",
-    "following_url": "https://api.github.com/following_url{/id}",
-    "gists_url": "https://api.github.com/gists_url{/id}",
+    "events_url": "events_url",
+    "followers_url": "followers_url",
+    "following_url": "following_url",
+    "gists_url": "gists_url",
     "gravatar_id": "gravatar_id",
-    "html_url": "https://api.github.com/html_url",
-    "id": 1,
+    "html_url": "html_url",
+    "id": 3000000000,
     "login": "login",
     "name": "name",
     "node_id": "node_id",
-    "organizations_url": "https://api.github.com/organizations_url",
-    "received_events_url": "https://api.github.com/received_events_url",
-    "repos_url": "https://api.github.com/repos_url",
+    "organizations_url": "organizations_url",
+    "received_events_url": "received_events_url",
+    "repos_url": "repos_url",
     "site_admin": true,
-    "starred_url": "https://api.github.com/starred_url{/id}",
-    "subscriptions_url": "https://api.github.com/subscriptions_url",
+    "starred_url": "starred_url",
+    "subscriptions_url": "subscriptions_url",
     "type": "Bot",
-    "url": "https://api.github.com/url",
+    "url": "url",
     "user_view_type": "user_view_type"
   }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookOrgBlockUnblockedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
+    void constructor_shouldRefuseNull_whenOrganizationIsNull() {
         final GitHubWebhookOrgBlockUnblockedEventBuilder builder = GitHubWebhookOrgBlockUnblockedEventBuilder.builder(
                         OrgBlockCatalogFixtures.webhookOrgBlockUnblockedEvent())
                 .organization(null);
@@ -21,7 +21,7 @@ class GitHubWebhookOrgBlockUnblockedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookOrgBlockUnblockedEventBuilder builder = GitHubWebhookOrgBlockUnblockedEventBuilder.builder(
                         OrgBlockCatalogFixtures.webhookOrgBlockUnblockedEvent())
                 .sender(null);

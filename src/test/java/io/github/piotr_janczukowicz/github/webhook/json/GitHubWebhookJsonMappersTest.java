@@ -4,13 +4,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.github.webhook.registrypackage.GitHubWebhookNugetMetadataId;
+import io.github.piotr_janczukowicz.github.webhook.registrypackage.GitHubWebhookNugetMetadataValueUnknown;
 import io.github.piotr_janczukowicz.github.webhook.registrypackage.GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.lang.reflect.Constructor;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.Map;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -37,16 +38,16 @@ class GitHubWebhookJsonMappersTest {
     }
 
     @Test
-    void defaults_shouldReadAScalarAsTheValueOfAMap_whenTheModuleListsTheComponent() {
-        final String json = "{\"id\":7,\"name\":\"n\",\"value\":{\"a\":1}}";
+    void defaults_shouldReadAValueUnionByItsToken_whenTheComponentIsOne() {
+        final String json = "{\"id\":7,\"name\":\"n\",\"value\":[1]}";
 
         final GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata metadata =
                 mapper.readValue(
                         json, GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata.class);
 
         assertSoftly(softly -> {
-            softly.assertThat(metadata.id()).isEqualTo(Map.of("value", 7));
-            softly.assertThat(metadata.value()).isEqualTo(Map.of("a", 1));
+            softly.assertThat(metadata.id()).isEqualTo(GitHubWebhookNugetMetadataId.of(7L));
+            softly.assertThat(metadata.value()).isEqualTo(new GitHubWebhookNugetMetadataValueUnknown(List.of(1)));
         });
     }
 

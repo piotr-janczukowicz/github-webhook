@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.githubappauthorization;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class GithubAppAuthorizationCatalogFixtures {
 
@@ -10,7 +10,7 @@ final class GithubAppAuthorizationCatalogFixtures {
 
     static GitHubWebhookGithubAppAuthorizationRevokedEvent webhookGithubAppAuthorizationRevokedEvent() {
         return GitHubWebhookGithubAppAuthorizationRevokedEventBuilder.builder()
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

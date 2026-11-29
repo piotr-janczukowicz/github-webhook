@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleTest {
 
     @Test
-    void constructor_shouldThrow_whenDescriptionNull() {
+    void constructor_shouldRefuseNull_whenDescriptionIsNull() {
         final GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleBuilder builder =
                 GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleBuilder.builder(
                                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserAlertRule())
@@ -22,7 +22,7 @@ class GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenIdNull() {
+    void constructor_shouldRefuseNull_whenIdIsNull() {
         final GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleBuilder builder =
                 GitHubWebhookCodeScanningAlertReopenedByUserAlertRuleBuilder.builder(
                                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserAlertRule())

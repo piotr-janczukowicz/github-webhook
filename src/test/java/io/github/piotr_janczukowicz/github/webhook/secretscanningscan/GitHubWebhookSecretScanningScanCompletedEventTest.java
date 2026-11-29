@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSecretScanningScanCompletedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenCompletedAtNull() {
-        final GitHubWebhookSecretScanningScanCompletedEventBuilder builder =
-                GitHubWebhookSecretScanningScanCompletedEventBuilder.builder(
-                                SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent())
-                        .completedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("completedAt");
+    private static GitHubWebhookSecretScanningScanCompletedEventBuilder valid() {
+        return GitHubWebhookSecretScanningScanCompletedEventBuilder.builder(
+                SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenSourceNull() {
-        final GitHubWebhookSecretScanningScanCompletedEventBuilder builder =
-                GitHubWebhookSecretScanningScanCompletedEventBuilder.builder(
-                                SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent())
-                        .source(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("source");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("type", valid().type(null)),
+                Arguments.of("source", valid().source(null)),
+                Arguments.of("startedAt", valid().startedAt(null)),
+                Arguments.of("completedAt", valid().completedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenStartedAtNull() {
-        final GitHubWebhookSecretScanningScanCompletedEventBuilder builder =
-                GitHubWebhookSecretScanningScanCompletedEventBuilder.builder(
-                                SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent())
-                        .startedAt(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSecretScanningScanCompletedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("startedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookSecretScanningScanCompletedEventBuilder builder =
-                GitHubWebhookSecretScanningScanCompletedEventBuilder.builder(
-                                SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent())
-                        .type(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

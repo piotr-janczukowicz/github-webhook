@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSimplePullRequestRequestedTeamTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookSimplePullRequestRequestedTeamBuilder builder =
                 GitHubWebhookSimplePullRequestRequestedTeamBuilder.builder(
                                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestRequestedTeam())

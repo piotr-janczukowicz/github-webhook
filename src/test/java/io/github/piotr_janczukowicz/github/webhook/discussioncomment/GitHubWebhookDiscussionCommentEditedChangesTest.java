@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDiscussionCommentEditedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenBodyNull() {
+    void constructor_shouldRefuseNull_whenBodyIsNull() {
         final GitHubWebhookDiscussionCommentEditedChangesBuilder builder =
                 GitHubWebhookDiscussionCommentEditedChangesBuilder.builder(
                                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedChanges())

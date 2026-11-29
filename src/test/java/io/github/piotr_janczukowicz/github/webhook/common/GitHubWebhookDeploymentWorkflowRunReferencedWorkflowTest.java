@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDeploymentWorkflowRunReferencedWorkflowTest {
 
     @Test
-    void constructor_shouldThrow_whenPathNull() {
+    void constructor_shouldRefuseNull_whenPathIsNull() {
         final GitHubWebhookDeploymentWorkflowRunReferencedWorkflowBuilder builder =
                 GitHubWebhookDeploymentWorkflowRunReferencedWorkflowBuilder.builder(
                                 CommonCatalogFixtures.webhookDeploymentWorkflowRunReferencedWorkflow())
@@ -22,7 +22,7 @@ class GitHubWebhookDeploymentWorkflowRunReferencedWorkflowTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenShaNull() {
+    void constructor_shouldRefuseNull_whenShaIsNull() {
         final GitHubWebhookDeploymentWorkflowRunReferencedWorkflowBuilder builder =
                 GitHubWebhookDeploymentWorkflowRunReferencedWorkflowBuilder.builder(
                                 CommonCatalogFixtures.webhookDeploymentWorkflowRunReferencedWorkflow())

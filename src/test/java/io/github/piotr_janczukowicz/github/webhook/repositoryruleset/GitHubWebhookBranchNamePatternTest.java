@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookBranchNamePatternTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookBranchNamePatternBuilder builder = GitHubWebhookBranchNamePatternBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookBranchNamePattern())
                 .type(null);

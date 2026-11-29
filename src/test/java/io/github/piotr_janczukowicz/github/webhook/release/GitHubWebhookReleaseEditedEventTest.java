@@ -4,41 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookReleaseEditedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenChangesNull() {
-        final GitHubWebhookReleaseEditedEventBuilder builder = GitHubWebhookReleaseEditedEventBuilder.builder(
-                        ReleaseCatalogFixtures.webhookReleaseEditedEvent())
-                .changes(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("changes");
+    private static GitHubWebhookReleaseEditedEventBuilder valid() {
+        return GitHubWebhookReleaseEditedEventBuilder.builder(ReleaseCatalogFixtures.webhookReleaseEditedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenReleaseNull() {
-        final GitHubWebhookReleaseEditedEventBuilder builder = GitHubWebhookReleaseEditedEventBuilder.builder(
-                        ReleaseCatalogFixtures.webhookReleaseEditedEvent())
-                .release(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("release");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("changes", valid().changes(null)),
+                Arguments.of("release", valid().release(null)),
+                Arguments.of("repository", valid().repository(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookReleaseEditedEventBuilder builder = GitHubWebhookReleaseEditedEventBuilder.builder(
-                        ReleaseCatalogFixtures.webhookReleaseEditedEvent())
-                .repository(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookReleaseEditedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

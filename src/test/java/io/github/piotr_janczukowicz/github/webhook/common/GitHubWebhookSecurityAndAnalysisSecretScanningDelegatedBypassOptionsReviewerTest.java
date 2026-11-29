@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewerTest {
 
     @Test
-    void constructor_shouldThrow_whenReviewerTypeNull() {
+    void constructor_shouldRefuseNull_whenReviewerTypeIsNull() {
         final GitHubWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewerBuilder builder =
                 GitHubWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewerBuilder.builder(
                                 CommonCatalogFixtures

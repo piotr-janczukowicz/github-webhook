@@ -23,6 +23,15 @@ class PrintableTextTest {
     }
 
     @Test
+    void of_shouldReplaceC1ControlCharacters_whenTextHasThem() {
+        final String forged = "pushWARNforged";
+
+        final String printable = PrintableText.of(forged);
+
+        assertThat(printable).isEqualTo("push WARN forged ");
+    }
+
+    @Test
     void of_shouldKeepTheText_whenTextHasNoControlCharacters() {
         final String printable = PrintableText.of("pull_request_review");
 

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCustomPropertyDeletedDefinitionTest {
 
     @Test
-    void constructor_shouldThrow_whenPropertyNameNull() {
+    void constructor_shouldRefuseNull_whenPropertyNameIsNull() {
         final GitHubWebhookCustomPropertyDeletedDefinitionBuilder builder =
                 GitHubWebhookCustomPropertyDeletedDefinitionBuilder.builder(
                                 CommonCatalogFixtures.webhookCustomPropertyDeletedDefinition())

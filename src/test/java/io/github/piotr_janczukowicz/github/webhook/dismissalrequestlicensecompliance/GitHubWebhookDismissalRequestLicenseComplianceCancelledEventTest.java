@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDismissalRequestLicenseComplianceCancelledEventTest {
 
     @Test
-    void constructor_shouldThrow_whenExemptionRequestNull() {
+    void constructor_shouldRefuseNull_whenExemptionRequestIsNull() {
         final GitHubWebhookDismissalRequestLicenseComplianceCancelledEventBuilder builder =
                 GitHubWebhookDismissalRequestLicenseComplianceCancelledEventBuilder.builder(
                                 DismissalRequestLicenseComplianceCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookDismissalRequestLicenseComplianceCancelledEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookDismissalRequestLicenseComplianceCancelledEventBuilder builder =
                 GitHubWebhookDismissalRequestLicenseComplianceCancelledEventBuilder.builder(
                                 DismissalRequestLicenseComplianceCatalogFixtures

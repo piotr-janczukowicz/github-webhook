@@ -10,18 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSimpleCommitAuthorTest {
 
     @Test
-    void constructor_shouldThrow_whenEmailNull() {
-        final GitHubWebhookSimpleCommitAuthorBuilder builder = GitHubWebhookSimpleCommitAuthorBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookSimpleCommitAuthor())
-                .email(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("email");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookSimpleCommitAuthorBuilder builder = GitHubWebhookSimpleCommitAuthorBuilder.builder(
                         MergeGroupCatalogFixtures.webhookSimpleCommitAuthor())
                 .name(null);
@@ -29,5 +18,16 @@ class GitHubWebhookSimpleCommitAuthorTest {
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenEmailIsNull() {
+        final GitHubWebhookSimpleCommitAuthorBuilder builder = GitHubWebhookSimpleCommitAuthorBuilder.builder(
+                        MergeGroupCatalogFixtures.webhookSimpleCommitAuthor())
+                .email(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("email");
     }
 }

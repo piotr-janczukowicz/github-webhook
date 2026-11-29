@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestReviewThreadResolvedThreadTest {
 
     @Test
-    void constructor_shouldThrow_whenCommentsNull() {
+    void constructor_shouldRefuseNull_whenCommentsIsNull() {
         final GitHubWebhookPullRequestReviewThreadResolvedThreadBuilder builder =
                 GitHubWebhookPullRequestReviewThreadResolvedThreadBuilder.builder(
                                 PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadResolvedThread())
@@ -22,7 +22,7 @@ class GitHubWebhookPullRequestReviewThreadResolvedThreadTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
+    void constructor_shouldRefuseNull_whenNodeIdIsNull() {
         final GitHubWebhookPullRequestReviewThreadResolvedThreadBuilder builder =
                 GitHubWebhookPullRequestReviewThreadResolvedThreadBuilder.builder(
                                 PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadResolvedThread())

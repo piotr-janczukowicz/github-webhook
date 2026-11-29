@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectCardCreatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectCardNull() {
+    void constructor_shouldRefuseNull_whenProjectCardIsNull() {
         final GitHubWebhookProjectCardCreatedEventBuilder builder = GitHubWebhookProjectCardCreatedEventBuilder.builder(
                         ProjectCardCatalogFixtures.webhookProjectCardCreatedEvent())
                 .projectCard(null);
@@ -21,7 +21,7 @@ class GitHubWebhookProjectCardCreatedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookProjectCardCreatedEventBuilder builder = GitHubWebhookProjectCardCreatedEventBuilder.builder(
                         ProjectCardCatalogFixtures.webhookProjectCardCreatedEvent())
                 .sender(null);

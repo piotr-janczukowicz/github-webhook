@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDeploymentReviewRequestedWorkflowJobRunTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder =
-                GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder valid() {
+        return GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
+                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun());
     }
 
-    @Test
-    void constructor_shouldThrow_whenEnvironmentNull() {
-        final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder =
-                GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun())
-                        .environment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environment");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("environment", valid().environment(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("status", valid().status(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder =
-                GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun())
-                        .htmlUrl(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStatusNull() {
-        final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder =
-                GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun())
-                        .status(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("status");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder builder =
-                GitHubWebhookDeploymentReviewRequestedWorkflowJobRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

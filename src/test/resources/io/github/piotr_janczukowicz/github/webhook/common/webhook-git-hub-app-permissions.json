@@ -1,7 +1,7 @@
 {
-  "checks": "checks",
-  "contents": "contents",
-  "deployments": "deployments",
   "issues": "issues",
-  "metadata": "metadata"
+  "checks": "checks",
+  "metadata": "metadata",
+  "contents": "contents",
+  "deployments": "deployments"
 }

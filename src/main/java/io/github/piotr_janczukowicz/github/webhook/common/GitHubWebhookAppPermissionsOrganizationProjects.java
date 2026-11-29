@@ -1,57 +1,40 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The level of permission to grant the access token for organization custom properties management at the enterprise
- * level.
- */
-@CatalogSchema(
-        "webhooks/check-suite-completed/requestBody/properties/check_suite/properties/app/properties/permissions/properties/organization_projects")
 public enum GitHubWebhookAppPermissionsOrganizationProjects {
     READ("read"),
     WRITE("write"),
     ADMIN("admin"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookAppPermissionsOrganizationProjects> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookAppPermissionsOrganizationProjects> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookAppPermissionsOrganizationProjects.class,
-                    GitHubWebhookAppPermissionsOrganizationProjects::wireValue);
+                    GitHubWebhookAppPermissionsOrganizationProjects::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookAppPermissionsOrganizationProjects(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookAppPermissionsOrganizationProjects(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The app permissions organization projects from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookAppPermissionsOrganizationProjects fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookAppPermissionsOrganizationProjects of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

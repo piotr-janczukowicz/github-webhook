@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryRulesetBypassActorTest {
 
     @Test
-    void constructor_shouldThrow_whenActorTypeNull() {
+    void constructor_shouldRefuseNull_whenActorTypeIsNull() {
         final GitHubWebhookRepositoryRulesetBypassActorBuilder builder =
                 GitHubWebhookRepositoryRulesetBypassActorBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetBypassActor())

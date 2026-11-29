@@ -1,56 +1,42 @@
 package io.github.piotr_janczukowicz.github.webhook.workflowjob;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The workflow job waiting workflow job step status. */
-@CatalogSchema(
-        "webhooks/workflow-job-waiting/requestBody/properties/workflow_job/properties/steps/items/properties/status")
 public enum GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus {
     COMPLETED("completed"),
     IN_PROGRESS("in_progress"),
     QUEUED("queued"),
     PENDING("pending"),
     WAITING("waiting"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus.class,
-                    GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus::wireValue);
+                    GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The workflow job waiting workflow job step status from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookWorkflowJobWaitingWorkflowJobStepStatus of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

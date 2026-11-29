@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectCardEditedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenNoteNull() {
+    void constructor_shouldRefuseNull_whenNoteIsNull() {
         final GitHubWebhookProjectCardEditedChangesBuilder builder =
                 GitHubWebhookProjectCardEditedChangesBuilder.builder(
                                 ProjectCardCatalogFixtures.webhookProjectCardEditedChanges())

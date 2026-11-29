@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectsV2ItemEditedChangesBodyTest {
 
     @Test
-    void constructor_shouldThrow_whenBodyNull() {
+    void constructor_shouldRefuseNull_whenBodyIsNull() {
         final GitHubWebhookProjectsV2ItemEditedChangesBodyBuilder builder =
                 GitHubWebhookProjectsV2ItemEditedChangesBodyBuilder.builder(
                                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedChangesBody())

@@ -1,4 +1,3 @@
-/** Payload types of the create webhook events. */
 @NullMarked
 package io.github.piotr_janczukowicz.github.webhook.create;
 

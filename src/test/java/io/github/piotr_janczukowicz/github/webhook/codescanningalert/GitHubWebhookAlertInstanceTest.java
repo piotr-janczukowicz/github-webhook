@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookAlertInstanceTest {
 
-    @Test
-    void constructor_shouldThrow_whenAnalysisKeyNull() {
-        final GitHubWebhookAlertInstanceBuilder builder = GitHubWebhookAlertInstanceBuilder.builder(
-                        CodeScanningAlertCatalogFixtures.webhookAlertInstance())
-                .analysisKey(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("analysisKey");
+    private static GitHubWebhookAlertInstanceBuilder valid() {
+        return GitHubWebhookAlertInstanceBuilder.builder(CodeScanningAlertCatalogFixtures.webhookAlertInstance());
     }
 
-    @Test
-    void constructor_shouldThrow_whenEnvironmentNull() {
-        final GitHubWebhookAlertInstanceBuilder builder = GitHubWebhookAlertInstanceBuilder.builder(
-                        CodeScanningAlertCatalogFixtures.webhookAlertInstance())
-                .environment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environment");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("analysisKey", valid().analysisKey(null)),
+                Arguments.of("environment", valid().environment(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("state", valid().state(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookAlertInstanceBuilder builder = GitHubWebhookAlertInstanceBuilder.builder(
-                        CodeScanningAlertCatalogFixtures.webhookAlertInstance())
-                .ref(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookAlertInstanceBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookAlertInstanceBuilder builder = GitHubWebhookAlertInstanceBuilder.builder(
-                        CodeScanningAlertCatalogFixtures.webhookAlertInstance())
-                .state(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

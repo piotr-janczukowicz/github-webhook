@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookWatchStartedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookWatchStartedEventBuilder builder = GitHubWebhookWatchStartedEventBuilder.builder(
                         WatchCatalogFixtures.webhookWatchStartedEvent())
                 .repository(null);
@@ -21,7 +21,7 @@ class GitHubWebhookWatchStartedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookWatchStartedEventBuilder builder = GitHubWebhookWatchStartedEventBuilder.builder(
                         WatchCatalogFixtures.webhookWatchStartedEvent())
                 .sender(null);

@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppTest {
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubApp())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder valid() {
+        return GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder.builder(
+                IssuesCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubApp());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubApp())
-                        .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder builder =
-                GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubApp())
-                        .nodeId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

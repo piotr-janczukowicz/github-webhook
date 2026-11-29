@@ -1,8 +1,8 @@
 {
+  "type": "dependabot_alert_dismissal",
   "data": [
     {
       "alert_number": "alert_number"
     }
-  ],
-  "type": "dependabot_alert_dismissal"
+  ]
 }

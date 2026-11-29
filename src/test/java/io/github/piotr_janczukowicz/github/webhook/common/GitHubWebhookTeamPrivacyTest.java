@@ -1,40 +1,17 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
-
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 
 @UnitTest
-class GitHubWebhookTeamPrivacyTest {
+class GitHubWebhookTeamPrivacyTest extends AbstractOpenStringEnumTest<GitHubWebhookTeamPrivacy> {
 
-    @ParameterizedTest
-    @CsvSource({"'open',OPEN", "'closed',CLOSED", "'secret',SECRET"})
-    void fromWire_shouldReturnConstant_whenKnownValue(final String wire, final GitHubWebhookTeamPrivacy value) {
-        final GitHubWebhookTeamPrivacy decoded = GitHubWebhookTeamPrivacy.fromWire(wire);
-
-        assertSoftly(softly -> {
-            softly.assertThat(decoded).isEqualTo(value);
-            softly.assertThat(decoded.wireValue()).isEqualTo(wire);
-        });
-    }
-
-    @Test
-    void fromWire_shouldReturnUnknown_whenValueNotKnown() {
-        final GitHubWebhookTeamPrivacy decoded =
-                GitHubWebhookTeamPrivacy.fromWire("a value this library does not know");
-
-        assertThat(decoded).isEqualTo(GitHubWebhookTeamPrivacy.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldThrowNullPointerException_whenValueNull() {
-        final Throwable thrown = catchThrowable(() -> GitHubWebhookTeamPrivacy.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("value");
+    GitHubWebhookTeamPrivacyTest() {
+        super(
+                GitHubWebhookTeamPrivacy.class,
+                GitHubWebhookTeamPrivacy::of,
+                GitHubWebhookTeamPrivacy::value,
+                "unknown-value",
+                GitHubWebhookTeamPrivacy.UNRECOGNIZED);
     }
 }

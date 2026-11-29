@@ -1,10 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.issuerelatesto;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssue;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class IssueRelatesToCatalogFixtures {
 
@@ -14,27 +10,27 @@ final class IssueRelatesToCatalogFixtures {
 
     static GitHubWebhookIssueRelatesToRelatesToAddedEvent webhookIssueRelatesToRelatesToAddedEvent() {
         return GitHubWebhookIssueRelatesToRelatesToAddedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .issue(webhookIssue())
-                .issueId(1L)
-                .organization(webhookOrganizationSimple())
-                .relatedIssue(webhookIssue())
-                .relatedIssueId(1L)
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .issueId(3_000_000_000L)
+                .issue(CommonCatalogFixtures.webhookIssue())
+                .relatedIssueId(3_000_000_000L)
+                .relatedIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookIssueRelatesToRelatesToRemovedEvent webhookIssueRelatesToRelatesToRemovedEvent() {
         return GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .issue(webhookIssue())
-                .issueId(1L)
-                .organization(webhookOrganizationSimple())
-                .relatedIssue(webhookIssue())
-                .relatedIssueId(1L)
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .issueId(3_000_000_000L)
+                .issue(CommonCatalogFixtures.webhookIssue())
+                .relatedIssueId(3_000_000_000L)
+                .relatedIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

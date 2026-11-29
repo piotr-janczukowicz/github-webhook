@@ -1,12 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.installationtarget;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssuesEditedChangesBody;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 
 final class InstallationTargetCatalogFixtures {
@@ -21,9 +15,9 @@ final class InstallationTargetCatalogFixtures {
                 .avatarUrl("avatar_url")
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .eventsUrl("events_url")
-                .followers(1L)
+                .followers(1)
                 .followersUrl("followers_url")
-                .following(1L)
+                .following(1)
                 .followingUrl("following_url")
                 .gistsUrl("gists_url")
                 .gravatarId("gravatar_id")
@@ -31,7 +25,7 @@ final class InstallationTargetCatalogFixtures {
                 .hasRepositoryProjects(true)
                 .hooksUrl("hooks_url")
                 .htmlUrl("html_url")
-                .id(1L)
+                .id(3_000_000_000L)
                 .isVerified(true)
                 .issuesUrl("issues_url")
                 .login("login")
@@ -39,9 +33,9 @@ final class InstallationTargetCatalogFixtures {
                 .name("name")
                 .nodeId("node_id")
                 .organizationsUrl("organizations_url")
-                .publicGists(1L)
+                .publicGists(1)
                 .publicMembersUrl("public_members_url")
-                .publicRepos(1L)
+                .publicRepos(1)
                 .receivedEventsUrl("received_events_url")
                 .reposUrl("repos_url")
                 .siteAdmin(true)
@@ -57,8 +51,8 @@ final class InstallationTargetCatalogFixtures {
 
     static GitHubWebhookInstallationTargetRenamedChanges webhookInstallationTargetRenamedChanges() {
         return GitHubWebhookInstallationTargetRenamedChangesBuilder.builder()
-                .login(webhookIssuesEditedChangesBody())
-                .slug(webhookIssuesEditedChangesBody())
+                .login(CommonCatalogFixtures.webhookIssuesEditedChangesBody())
+                .slug(CommonCatalogFixtures.webhookIssuesEditedChangesBody())
                 .build();
     }
 
@@ -66,11 +60,11 @@ final class InstallationTargetCatalogFixtures {
         return GitHubWebhookInstallationTargetRenamedEventBuilder.builder()
                 .account(webhookInstallationTargetRenamedAccount())
                 .changes(webhookInstallationTargetRenamedChanges())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .targetType("target_type")
                 .build();
     }

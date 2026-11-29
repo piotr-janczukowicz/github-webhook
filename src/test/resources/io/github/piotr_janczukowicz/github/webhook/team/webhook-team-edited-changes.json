@@ -5,10 +5,10 @@
   "name": {
     "from": "from"
   },
-  "notification_setting": {
+  "privacy": {
     "from": "from"
   },
-  "privacy": {
+  "notification_setting": {
     "from": "from"
   },
   "repository": {

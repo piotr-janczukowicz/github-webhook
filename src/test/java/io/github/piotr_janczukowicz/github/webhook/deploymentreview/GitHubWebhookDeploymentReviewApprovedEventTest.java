@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDeploymentReviewApprovedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookDeploymentReviewApprovedEventBuilder builder =
-                GitHubWebhookDeploymentReviewApprovedEventBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent())
-                        .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static GitHubWebhookDeploymentReviewApprovedEventBuilder valid() {
+        return GitHubWebhookDeploymentReviewApprovedEventBuilder.builder(
+                DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookDeploymentReviewApprovedEventBuilder builder =
-                GitHubWebhookDeploymentReviewApprovedEventBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("since", valid().since(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookDeploymentReviewApprovedEventBuilder builder =
-                GitHubWebhookDeploymentReviewApprovedEventBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent())
-                        .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDeploymentReviewApprovedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSinceNull() {
-        final GitHubWebhookDeploymentReviewApprovedEventBuilder builder =
-                GitHubWebhookDeploymentReviewApprovedEventBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent())
-                        .since(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("since");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

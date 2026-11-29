@@ -1,0 +1,10 @@
+{
+  "id": "text",
+  "name": "name",
+  "value": {
+    "url": "url",
+    "branch": "branch",
+    "commit": "commit",
+    "type": "type"
+  }
+}

@@ -20,7 +20,7 @@ class GitHubWebhookBypassRequestSecretScanningUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookBypassRequestSecretScanningUnknownActionEvent("future", null));
 

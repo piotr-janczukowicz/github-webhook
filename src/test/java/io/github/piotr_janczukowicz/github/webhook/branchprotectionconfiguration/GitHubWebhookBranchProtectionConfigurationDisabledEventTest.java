@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookBranchProtectionConfigurationDisabledEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookBranchProtectionConfigurationDisabledEventBuilder builder =
                 GitHubWebhookBranchProtectionConfigurationDisabledEventBuilder.builder(
                                 BranchProtectionConfigurationCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookBranchProtectionConfigurationDisabledEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookBranchProtectionConfigurationDisabledEventBuilder builder =
                 GitHubWebhookBranchProtectionConfigurationDisabledEventBuilder.builder(
                                 BranchProtectionConfigurationCatalogFixtures

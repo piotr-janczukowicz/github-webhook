@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestAutoMergeDisabledEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestAutoMergeDisabledEventBuilder builder =
-                GitHubWebhookPullRequestAutoMergeDisabledEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestAutoMergeDisabledEvent())
-                        .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static GitHubWebhookPullRequestAutoMergeDisabledEventBuilder valid() {
+        return GitHubWebhookPullRequestAutoMergeDisabledEventBuilder.builder(
+                PullRequestCatalogFixtures.webhookPullRequestAutoMergeDisabledEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenReasonNull() {
-        final GitHubWebhookPullRequestAutoMergeDisabledEventBuilder builder =
-                GitHubWebhookPullRequestAutoMergeDisabledEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestAutoMergeDisabledEvent())
-                        .reason(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reason");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("reason", valid().reason(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestAutoMergeDisabledEventBuilder builder =
-                GitHubWebhookPullRequestAutoMergeDisabledEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestAutoMergeDisabledEvent())
-                        .repository(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestAutoMergeDisabledEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPullRequestAutoMergeDisabledEventBuilder builder =
-                GitHubWebhookPullRequestAutoMergeDisabledEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestAutoMergeDisabledEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

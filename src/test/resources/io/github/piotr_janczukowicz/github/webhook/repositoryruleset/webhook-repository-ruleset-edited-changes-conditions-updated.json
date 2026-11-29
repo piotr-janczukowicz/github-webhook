@@ -1,29 +1,29 @@
 {
+  "condition": {
+    "ref_name": {
+      "include": [
+        "include"
+      ],
+      "exclude": [
+        "exclude"
+      ]
+    }
+  },
   "changes": {
     "condition_type": {
       "from": "from"
     },
-    "exclude": {
-      "from": [
-        "from"
-      ]
+    "target": {
+      "from": "from"
     },
     "include": {
       "from": [
         "from"
       ]
     },
-    "target": {
-      "from": "from"
-    }
-  },
-  "condition": {
-    "ref_name": {
-      "exclude": [
-        "exclude"
-      ],
-      "include": [
-        "include"
+    "exclude": {
+      "from": [
+        "from"
       ]
     }
   }

@@ -4,41 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMilestoneClosedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenMilestoneNull() {
-        final GitHubWebhookMilestoneClosedEventBuilder builder = GitHubWebhookMilestoneClosedEventBuilder.builder(
-                        MilestoneCatalogFixtures.webhookMilestoneClosedEvent())
-                .milestone(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("milestone");
+    private static GitHubWebhookMilestoneClosedEventBuilder valid() {
+        return GitHubWebhookMilestoneClosedEventBuilder.builder(MilestoneCatalogFixtures.webhookMilestoneClosedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookMilestoneClosedEventBuilder builder = GitHubWebhookMilestoneClosedEventBuilder.builder(
-                        MilestoneCatalogFixtures.webhookMilestoneClosedEvent())
-                .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("milestone", valid().milestone(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookMilestoneClosedEventBuilder builder = GitHubWebhookMilestoneClosedEventBuilder.builder(
-                        MilestoneCatalogFixtures.webhookMilestoneClosedEvent())
-                .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMilestoneClosedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -4,60 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPersonalAccessTokenRequestApprovedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenInstallationNull() {
-        final GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder builder =
-                GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder.builder(
-                                PersonalAccessTokenRequestCatalogFixtures
-                                        .webhookPersonalAccessTokenRequestApprovedEvent())
-                        .installation(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("installation");
+    private static GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder valid() {
+        return GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder.builder(
+                PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestApprovedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder builder =
-                GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder.builder(
-                                PersonalAccessTokenRequestCatalogFixtures
-                                        .webhookPersonalAccessTokenRequestApprovedEvent())
-                        .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("personalAccessTokenRequest", valid().personalAccessTokenRequest(null)),
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("installation", valid().installation(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenPersonalAccessTokenRequestNull() {
-        final GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder builder =
-                GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder.builder(
-                                PersonalAccessTokenRequestCatalogFixtures
-                                        .webhookPersonalAccessTokenRequestApprovedEvent())
-                        .personalAccessTokenRequest(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("personalAccessTokenRequest");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder builder =
-                GitHubWebhookPersonalAccessTokenRequestApprovedEventBuilder.builder(
-                                PersonalAccessTokenRequestCatalogFixtures
-                                        .webhookPersonalAccessTokenRequestApprovedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

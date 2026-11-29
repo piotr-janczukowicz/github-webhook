@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCodeScanningAlertAppearedInBranchAlertTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder valid() {
+        return GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
+                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert());
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("rule", valid().rule(null)),
+                Arguments.of("tool", valid().tool(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRuleNull() {
-        final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert())
-                        .rule(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("rule");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenToolNull() {
-        final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert())
-                        .tool(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tool");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder builder =
-                GitHubWebhookCodeScanningAlertAppearedInBranchAlertBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

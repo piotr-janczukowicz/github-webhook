@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookInstallationNewPermissionsAcceptedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenInstallationNull() {
+    void constructor_shouldRefuseNull_whenInstallationIsNull() {
         final GitHubWebhookInstallationNewPermissionsAcceptedEventBuilder builder =
                 GitHubWebhookInstallationNewPermissionsAcceptedEventBuilder.builder(
                                 InstallationCatalogFixtures.webhookInstallationNewPermissionsAcceptedEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookInstallationNewPermissionsAcceptedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookInstallationNewPermissionsAcceptedEventBuilder builder =
                 GitHubWebhookInstallationNewPermissionsAcceptedEventBuilder.builder(
                                 InstallationCatalogFixtures.webhookInstallationNewPermissionsAcceptedEvent())

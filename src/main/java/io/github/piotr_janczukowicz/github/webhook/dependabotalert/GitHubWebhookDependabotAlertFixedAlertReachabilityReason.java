@@ -1,18 +1,9 @@
 package io.github.piotr_janczukowicz.github.webhook.dependabotalert;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The reason for the reachability verdict. This field is omitted when reachability analysis is disabled or no result
- * has been computed.
- */
-@CatalogSchema(
-        "webhooks/dependabot-alert-assignees-changed/requestBody/properties/alert/properties/reachability/properties/reason")
 public enum GitHubWebhookDependabotAlertFixedAlertReachabilityReason {
     UNKNOWN("unknown"),
     UNAVAILABLE_UNSUPPORTED_ECOSYSTEM("unavailable_unsupported_ecosystem"),
@@ -28,41 +19,33 @@ public enum GitHubWebhookDependabotAlertFixedAlertReachabilityReason {
     REACHABLE_VULNERABLE_FUNCTION_CALLED("reachable_vulnerable_function_called"),
     UNREACHABLE_VULNERABLE_FUNCTION_NOT_CALLED("unreachable_vulnerable_function_not_called"),
     POTENTIALLY_REACHABLE_UNRESOLVED_DYNAMIC_CALL("potentially_reachable_unresolved_dynamic_call"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookDependabotAlertFixedAlertReachabilityReason> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookDependabotAlertFixedAlertReachabilityReason> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookDependabotAlertFixedAlertReachabilityReason.class,
-                    GitHubWebhookDependabotAlertFixedAlertReachabilityReason::wireValue);
+                    GitHubWebhookDependabotAlertFixedAlertReachabilityReason::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookDependabotAlertFixedAlertReachabilityReason(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookDependabotAlertFixedAlertReachabilityReason(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The dependabot alert fixed alert reachability reason from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookDependabotAlertFixedAlertReachabilityReason fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookDependabotAlertFixedAlertReachabilityReason of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

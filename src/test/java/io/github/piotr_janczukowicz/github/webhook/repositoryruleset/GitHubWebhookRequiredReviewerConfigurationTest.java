@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRequiredReviewerConfigurationTest {
 
     @Test
-    void constructor_shouldThrow_whenFilePatternsNull() {
+    void constructor_shouldRefuseNull_whenFilePatternsIsNull() {
         final GitHubWebhookRequiredReviewerConfigurationBuilder builder =
                 GitHubWebhookRequiredReviewerConfigurationBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRequiredReviewerConfiguration())
@@ -22,7 +22,7 @@ class GitHubWebhookRequiredReviewerConfigurationTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenReviewerNull() {
+    void constructor_shouldRefuseNull_whenReviewerIsNull() {
         final GitHubWebhookRequiredReviewerConfigurationBuilder builder =
                 GitHubWebhookRequiredReviewerConfigurationBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRequiredReviewerConfiguration())

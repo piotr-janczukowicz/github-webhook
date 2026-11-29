@@ -1,41 +1,18 @@
 package io.github.piotr_janczukowicz.github.webhook.repositoryruleset;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
-
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 
 @UnitTest
-class GitHubWebhookCommitterEmailPatternTypeTest {
+class GitHubWebhookCommitterEmailPatternTypeTest
+        extends AbstractOpenStringEnumTest<GitHubWebhookCommitterEmailPatternType> {
 
-    @ParameterizedTest
-    @CsvSource({"'committer_email_pattern',COMMITTER_EMAIL_PATTERN"})
-    void fromWire_shouldReturnConstant_whenKnownValue(
-            final String wire, final GitHubWebhookCommitterEmailPatternType value) {
-        final GitHubWebhookCommitterEmailPatternType decoded = GitHubWebhookCommitterEmailPatternType.fromWire(wire);
-
-        assertSoftly(softly -> {
-            softly.assertThat(decoded).isEqualTo(value);
-            softly.assertThat(decoded.wireValue()).isEqualTo(wire);
-        });
-    }
-
-    @Test
-    void fromWire_shouldReturnUnknown_whenValueNotKnown() {
-        final GitHubWebhookCommitterEmailPatternType decoded =
-                GitHubWebhookCommitterEmailPatternType.fromWire("a value this library does not know");
-
-        assertThat(decoded).isEqualTo(GitHubWebhookCommitterEmailPatternType.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldThrowNullPointerException_whenValueNull() {
-        final Throwable thrown = catchThrowable(() -> GitHubWebhookCommitterEmailPatternType.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("value");
+    GitHubWebhookCommitterEmailPatternTypeTest() {
+        super(
+                GitHubWebhookCommitterEmailPatternType.class,
+                GitHubWebhookCommitterEmailPatternType::of,
+                GitHubWebhookCommitterEmailPatternType::value,
+                "unknown-value",
+                GitHubWebhookCommitterEmailPatternType.UNRECOGNIZED);
     }
 }

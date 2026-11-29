@@ -10,73 +10,34 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAuth
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookLabel;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookMilestoneState;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPullRequestLinks;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestRequestedReviewer;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPullRequestStack;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
-import io.github.piotr_janczukowicz.openapi.model.SuppressSchemaTypeMismatch;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookTeam;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUserWithoutViewType;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The pull request review thread unresolved pull request payload.
- *
- * @param links _links
- * @param activeLockReason active_lock_reason
- * @param assignee assignee
- * @param assignees assignees
- * @param authorAssociation How the author is associated with the repository.
- * @param autoMerge The status of auto merging a pull request.
- * @param base base
- * @param body body
- * @param closedAt closed_at
- * @param commentsUrl comments_url
- * @param commitsUrl commits_url
- * @param createdAt created_at
- * @param diffUrl diff_url
- * @param draft draft
- * @param head head
- * @param htmlUrl html_url
- * @param id id
- * @param issueUrl issue_url
- * @param labels labels
- * @param locked locked
- * @param mergedAt merged_at
- * @param milestone A collection of related issues and pull requests.
- * @param nodeId node_id
- * @param number number
- * @param patchUrl patch_url
- * @param requestedReviewers requested_reviewers
- * @param requestedTeams requested_teams
- * @param reviewCommentUrl review_comment_url
- * @param reviewCommentsUrl review_comments_url
- * @param stack The stack information associated with a pull request.
- * @param state state
- * @param statusesUrl statuses_url
- * @param title title
- * @param updatedAt updated_at
- * @param url url
- * @param user user
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/pull-request-review-thread-unresolved/requestBody/properties/pull_request")
 public record GitHubWebhookPullRequestReviewThreadUnresolvedPullRequest(
         @JsonProperty("_links") GitHubWebhookPullRequestLinks links,
-        @Nullable GitHubWebhookIssueActiveLockReason activeLockReason,
-        @Nullable GitHubWebhookUser assignee,
-        List<GitHubWebhookSimplePullRequestAssignee> assignees,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueActiveLockReason activeLockReason,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser assignee,
+        List<@Nullable GitHubWebhookUserWithoutViewType> assignees,
         GitHubWebhookIssueAuthorAssociation authorAssociation,
-        @Nullable GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMerge autoMerge,
-        GitHubWebhookSimplePullRequestBase base,
-        @Nullable String body,
 
-        @Nullable @SuppressSchemaTypeMismatch("type rule: date-time (closed_at)")
-        Instant closedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMerge autoMerge,
+
+        GitHubWebhookSimplePullRequestBase base,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String body,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
 
         String commentsUrl,
         String commitsUrl,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (created_at)")
         Instant createdAt,
 
         String diffUrl,
@@ -88,12 +49,11 @@ public record GitHubWebhookPullRequestReviewThreadUnresolvedPullRequest(
         List<GitHubWebhookLabel> labels,
         boolean locked,
 
-        @Nullable @SuppressSchemaTypeMismatch("type rule: date-time (merged_at)")
-        Instant mergedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant mergedAt,
 
-        @Nullable GitHubWebhookMilestone milestone,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookMilestone milestone,
         String nodeId,
-        long number,
+        int number,
         String patchUrl,
         List<GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestRequestedReviewer> requestedReviewers,
         List<GitHubWebhookTeam> requestedTeams,
@@ -104,11 +64,10 @@ public record GitHubWebhookPullRequestReviewThreadUnresolvedPullRequest(
         String statusesUrl,
         String title,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (updated_at)")
         Instant updatedAt,
 
         String url,
-        @Nullable GitHubWebhookUser user) {
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser user) {
     public GitHubWebhookPullRequestReviewThreadUnresolvedPullRequest {
         requireNonNull(links, "links");
         requireNonNull(assignees, "assignees");

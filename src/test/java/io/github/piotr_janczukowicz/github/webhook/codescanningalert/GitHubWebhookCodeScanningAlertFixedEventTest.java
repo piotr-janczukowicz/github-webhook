@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCodeScanningAlertFixedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenAlertNull() {
-        final GitHubWebhookCodeScanningAlertFixedEventBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent())
-                        .alert(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("alert");
+    private static GitHubWebhookCodeScanningAlertFixedEventBuilder valid() {
+        return GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
+                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitOidNull() {
-        final GitHubWebhookCodeScanningAlertFixedEventBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent())
-                        .commitOid(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commitOid");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("alert", valid().alert(null)),
+                Arguments.of("commitOid", valid().commitOid(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookCodeScanningAlertFixedEventBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent())
-                        .ref(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCodeScanningAlertFixedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookCodeScanningAlertFixedEventBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookCodeScanningAlertFixedEventBuilder builder =
-                GitHubWebhookCodeScanningAlertFixedEventBuilder.builder(
-                                CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

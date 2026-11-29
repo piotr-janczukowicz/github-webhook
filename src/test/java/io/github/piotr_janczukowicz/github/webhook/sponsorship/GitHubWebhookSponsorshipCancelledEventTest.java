@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSponsorshipCancelledEventTest {
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookSponsorshipCancelledEventBuilder builder =
                 GitHubWebhookSponsorshipCancelledEventBuilder.builder(
                                 SponsorshipCatalogFixtures.webhookSponsorshipCancelledEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookSponsorshipCancelledEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSponsorshipNull() {
+    void constructor_shouldRefuseNull_whenSponsorshipIsNull() {
         final GitHubWebhookSponsorshipCancelledEventBuilder builder =
                 GitHubWebhookSponsorshipCancelledEventBuilder.builder(
                                 SponsorshipCatalogFixtures.webhookSponsorshipCancelledEvent())

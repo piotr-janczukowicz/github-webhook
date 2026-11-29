@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesFieldAddedChangesIssueFieldValueTest {
 
     @Test
-    void constructor_shouldThrow_whenFromNull() {
+    void constructor_shouldRefuseNull_whenFromIsNull() {
         final GitHubWebhookIssuesFieldAddedChangesIssueFieldValueBuilder builder =
                 GitHubWebhookIssuesFieldAddedChangesIssueFieldValueBuilder.builder(
                                 IssuesCatalogFixtures.webhookIssuesFieldAddedChangesIssueFieldValue())
