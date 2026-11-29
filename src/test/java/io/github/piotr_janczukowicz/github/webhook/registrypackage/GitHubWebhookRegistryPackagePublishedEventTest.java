@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRegistryPackagePublishedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRegistryPackageNull() {
+    void constructor_shouldRefuseNull_whenRegistryPackageIsNull() {
         final GitHubWebhookRegistryPackagePublishedEventBuilder builder =
                 GitHubWebhookRegistryPackagePublishedEventBuilder.builder(
                                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookRegistryPackagePublishedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookRegistryPackagePublishedEventBuilder builder =
                 GitHubWebhookRegistryPackagePublishedEventBuilder.builder(
                                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedEvent())

@@ -2,10 +2,10 @@
   "configuration": {
     "from": "from"
   },
-  "pattern": {
+  "rule_type": {
     "from": "from"
   },
-  "rule_type": {
+  "pattern": {
     "from": "from"
   }
 }

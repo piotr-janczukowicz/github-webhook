@@ -1,12 +1,12 @@
 {
   "added_by": "added_by",
   "created_at": "2026-01-01T00:00:00Z",
-  "enabled": true,
-  "id": 1,
+  "id": 3000000000,
   "key": "key",
   "last_used": "last_used",
   "read_only": true,
   "title": "title",
-  "url": "https://api.github.com/url",
-  "verified": true
+  "url": "url",
+  "verified": true,
+  "enabled": true
 }

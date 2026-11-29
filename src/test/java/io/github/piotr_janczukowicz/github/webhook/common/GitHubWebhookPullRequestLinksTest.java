@@ -4,96 +4,36 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestLinksTest {
 
-    @Test
-    void constructor_shouldThrow_whenCommentsNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .comments(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("comments");
+    private static GitHubWebhookPullRequestLinksBuilder valid() {
+        return GitHubWebhookPullRequestLinksBuilder.builder(CommonCatalogFixtures.webhookPullRequestLinks());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitsNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .commits(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commits");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("comments", valid().comments(null)),
+                Arguments.of("commits", valid().commits(null)),
+                Arguments.of("statuses", valid().statuses(null)),
+                Arguments.of("html", valid().html(null)),
+                Arguments.of("issue", valid().issue(null)),
+                Arguments.of("reviewComments", valid().reviewComments(null)),
+                Arguments.of("reviewComment", valid().reviewComment(null)),
+                Arguments.of("self", valid().self(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .html(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestLinksBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("html");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenIssueNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .issue(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issue");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReviewCommentNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .reviewComment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reviewComment");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReviewCommentsNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .reviewComments(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reviewComments");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSelfNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .self(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("self");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStatusesNull() {
-        final GitHubWebhookPullRequestLinksBuilder builder = GitHubWebhookPullRequestLinksBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestLinks())
-                .statuses(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("statuses");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

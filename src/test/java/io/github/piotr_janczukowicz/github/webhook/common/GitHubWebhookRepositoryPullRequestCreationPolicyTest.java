@@ -1,42 +1,18 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
-
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
+import io.github.piotr_janczukowicz.testsupport.enums.AbstractOpenStringEnumTest;
 
 @UnitTest
-class GitHubWebhookRepositoryPullRequestCreationPolicyTest {
+class GitHubWebhookRepositoryPullRequestCreationPolicyTest
+        extends AbstractOpenStringEnumTest<GitHubWebhookRepositoryPullRequestCreationPolicy> {
 
-    @ParameterizedTest
-    @CsvSource({"'all',ALL", "'collaborators_only',COLLABORATORS_ONLY"})
-    void fromWire_shouldReturnConstant_whenKnownValue(
-            final String wire, final GitHubWebhookRepositoryPullRequestCreationPolicy value) {
-        final GitHubWebhookRepositoryPullRequestCreationPolicy decoded =
-                GitHubWebhookRepositoryPullRequestCreationPolicy.fromWire(wire);
-
-        assertSoftly(softly -> {
-            softly.assertThat(decoded).isEqualTo(value);
-            softly.assertThat(decoded.wireValue()).isEqualTo(wire);
-        });
-    }
-
-    @Test
-    void fromWire_shouldReturnUnknown_whenValueNotKnown() {
-        final GitHubWebhookRepositoryPullRequestCreationPolicy decoded =
-                GitHubWebhookRepositoryPullRequestCreationPolicy.fromWire("a value this library does not know");
-
-        assertThat(decoded).isEqualTo(GitHubWebhookRepositoryPullRequestCreationPolicy.UNRECOGNIZED);
-    }
-
-    @Test
-    void fromWire_shouldThrowNullPointerException_whenValueNull() {
-        final Throwable thrown = catchThrowable(() -> GitHubWebhookRepositoryPullRequestCreationPolicy.fromWire(null));
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("value");
+    GitHubWebhookRepositoryPullRequestCreationPolicyTest() {
+        super(
+                GitHubWebhookRepositoryPullRequestCreationPolicy.class,
+                GitHubWebhookRepositoryPullRequestCreationPolicy::of,
+                GitHubWebhookRepositoryPullRequestCreationPolicy::value,
+                "unknown-value",
+                GitHubWebhookRepositoryPullRequestCreationPolicy.UNRECOGNIZED);
     }
 }

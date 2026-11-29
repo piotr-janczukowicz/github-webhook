@@ -20,7 +20,7 @@ class GitHubWebhookGithubAppAuthorizationUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookGithubAppAuthorizationUnknownActionEvent("future", null));
 

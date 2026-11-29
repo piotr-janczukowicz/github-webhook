@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookIssueDependenciesBlockedByAddedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder builder =
-                GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder.builder(
-                                IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByAddedEvent())
-                        .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder valid() {
+        return GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder.builder(
+                IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByAddedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder builder =
-                GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder.builder(
-                                IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByAddedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder builder =
-                GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder.builder(
-                                IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByAddedEvent())
-                        .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

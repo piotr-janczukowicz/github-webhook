@@ -2,7 +2,7 @@ package io.github.piotr_janczukowicz.github.webhook;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requirePositive;
 
-import java.util.regex.Pattern;
+import io.github.piotr_janczukowicz.util.StringUtils;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -11,20 +11,18 @@ import org.jspecify.annotations.Nullable;
  */
 final class PrintableText {
 
-    private static final Pattern CONTROL = Pattern.compile("\\p{Cntrl}");
-
     private PrintableText() {
         throw new UnsupportedOperationException("Utility class");
     }
 
     /**
-     * Replaces every control character, such as a line break, with a space.
+     * Replaces every ISO control character, such as a line break or a C1 control, with a space.
      *
      * @param text the text to print
      * @return {@code text} without control characters
      */
     static String of(final String text) {
-        return CONTROL.matcher(text).replaceAll(" ");
+        return StringUtils.replaceControlCharacters(text, ' ');
     }
 
     /**

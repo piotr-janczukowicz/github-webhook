@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookLinkTest {
 
     @Test
-    void constructor_shouldThrow_whenHrefNull() {
+    void constructor_shouldRefuseNull_whenHrefIsNull() {
         final GitHubWebhookLinkBuilder builder = GitHubWebhookLinkBuilder.builder(CommonCatalogFixtures.webhookLink())
                 .href(null);
 

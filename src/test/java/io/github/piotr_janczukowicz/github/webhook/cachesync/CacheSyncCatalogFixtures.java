@@ -1,10 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.cachesync;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class CacheSyncCatalogFixtures {
 
@@ -17,12 +13,12 @@ final class CacheSyncCatalogFixtures {
                 .after("after")
                 .before("before")
                 .cacheLocation("cache_location")
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
                 .ref("ref")
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

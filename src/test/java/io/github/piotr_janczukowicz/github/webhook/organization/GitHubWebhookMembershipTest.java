@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMembershipTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationUrlNull() {
-        final GitHubWebhookMembershipBuilder builder = GitHubWebhookMembershipBuilder.builder(
-                        OrganizationCatalogFixtures.webhookMembership())
-                .organizationUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organizationUrl");
+    private static GitHubWebhookMembershipBuilder valid() {
+        return GitHubWebhookMembershipBuilder.builder(OrganizationCatalogFixtures.webhookMembership());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRoleNull() {
-        final GitHubWebhookMembershipBuilder builder = GitHubWebhookMembershipBuilder.builder(
-                        OrganizationCatalogFixtures.webhookMembership())
-                .role(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("role");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organizationUrl", valid().organizationUrl(null)),
+                Arguments.of("role", valid().role(null)),
+                Arguments.of("state", valid().state(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookMembershipBuilder builder = GitHubWebhookMembershipBuilder.builder(
-                        OrganizationCatalogFixtures.webhookMembership())
-                .state(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMembershipBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookMembershipBuilder builder = GitHubWebhookMembershipBuilder.builder(
-                        OrganizationCatalogFixtures.webhookMembership())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

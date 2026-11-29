@@ -4,17 +4,23 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
+import io.github.piotr_janczukowicz.github.webhook.bypassrequestsecretscanning.GitHubWebhookBypassRequestSecretScanningCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.checkrun.GitHubWebhookCheckRunCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.checkrun.GitHubWebhookCheckRunUnknownActionEvent;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookExemptionRequestExemptionRequestDataUnknown;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookGitHubAppOwnerUnknown;
 import io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequestreview.GitHubWebhookPullRequestReviewEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequestreview.GitHubWebhookPullRequestReviewSubmittedEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequestreview.GitHubWebhookPullRequestReviewUnknownActionEvent;
 import io.github.piotr_janczukowicz.github.webhook.push.GitHubWebhookPushEvent;
+import io.github.piotr_janczukowicz.github.webhook.repositoryruleset.GitHubWebhookRepositoryRulesetCreatedEvent;
+import io.github.piotr_janczukowicz.github.webhook.repositoryruleset.GitHubWebhookRepositoryRulesetRuleUnknown;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import io.github.piotr_janczukowicz.util.FileUtils;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -32,6 +38,11 @@ class GitHubWebhookDecoderTest {
     private static final String REVIEW = "pullrequestreview/webhook-pull-request-review-submitted-event.json";
 
     private static final String CHECK_RUN = "checkrun/webhook-check-run-created-event.json";
+    private static final String RULESET = "repositoryruleset/webhook-repository-ruleset-created-event.json";
+    private static final String BYPASS =
+            "bypassrequestsecretscanning/webhook-bypass-request-secret-scanning-created-event.json";
+    private static final String FUTURE_RULE = "{\"type\":\"future_rule\",\"parameters\":{\"size\":1}}";
+    private static final String FUTURE_REQUEST_DATA = "{\"type\":\"future_request\",\"reason\":\"r\"}";
 
     private final GitHubWebhookDecoder decoder = GitHubWebhookDecoder.create();
 
@@ -51,6 +62,22 @@ class GitHubWebhookDecoderTest {
         if (owner != null) {
             ((ObjectNode) node.get("check_run").get("app")).set("owner", TREE.readTree(owner));
         }
+        return TREE.writeValueAsBytes(node);
+    }
+
+    private static byte[] rulesetWithRule(final String rule) {
+        final ObjectNode node =
+                (ObjectNode) TREE.readTree(FileUtils.readBytes(GitHubWebhookDecoderTest.class, RULESET));
+        node.put("action", "created");
+        ((ObjectNode) node.get("repository_ruleset"))
+                .set("rules", TREE.createArrayNode().add(TREE.readTree(rule)));
+        return TREE.writeValueAsBytes(node);
+    }
+
+    private static byte[] bypassWithRequestData(final String data) {
+        final ObjectNode node = (ObjectNode) TREE.readTree(FileUtils.readBytes(GitHubWebhookDecoderTest.class, BYPASS));
+        node.put("action", "created");
+        ((ObjectNode) node.get("exemption_request")).set("exemption_request_data", TREE.readTree(data));
         return TREE.writeValueAsBytes(node);
     }
 
@@ -295,13 +322,58 @@ class GitHubWebhookDecoderTest {
     }
 
     @Test
-    void decode_shouldReturnUnknownActionWithTheBody_whenUnionHasNoMemberThatFits() {
+    void decode_shouldKeepTheEventWithTheUnknownMember_whenUnionHasNoMemberThatFits() {
         final GitHubWebhookEvent event = decoder.decode("check_run", checkRunWithAppOwner("{\"zzz\":1}"));
 
-        assertThat(event).isInstanceOfSatisfying(GitHubWebhookCheckRunUnknownActionEvent.class, unknown -> {
-            assertThat(unknown.action()).isEqualTo("created");
-            assertThat(unknown.payload()).containsEntry("action", "created").containsKey("check_run");
-        });
+        assertThat(event)
+                .isInstanceOfSatisfying(
+                        GitHubWebhookCheckRunCreatedEvent.class,
+                        created -> assertThat(created.checkRun().app().owner())
+                                .isInstanceOfSatisfying(
+                                        GitHubWebhookGitHubAppOwnerUnknown.class,
+                                        owner -> assertThat(owner.properties()).isEqualTo(Map.of("zzz", 1))));
+    }
+
+    @Test
+    void decode_shouldReturnTheUnknownRuleThatEncodesBack_whenRuleTypeNotKnown() {
+        final byte[] body = rulesetWithRule(FUTURE_RULE);
+
+        final GitHubWebhookEvent event = decoder.decode("repository_ruleset", body);
+
+        assertThat(event)
+                .isInstanceOfSatisfying(
+                        GitHubWebhookRepositoryRulesetCreatedEvent.class,
+                        created -> assertThat(created.repositoryRuleset().rules())
+                                .singleElement()
+                                .isInstanceOfSatisfying(
+                                        GitHubWebhookRepositoryRulesetRuleUnknown.class,
+                                        unknown -> assertSoftly(softly -> {
+                                            softly.assertThat(unknown.properties())
+                                                    .isEqualTo(Map.of(
+                                                            "type", "future_rule", "parameters", Map.of("size", 1)));
+                                            softly.assertThat(TREE.readTree(TestJsonCodec.INSTANCE.encode(unknown)))
+                                                    .isEqualTo(TREE.readTree(FUTURE_RULE));
+                                        })));
+    }
+
+    @Test
+    void decode_shouldReturnTheUnknownRequestDataThatEncodesBack_whenRequestDataTypeNotKnown() {
+        final byte[] body = bypassWithRequestData(FUTURE_REQUEST_DATA);
+
+        final GitHubWebhookEvent event = decoder.decode("bypass_request_secret_scanning", body);
+
+        assertThat(event)
+                .isInstanceOfSatisfying(
+                        GitHubWebhookBypassRequestSecretScanningCreatedEvent.class,
+                        created -> assertThat(created.exemptionRequest().exemptionRequestData())
+                                .isInstanceOfSatisfying(
+                                        GitHubWebhookExemptionRequestExemptionRequestDataUnknown.class,
+                                        unknown -> assertSoftly(softly -> {
+                                            softly.assertThat(unknown.properties())
+                                                    .isEqualTo(Map.of("type", "future_request", "reason", "r"));
+                                            softly.assertThat(TREE.readTree(TestJsonCodec.INSTANCE.encode(unknown)))
+                                                    .isEqualTo(TREE.readTree(FUTURE_REQUEST_DATA));
+                                        })));
     }
 
     @Test

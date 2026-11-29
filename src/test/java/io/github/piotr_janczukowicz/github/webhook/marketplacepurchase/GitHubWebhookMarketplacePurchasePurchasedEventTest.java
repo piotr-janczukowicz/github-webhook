@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMarketplacePurchasePurchasedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenEffectiveDateNull() {
-        final GitHubWebhookMarketplacePurchasePurchasedEventBuilder builder =
-                GitHubWebhookMarketplacePurchasePurchasedEventBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePurchasedEvent())
-                        .effectiveDate(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("effectiveDate");
+    private static GitHubWebhookMarketplacePurchasePurchasedEventBuilder valid() {
+        return GitHubWebhookMarketplacePurchasePurchasedEventBuilder.builder(
+                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePurchasedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenMarketplacePurchaseNull() {
-        final GitHubWebhookMarketplacePurchasePurchasedEventBuilder builder =
-                GitHubWebhookMarketplacePurchasePurchasedEventBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePurchasedEvent())
-                        .marketplacePurchase(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("marketplacePurchase");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("effectiveDate", valid().effectiveDate(null)),
+                Arguments.of("marketplacePurchase", valid().marketplacePurchase(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookMarketplacePurchasePurchasedEventBuilder builder =
-                GitHubWebhookMarketplacePurchasePurchasedEventBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePurchasedEvent())
-                        .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMarketplacePurchasePurchasedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

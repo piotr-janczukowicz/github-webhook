@@ -1,0 +1,39 @@
+package io.github.piotr_janczukowicz.github.webhook.common;
+
+import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import io.github.piotr_janczukowicz.annotation.RecordBuilder;
+import java.time.Instant;
+import org.jspecify.annotations.Nullable;
+
+@JsonInclude(JsonInclude.Include.NON_NULL)
+@RecordBuilder
+public record GitHubWebhookMilestone(
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
+        int closedIssues,
+        Instant createdAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueAssignee creator,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant dueOn,
+        String htmlUrl,
+        long id,
+        String labelsUrl,
+        String nodeId,
+        int number,
+        int openIssues,
+        GitHubWebhookMilestoneState state,
+        String title,
+        Instant updatedAt,
+        String url) {
+    public GitHubWebhookMilestone {
+        requireNonNull(createdAt, "createdAt");
+        requireNonNull(htmlUrl, "htmlUrl");
+        requireNonNull(labelsUrl, "labelsUrl");
+        requireNonNull(nodeId, "nodeId");
+        requireNonNull(state, "state");
+        requireNonNull(title, "title");
+        requireNonNull(updatedAt, "updatedAt");
+        requireNonNull(url, "url");
+    }
+}

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMergeQueueTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookMergeQueueBuilder builder = GitHubWebhookMergeQueueBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookMergeQueue())
                 .type(null);

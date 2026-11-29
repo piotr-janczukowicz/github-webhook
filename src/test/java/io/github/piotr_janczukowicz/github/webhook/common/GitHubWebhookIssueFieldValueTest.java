@@ -10,18 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssueFieldValueTest {
 
     @Test
-    void constructor_shouldThrow_whenDataTypeNull() {
-        final GitHubWebhookIssueFieldValueBuilder builder = GitHubWebhookIssueFieldValueBuilder.builder(
-                        CommonCatalogFixtures.webhookIssueFieldValue())
-                .dataType(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("dataType");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
+    void constructor_shouldRefuseNull_whenNodeIdIsNull() {
         final GitHubWebhookIssueFieldValueBuilder builder = GitHubWebhookIssueFieldValueBuilder.builder(
                         CommonCatalogFixtures.webhookIssueFieldValue())
                 .nodeId(null);
@@ -29,5 +18,16 @@ class GitHubWebhookIssueFieldValueTest {
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenDataTypeIsNull() {
+        final GitHubWebhookIssueFieldValueBuilder builder = GitHubWebhookIssueFieldValueBuilder.builder(
+                        CommonCatalogFixtures.webhookIssueFieldValue())
+                .dataType(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("dataType");
     }
 }

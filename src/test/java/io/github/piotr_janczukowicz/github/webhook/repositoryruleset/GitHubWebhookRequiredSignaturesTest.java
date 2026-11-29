@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRequiredSignaturesTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookRequiredSignaturesBuilder builder = GitHubWebhookRequiredSignaturesBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookRequiredSignatures())
                 .type(null);

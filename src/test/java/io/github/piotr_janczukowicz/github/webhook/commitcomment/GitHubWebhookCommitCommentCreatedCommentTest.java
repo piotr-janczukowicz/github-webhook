@@ -4,104 +4,37 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCommitCommentCreatedCommentTest {
 
-    @Test
-    void constructor_shouldThrow_whenAuthorAssociationNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .authorAssociation(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("authorAssociation");
+    private static GitHubWebhookCommitCommentCreatedCommentBuilder valid() {
+        return GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
+                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBodyNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .body(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("body");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("authorAssociation", valid().authorAssociation(null)),
+                Arguments.of("body", valid().body(null)),
+                Arguments.of("commitId", valid().commitId(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitIdNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .commitId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCommitCommentCreatedCommentBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commitId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookCommitCommentCreatedCommentBuilder builder =
-                GitHubWebhookCommitCommentCreatedCommentBuilder.builder(
-                                CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

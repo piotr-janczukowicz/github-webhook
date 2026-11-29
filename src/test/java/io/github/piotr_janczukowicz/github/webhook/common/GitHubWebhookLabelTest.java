@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookLabelTest {
 
-    @Test
-    void constructor_shouldThrow_whenColorNull() {
-        final GitHubWebhookLabelBuilder builder = GitHubWebhookLabelBuilder.builder(
-                        CommonCatalogFixtures.webhookLabel())
-                .color(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("color");
+    private static GitHubWebhookLabelBuilder valid() {
+        return GitHubWebhookLabelBuilder.builder(CommonCatalogFixtures.webhookLabel());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookLabelBuilder builder = GitHubWebhookLabelBuilder.builder(
-                        CommonCatalogFixtures.webhookLabel())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("color", valid().color(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookLabelBuilder builder = GitHubWebhookLabelBuilder.builder(
-                        CommonCatalogFixtures.webhookLabel())
-                .nodeId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookLabelBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookLabelBuilder builder = GitHubWebhookLabelBuilder.builder(
-                        CommonCatalogFixtures.webhookLabel())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

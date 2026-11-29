@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestDemilestonedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestDemilestonedEventBuilder builder =
-                GitHubWebhookPullRequestDemilestonedEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestDemilestonedEvent())
-                        .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static GitHubWebhookPullRequestDemilestonedEventBuilder valid() {
+        return GitHubWebhookPullRequestDemilestonedEventBuilder.builder(
+                PullRequestCatalogFixtures.webhookPullRequestDemilestonedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestDemilestonedEventBuilder builder =
-                GitHubWebhookPullRequestDemilestonedEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestDemilestonedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPullRequestDemilestonedEventBuilder builder =
-                GitHubWebhookPullRequestDemilestonedEventBuilder.builder(
-                                PullRequestCatalogFixtures.webhookPullRequestDemilestonedEvent())
-                        .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestDemilestonedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

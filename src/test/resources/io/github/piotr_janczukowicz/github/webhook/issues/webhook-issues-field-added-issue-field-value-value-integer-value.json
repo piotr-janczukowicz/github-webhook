@@ -1,0 +1,22 @@
+{
+  "id": 3000000000,
+  "value": 2,
+  "value_id": 3000000000,
+  "option": {
+    "id": 3000000000,
+    "name": "name",
+    "color": "color",
+    "description": "description"
+  },
+  "value_ids": [
+    3000000000
+  ],
+  "options": [
+    {
+      "id": 3000000000,
+      "name": "name",
+      "color": "color",
+      "description": "description"
+    }
+  ]
+}

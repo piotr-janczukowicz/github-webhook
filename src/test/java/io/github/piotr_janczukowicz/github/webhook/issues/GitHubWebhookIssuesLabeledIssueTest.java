@@ -4,151 +4,41 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookIssuesLabeledIssueTest {
 
-    @Test
-    void constructor_shouldThrow_whenAssigneesNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .assignees(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assignees");
+    private static GitHubWebhookIssuesLabeledIssueBuilder valid() {
+        return GitHubWebhookIssuesLabeledIssueBuilder.builder(IssuesCatalogFixtures.webhookIssuesLabeledIssue());
     }
 
-    @Test
-    void constructor_shouldThrow_whenAuthorAssociationNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .authorAssociation(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("authorAssociation");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("assignees", valid().assignees(null)),
+                Arguments.of("authorAssociation", valid().authorAssociation(null)),
+                Arguments.of("commentsUrl", valid().commentsUrl(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("eventsUrl", valid().eventsUrl(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("labelsUrl", valid().labelsUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("reactions", valid().reactions(null)),
+                Arguments.of("repositoryUrl", valid().repositoryUrl(null)),
+                Arguments.of("title", valid().title(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommentsUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .commentsUrl(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookIssuesLabeledIssueBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commentsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenEventsUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .eventsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("eventsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLabelsUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .labelsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("labelsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReactionsNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .reactions(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reactions");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .repositoryUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTitleNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .title(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("title");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookIssuesLabeledIssueBuilder builder = GitHubWebhookIssuesLabeledIssueBuilder.builder(
-                        IssuesCatalogFixtures.webhookIssuesLabeledIssue())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -15,8 +15,9 @@ GitHubWebhookEvent event = receiver.receive(eventHeader, signatureHeader, body);
 ```
 
 `body` must be the bytes exactly as received: a single changed byte changes the signature. The receiver checks the
-signature first, in constant time, and throws `GitHubWebhookSignatureException` when it is missing or wrong, without parsing
-the body. Answer such a request with 401.
+signature first, and throws `GitHubWebhookSignatureException` when it is missing or wrong, without parsing
+the body. Each comparison takes constant time; with several secrets (a rotation) the receiver stops at the first match, so
+the time can show that a later secret matched. Answer such a request with 401.
 
 If you verify somewhere else, use the two parts alone: `GitHubWebhookVerifier.of(secret).isValid(body, signatureHeader)` and
 `GitHubWebhookDecoder.create().decode(eventHeader, body)`.
@@ -49,7 +50,9 @@ A few events have a body that is one of several shapes. `pull_request` `review_r
 ### Fields
 
 A record has the fields of the event, named in camelCase (`pull_request` is `pullRequest()`). A field that GitHub does not
-always send is `@Nullable` (and absent in the JSON when `null`); a field that it always sends is never `null`. The action
+always send is `@Nullable` (and absent in the JSON when `null`); a field that it always sends is never `null`. Items of a
+list can be `null` where the API description says so; the item types of such lists are `@Nullable`, so check an item
+before you use it. The action
 is not a field: it is the type (`GitHubWebhookIssuesOpenedEvent` is the `opened` action).
 
 Nested objects are records too, named from their title or their parent (`GitHubWebhookSimpleUser`, `GitHubWebhookIssuesOpenedChanges`).

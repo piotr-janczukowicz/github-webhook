@@ -4,68 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookIssuesStatusChangedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenChangesNull() {
-        final GitHubWebhookIssuesStatusChangedEventBuilder builder =
-                GitHubWebhookIssuesStatusChangedEventBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent())
-                        .changes(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("changes");
+    private static GitHubWebhookIssuesStatusChangedEventBuilder valid() {
+        return GitHubWebhookIssuesStatusChangedEventBuilder.builder(
+                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenIssueNull() {
-        final GitHubWebhookIssuesStatusChangedEventBuilder builder =
-                GitHubWebhookIssuesStatusChangedEventBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent())
-                        .issue(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issue");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("changes", valid().changes(null)),
+                Arguments.of("issue", valid().issue(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("status", valid().status(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookIssuesStatusChangedEventBuilder builder =
-                GitHubWebhookIssuesStatusChangedEventBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent())
-                        .repository(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookIssuesStatusChangedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookIssuesStatusChangedEventBuilder builder =
-                GitHubWebhookIssuesStatusChangedEventBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStatusNull() {
-        final GitHubWebhookIssuesStatusChangedEventBuilder builder =
-                GitHubWebhookIssuesStatusChangedEventBuilder.builder(
-                                IssuesCatalogFixtures.webhookIssuesStatusChangedEvent())
-                        .status(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("status");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

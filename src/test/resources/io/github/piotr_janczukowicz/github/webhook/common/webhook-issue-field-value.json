@@ -1,19 +1,19 @@
 {
-  "data_type": "text",
-  "issue_field_id": 1,
+  "issue_field_id": 3000000000,
   "issue_field_name": "Priority",
+  "node_id": "IFT_GDKND",
+  "data_type": "text",
+  "value": "text",
+  "single_select_option": {
+    "id": 3000000000,
+    "name": "High",
+    "color": "red"
+  },
   "multi_select_options": [
     {
-      "color": "red",
-      "id": 1,
-      "name": "High"
+      "id": 3000000000,
+      "name": "High",
+      "color": "red"
     }
-  ],
-  "node_id": "IFT_GDKND",
-  "single_select_option": {
-    "color": "red",
-    "id": 1,
-    "name": "High"
-  },
-  "value": "Sample text"
+  ]
 }

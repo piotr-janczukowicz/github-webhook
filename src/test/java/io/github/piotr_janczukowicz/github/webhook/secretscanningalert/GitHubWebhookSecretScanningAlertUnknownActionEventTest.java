@@ -20,7 +20,7 @@ class GitHubWebhookSecretScanningAlertUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookSecretScanningAlertUnknownActionEvent("future", null));
 

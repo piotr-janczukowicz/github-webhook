@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCodeScanningAlertFixedAlertToolTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookCodeScanningAlertFixedAlertToolBuilder builder =
                 GitHubWebhookCodeScanningAlertFixedAlertToolBuilder.builder(
                                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlertTool())

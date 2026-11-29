@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-01-01T00:00:00Z",
-  "id": 1,
-  "reviewer_comment": "reviewer_comment",
-  "reviewer_id": 1,
+  "id": 3000000000,
+  "reviewer_id": 3000000000,
   "reviewer_login": "reviewer_login",
-  "status": "approved"
+  "status": "approved",
+  "reviewer_comment": "reviewer_comment",
+  "created_at": "2026-01-01T00:00:00Z"
 }

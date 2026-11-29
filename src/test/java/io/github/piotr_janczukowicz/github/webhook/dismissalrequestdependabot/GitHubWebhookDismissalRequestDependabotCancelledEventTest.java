@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDismissalRequestDependabotCancelledEventTest {
 
     @Test
-    void constructor_shouldThrow_whenExemptionRequestNull() {
+    void constructor_shouldRefuseNull_whenExemptionRequestIsNull() {
         final GitHubWebhookDismissalRequestDependabotCancelledEventBuilder builder =
                 GitHubWebhookDismissalRequestDependabotCancelledEventBuilder.builder(
                                 DismissalRequestDependabotCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookDismissalRequestDependabotCancelledEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookDismissalRequestDependabotCancelledEventBuilder builder =
                 GitHubWebhookDismissalRequestDependabotCancelledEventBuilder.builder(
                                 DismissalRequestDependabotCatalogFixtures

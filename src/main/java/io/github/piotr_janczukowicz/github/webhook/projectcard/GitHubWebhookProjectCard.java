@@ -4,30 +4,12 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The project card payload.
- *
- * @param afterId after_id
- * @param archived Whether or not the card is archived
- * @param columnId column_id
- * @param columnUrl column_url
- * @param contentUrl content_url
- * @param createdAt created_at
- * @param creator creator
- * @param id The project card's ID
- * @param nodeId node_id
- * @param note note
- * @param projectUrl project_url
- * @param updatedAt updated_at
- * @param url url
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/project-card-converted/requestBody/properties/project_card")
 public record GitHubWebhookProjectCard(
         @Nullable Long afterId,
         boolean archived,
@@ -35,10 +17,10 @@ public record GitHubWebhookProjectCard(
         String columnUrl,
         @Nullable String contentUrl,
         Instant createdAt,
-        @Nullable GitHubWebhookUser creator,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser creator,
         long id,
         String nodeId,
-        @Nullable String note,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String note,
         String projectUrl,
         Instant updatedAt,
         String url) {

@@ -1,15 +1,15 @@
 {
+  "status": {
+    "from": {
+      "id": 3000000000,
+      "name": "In progress",
+      "category": "started"
+    }
+  },
   "state": {
     "from": "open"
   },
   "state_reason": {
     "from": "from"
-  },
-  "status": {
-    "from": {
-      "category": "started",
-      "id": 4,
-      "name": "In progress"
-    }
   }
 }

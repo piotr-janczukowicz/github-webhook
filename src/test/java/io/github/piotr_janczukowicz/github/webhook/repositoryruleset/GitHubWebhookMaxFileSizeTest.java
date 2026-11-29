@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMaxFileSizeTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookMaxFileSizeBuilder builder = GitHubWebhookMaxFileSizeBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookMaxFileSize())
                 .type(null);

@@ -1,55 +1,42 @@
 package io.github.piotr_janczukowicz.github.webhook.deploymentstatus;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The current status of the check run. Can be {@code queued}, {@code in_progress}, or {@code completed}. */
-@CatalogSchema("webhooks/deployment-status-created/requestBody/properties/check_run/properties/status")
 public enum GitHubWebhookDeploymentStatusCreatedCheckRunStatus {
     QUEUED("queued"),
     IN_PROGRESS("in_progress"),
     COMPLETED("completed"),
     WAITING("waiting"),
     PENDING("pending"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookDeploymentStatusCreatedCheckRunStatus> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookDeploymentStatusCreatedCheckRunStatus> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookDeploymentStatusCreatedCheckRunStatus.class,
-                    GitHubWebhookDeploymentStatusCreatedCheckRunStatus::wireValue);
+                    GitHubWebhookDeploymentStatusCreatedCheckRunStatus::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookDeploymentStatusCreatedCheckRunStatus(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookDeploymentStatusCreatedCheckRunStatus(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The deployment status created check run status from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookDeploymentStatusCreatedCheckRunStatus fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookDeploymentStatusCreatedCheckRunStatus of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

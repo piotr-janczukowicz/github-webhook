@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMarketplacePurchaseAccountTest {
 
-    @Test
-    void constructor_shouldThrow_whenLoginNull() {
-        final GitHubWebhookMarketplacePurchaseAccountBuilder builder =
-                GitHubWebhookMarketplacePurchaseAccountBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseAccount())
-                        .login(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("login");
+    private static GitHubWebhookMarketplacePurchaseAccountBuilder valid() {
+        return GitHubWebhookMarketplacePurchaseAccountBuilder.builder(
+                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseAccount());
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookMarketplacePurchaseAccountBuilder builder =
-                GitHubWebhookMarketplacePurchaseAccountBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseAccount())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("login", valid().login(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("type", valid().type(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookMarketplacePurchaseAccountBuilder builder =
-                GitHubWebhookMarketplacePurchaseAccountBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseAccount())
-                        .type(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMarketplacePurchaseAccountBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

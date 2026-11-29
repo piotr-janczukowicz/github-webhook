@@ -4,47 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseTest {
 
-    @Test
-    void constructor_shouldThrow_whenAccountNull() {
-        final GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder builder =
-                GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures
-                                        .webhookMarketplacePurchaseChangedPreviousMarketplacePurchase())
-                        .account(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("account");
+    private static GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder valid() {
+        return GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder.builder(
+                MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseChangedPreviousMarketplacePurchase());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBillingCycleNull() {
-        final GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder builder =
-                GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures
-                                        .webhookMarketplacePurchaseChangedPreviousMarketplacePurchase())
-                        .billingCycle(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("billingCycle");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("account", valid().account(null)),
+                Arguments.of("billingCycle", valid().billingCycle(null)),
+                Arguments.of("plan", valid().plan(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenPlanNull() {
-        final GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder builder =
-                GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder.builder(
-                                MarketplacePurchaseCatalogFixtures
-                                        .webhookMarketplacePurchaseChangedPreviousMarketplacePurchase())
-                        .plan(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component,
+            final GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("plan");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -1,0 +1,69 @@
+{
+  "name": "name",
+  "version": "version",
+  "npm_user": "npm_user",
+  "author": "text",
+  "bugs": "text",
+  "dependencies": {
+    "key": "value"
+  },
+  "dev_dependencies": {
+    "key": "value"
+  },
+  "peer_dependencies": {
+    "key": "value"
+  },
+  "optional_dependencies": {
+    "key": "value"
+  },
+  "description": "description",
+  "dist": "text",
+  "git_head": "git_head",
+  "homepage": "homepage",
+  "license": "license",
+  "main": "main",
+  "repository": "text",
+  "scripts": {
+    "key": "value"
+  },
+  "id": "id",
+  "node_version": "node_version",
+  "npm_version": "npm_version",
+  "has_shrinkwrap": true,
+  "maintainers": [
+    "maintainer"
+  ],
+  "contributors": [
+    "contributor"
+  ],
+  "engines": {
+    "key": "value"
+  },
+  "keywords": [
+    "keyword"
+  ],
+  "files": [
+    "file"
+  ],
+  "bin": {
+    "key": "value"
+  },
+  "man": {
+    "key": "value"
+  },
+  "directories": {
+    "key": "value"
+  },
+  "os": [
+    "o"
+  ],
+  "cpu": [
+    "cpu"
+  ],
+  "readme": "readme",
+  "installation_command": "installation_command",
+  "release_id": 3000000000,
+  "commit_oid": "commit_oid",
+  "published_via_actions": true,
+  "deleted_by_id": 3000000000
+}

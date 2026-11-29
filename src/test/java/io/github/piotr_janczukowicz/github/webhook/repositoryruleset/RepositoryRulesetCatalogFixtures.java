@@ -1,13 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.repositoryruleset;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookProjectCardEditedChangesNote;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookRepositoryEditedChangesTopics;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPullRequestAutoMergeMergeMethod;
 import java.time.Instant;
 import java.util.List;
@@ -20,22 +13,22 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookActor webhookActor() {
         return GitHubWebhookActorBuilder.builder()
-                .id(1L)
+                .id(3_000_000_000L)
                 .type(GitHubWebhookActorType.USER)
                 .build();
     }
 
     static GitHubWebhookBranchNamePattern webhookBranchNamePattern() {
         return GitHubWebhookBranchNamePatternBuilder.builder()
-                .parameters(webhookTagNamePatternParameters())
                 .type(GitHubWebhookBranchNamePatternType.BRANCH_NAME_PATTERN)
+                .parameters(webhookTagNamePatternParameters())
                 .build();
     }
 
     static GitHubWebhookCodeCoverage webhookCodeCoverage() {
         return GitHubWebhookCodeCoverageBuilder.builder()
-                .parameters(webhookCodeCoverageParameters())
                 .type(GitHubWebhookCodeCoverageType.CODE_COVERAGE)
+                .parameters(webhookCodeCoverageParameters())
                 .build();
     }
 
@@ -48,8 +41,8 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookCodeQuality webhookCodeQuality() {
         return GitHubWebhookCodeQualityBuilder.builder()
-                .parameters(webhookCodeQualityParameters())
                 .type(GitHubWebhookCodeQualityType.CODE_QUALITY)
+                .parameters(webhookCodeQualityParameters())
                 .build();
     }
 
@@ -61,8 +54,8 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookCodeScanning webhookCodeScanning() {
         return GitHubWebhookCodeScanningBuilder.builder()
-                .parameters(webhookCodeScanningParameters())
                 .type(GitHubWebhookCodeScanningType.CODE_SCANNING)
+                .parameters(webhookCodeScanningParameters())
                 .build();
     }
 
@@ -82,29 +75,29 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookCommitAuthorEmailPattern webhookCommitAuthorEmailPattern() {
         return GitHubWebhookCommitAuthorEmailPatternBuilder.builder()
-                .parameters(webhookTagNamePatternParameters())
                 .type(GitHubWebhookCommitAuthorEmailPatternType.COMMIT_AUTHOR_EMAIL_PATTERN)
+                .parameters(webhookTagNamePatternParameters())
                 .build();
     }
 
     static GitHubWebhookCommitMessagePattern webhookCommitMessagePattern() {
         return GitHubWebhookCommitMessagePatternBuilder.builder()
-                .parameters(webhookTagNamePatternParameters())
                 .type(GitHubWebhookCommitMessagePatternType.COMMIT_MESSAGE_PATTERN)
+                .parameters(webhookTagNamePatternParameters())
                 .build();
     }
 
     static GitHubWebhookCommitterEmailPattern webhookCommitterEmailPattern() {
         return GitHubWebhookCommitterEmailPatternBuilder.builder()
-                .parameters(webhookTagNamePatternParameters())
                 .type(GitHubWebhookCommitterEmailPatternType.COMMITTER_EMAIL_PATTERN)
+                .parameters(webhookTagNamePatternParameters())
                 .build();
     }
 
     static GitHubWebhookCopilotCodeReview webhookCopilotCodeReview() {
         return GitHubWebhookCopilotCodeReviewBuilder.builder()
-                .parameters(webhookCopilotCodeReviewParameters())
                 .type(GitHubWebhookCopilotCodeReviewType.COPILOT_CODE_REVIEW)
+                .parameters(webhookCopilotCodeReviewParameters())
                 .build();
     }
 
@@ -136,28 +129,28 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookFileExtensionRestriction webhookFileExtensionRestriction() {
         return GitHubWebhookFileExtensionRestrictionBuilder.builder()
-                .parameters(webhookFileExtensionRestrictionParameters())
                 .type(GitHubWebhookFileExtensionRestrictionType.FILE_EXTENSION_RESTRICTION)
+                .parameters(webhookFileExtensionRestrictionParameters())
                 .build();
     }
 
     static GitHubWebhookFileExtensionRestrictionParameters webhookFileExtensionRestrictionParameters() {
         return GitHubWebhookFileExtensionRestrictionParametersBuilder.builder()
-                .restrictedFileExtensions(List.of("restricted_file_extensions"))
+                .restrictedFileExtensions(List.of("restricted_file_extension"))
                 .build();
     }
 
     static GitHubWebhookFilePathRestriction webhookFilePathRestriction() {
         return GitHubWebhookFilePathRestrictionBuilder.builder()
-                .parameters(webhookFilePathRestrictionParameters())
                 .type(GitHubWebhookFilePathRestrictionType.FILE_PATH_RESTRICTION)
+                .parameters(webhookFilePathRestrictionParameters())
                 .build();
     }
 
     static GitHubWebhookFilePathRestrictionParameters webhookFilePathRestrictionParameters() {
         return GitHubWebhookFilePathRestrictionParametersBuilder.builder()
-                .ignoredFilePaths(List.of("ignored_file_paths"))
-                .restrictedFilePaths(List.of("restricted_file_paths"))
+                .ignoredFilePaths(List.of("ignored_file_path"))
+                .restrictedFilePaths(List.of("restricted_file_path"))
                 .build();
     }
 
@@ -169,47 +162,47 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookMaxFilePathLength webhookMaxFilePathLength() {
         return GitHubWebhookMaxFilePathLengthBuilder.builder()
-                .parameters(webhookMaxFilePathLengthParameters())
                 .type(GitHubWebhookMaxFilePathLengthType.MAX_FILE_PATH_LENGTH)
+                .parameters(webhookMaxFilePathLengthParameters())
                 .build();
     }
 
     static GitHubWebhookMaxFilePathLengthParameters webhookMaxFilePathLengthParameters() {
         return GitHubWebhookMaxFilePathLengthParametersBuilder.builder()
-                .maxFilePathLength(1L)
+                .maxFilePathLength(1)
                 .build();
     }
 
     static GitHubWebhookMaxFileSize webhookMaxFileSize() {
         return GitHubWebhookMaxFileSizeBuilder.builder()
-                .parameters(webhookMaxFileSizeParameters())
                 .type(GitHubWebhookMaxFileSizeType.MAX_FILE_SIZE)
+                .parameters(webhookMaxFileSizeParameters())
                 .build();
     }
 
     static GitHubWebhookMaxFileSizeParameters webhookMaxFileSizeParameters() {
         return GitHubWebhookMaxFileSizeParametersBuilder.builder()
-                .ignoredFilePaths(List.of("ignored_file_paths"))
-                .maxFileSize(1L)
+                .ignoredFilePaths(List.of("ignored_file_path"))
+                .maxFileSize(100L)
                 .build();
     }
 
     static GitHubWebhookMergeQueue webhookMergeQueue() {
         return GitHubWebhookMergeQueueBuilder.builder()
-                .parameters(webhookMergeQueueParameters())
                 .type(GitHubWebhookMergeQueueType.MERGE_QUEUE)
+                .parameters(webhookMergeQueueParameters())
                 .build();
     }
 
     static GitHubWebhookMergeQueueParameters webhookMergeQueueParameters() {
         return GitHubWebhookMergeQueueParametersBuilder.builder()
-                .checkResponseTimeoutMinutes(1L)
+                .checkResponseTimeoutMinutes(1)
                 .groupingStrategy(GitHubWebhookMergeQueueParametersGroupingStrategy.ALLGREEN)
-                .maxEntriesToBuild(0L)
-                .maxEntriesToMerge(0L)
+                .maxEntriesToBuild(1)
+                .maxEntriesToMerge(1)
                 .mergeMethod(GitHubWebhookMergeQueueParametersMergeMethod.MERGE)
-                .minEntriesToMerge(0L)
-                .minEntriesToMergeWaitMinutes(0L)
+                .minEntriesToMerge(1)
+                .minEntriesToMergeWaitMinutes(1)
                 .build();
     }
 
@@ -219,10 +212,47 @@ final class RepositoryRulesetCatalogFixtures {
                 .build();
     }
 
+    static GitHubWebhookOrganizationRulesetConditions webhookOrganizationRulesetConditions() {
+        return GitHubWebhookOrganizationRulesetConditionsBuilder.builder()
+                .refName(webhookOrganizationRulesetConditionsRefName())
+                .repositoryName(webhookOrganizationRulesetConditionsRepositoryName())
+                .build();
+    }
+
+    static GitHubWebhookOrganizationRulesetConditionsRefName webhookOrganizationRulesetConditionsRefName() {
+        return GitHubWebhookOrganizationRulesetConditionsRefNameBuilder.builder()
+                .include(List.of("include"))
+                .exclude(List.of("exclude"))
+                .build();
+    }
+
+    static GitHubWebhookOrganizationRulesetConditionsRepositoryId webhookOrganizationRulesetConditionsRepositoryId() {
+        return GitHubWebhookOrganizationRulesetConditionsRepositoryIdBuilder.builder()
+                .repositoryIds(List.of(3_000_000_000L))
+                .build();
+    }
+
+    static GitHubWebhookOrganizationRulesetConditionsRepositoryName
+            webhookOrganizationRulesetConditionsRepositoryName() {
+        return GitHubWebhookOrganizationRulesetConditionsRepositoryNameBuilder.builder()
+                .include(List.of("include"))
+                .exclude(List.of("exclude"))
+                .protectedValue(true)
+                .build();
+    }
+
+    static GitHubWebhookOrganizationRulesetConditionsRepositoryProperty
+            webhookOrganizationRulesetConditionsRepositoryProperty() {
+        return GitHubWebhookOrganizationRulesetConditionsRepositoryPropertyBuilder.builder()
+                .include(List.of(webhookRepositoryRulesetPropertyTargetingDefinition()))
+                .exclude(List.of(webhookRepositoryRulesetPropertyTargetingDefinition()))
+                .build();
+    }
+
     static GitHubWebhookPullRequest webhookPullRequest() {
         return GitHubWebhookPullRequestBuilder.builder()
-                .parameters(webhookPullRequestParameters())
                 .type(GitHubWebhookPullRequestType.PULL_REQUEST)
+                .parameters(webhookPullRequestParameters())
                 .build();
     }
 
@@ -234,7 +264,7 @@ final class RepositoryRulesetCatalogFixtures {
                 .requireCodeOwnerReview(true)
                 .requireExtraApprovalForUnattributedChanges(true)
                 .requireLastPushApproval(true)
-                .requiredApprovingReviewCount(0L)
+                .requiredApprovingReviewCount(1)
                 .requiredReviewThreadResolution(true)
                 .requiredReviewers(List.of(webhookRequiredReviewerConfiguration()))
                 .build();
@@ -242,102 +272,64 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookRepositoryRuleset webhookRepositoryRuleset() {
         return GitHubWebhookRepositoryRulesetBuilder.builder()
-                .links(webhookRepositoryRulesetLinks())
-                .bypassActors(List.of(webhookRepositoryRulesetBypassActor()))
-                .conditions(webhookRepositoryRulesetConditions())
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .currentUserCanBypass(GitHubWebhookRepositoryRulesetCurrentUserCanBypass.ALWAYS)
-                .enforcement(GitHubWebhookRepositoryRulesetEnforcement.DISABLED)
-                .id(1L)
+                .id(3_000_000_000L)
                 .name("name")
-                .nodeId("node_id")
-                .rules(List.of(webhookCreation()))
-                .source("source")
-                .sourceType(GitHubWebhookRepositoryRulesetSourceType.REPOSITORY)
                 .target(GitHubWebhookRepositoryRulesetTarget.BRANCH)
+                .sourceType(GitHubWebhookRepositoryRulesetSourceType.REPOSITORY)
+                .source("source")
+                .enforcement(GitHubWebhookRepositoryRulesetEnforcement.DISABLED)
+                .bypassActors(List.of(webhookRepositoryRulesetBypassActor()))
+                .currentUserCanBypass(GitHubWebhookRepositoryRulesetCurrentUserCanBypass.ALWAYS)
+                .nodeId("node_id")
+                .links(webhookRepositoryRulesetLinks())
+                .conditions(webhookRepositoryRulesetConditionsForRefNames())
+                .rules(List.of(webhookCreation()))
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetBypassActor webhookRepositoryRulesetBypassActor() {
         return GitHubWebhookRepositoryRulesetBypassActorBuilder.builder()
-                .actorId(1L)
+                .actorId(3_000_000_000L)
                 .actorType(GitHubWebhookRepositoryRulesetBypassActorActorType.INTEGRATION)
                 .bypassMode(GitHubWebhookRepositoryRulesetBypassActorBypassMode.ALWAYS)
                 .build();
     }
 
-    static GitHubWebhookRepositoryRulesetConditions webhookRepositoryRulesetConditions() {
-        return GitHubWebhookRepositoryRulesetConditionsBuilder.builder()
-                .refName(webhookRepositoryRulesetConditionsRefName())
-                .repositoryId(webhookRepositoryRulesetConditionsRepositoryId())
-                .repositoryName(webhookRepositoryRulesetConditionsRepositoryName())
-                .repositoryProperty(webhookRepositoryRulesetConditionsRepositoryProperty())
-                .build();
-    }
-
     static GitHubWebhookRepositoryRulesetConditionsForRefNames webhookRepositoryRulesetConditionsForRefNames() {
         return GitHubWebhookRepositoryRulesetConditionsForRefNamesBuilder.builder()
-                .refName(webhookRepositoryRulesetConditionsRefName())
-                .build();
-    }
-
-    static GitHubWebhookRepositoryRulesetConditionsRefName webhookRepositoryRulesetConditionsRefName() {
-        return GitHubWebhookRepositoryRulesetConditionsRefNameBuilder.builder()
-                .exclude(List.of("exclude"))
-                .include(List.of("include"))
-                .build();
-    }
-
-    static GitHubWebhookRepositoryRulesetConditionsRepositoryId webhookRepositoryRulesetConditionsRepositoryId() {
-        return GitHubWebhookRepositoryRulesetConditionsRepositoryIdBuilder.builder()
-                .repositoryIds(List.of(1L))
-                .build();
-    }
-
-    static GitHubWebhookRepositoryRulesetConditionsRepositoryName webhookRepositoryRulesetConditionsRepositoryName() {
-        return GitHubWebhookRepositoryRulesetConditionsRepositoryNameBuilder.builder()
-                .exclude(List.of("exclude"))
-                .include(List.of("include"))
-                .protectedValue(true)
-                .build();
-    }
-
-    static GitHubWebhookRepositoryRulesetConditionsRepositoryProperty
-            webhookRepositoryRulesetConditionsRepositoryProperty() {
-        return GitHubWebhookRepositoryRulesetConditionsRepositoryPropertyBuilder.builder()
-                .exclude(List.of(webhookRepositoryRulesetPropertyTargetingDefinition()))
-                .include(List.of(webhookRepositoryRulesetPropertyTargetingDefinition()))
+                .refName(webhookOrganizationRulesetConditionsRefName())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetCreatedEvent webhookRepositoryRulesetCreatedEvent() {
         return GitHubWebhookRepositoryRulesetCreatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .repositoryRuleset(webhookRepositoryRuleset())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetDeletedEvent webhookRepositoryRulesetDeletedEvent() {
         return GitHubWebhookRepositoryRulesetDeletedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .repositoryRuleset(webhookRepositoryRuleset())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetEditedChanges webhookRepositoryRulesetEditedChanges() {
         return GitHubWebhookRepositoryRulesetEditedChangesBuilder.builder()
+                .name(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
+                .enforcement(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
                 .conditions(webhookRepositoryRulesetEditedChangesConditions())
-                .enforcement(webhookProjectCardEditedChangesNote())
-                .name(webhookProjectCardEditedChangesNote())
                 .rules(webhookRepositoryRulesetEditedChangesRules())
                 .build();
     }
@@ -353,18 +345,18 @@ final class RepositoryRulesetCatalogFixtures {
     static GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdated
             webhookRepositoryRulesetEditedChangesConditionsUpdated() {
         return GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdatedBuilder.builder()
-                .changes(webhookRepositoryRulesetEditedChangesConditionsUpdatedChanges())
                 .condition(webhookRepositoryRulesetConditionsForRefNames())
+                .changes(webhookRepositoryRulesetEditedChangesConditionsUpdatedChanges())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdatedChanges
             webhookRepositoryRulesetEditedChangesConditionsUpdatedChanges() {
         return GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdatedChangesBuilder.builder()
-                .conditionType(webhookProjectCardEditedChangesNote())
-                .exclude(webhookRepositoryEditedChangesTopics())
-                .include(webhookRepositoryEditedChangesTopics())
-                .target(webhookProjectCardEditedChangesNote())
+                .conditionType(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
+                .target(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
+                .include(CommonCatalogFixtures.webhookRepositoryEditedChangesTopics())
+                .exclude(CommonCatalogFixtures.webhookRepositoryEditedChangesTopics())
                 .build();
     }
 
@@ -378,36 +370,36 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookRepositoryRulesetEditedChangesRulesUpdated webhookRepositoryRulesetEditedChangesRulesUpdated() {
         return GitHubWebhookRepositoryRulesetEditedChangesRulesUpdatedBuilder.builder()
-                .changes(webhookRepositoryRulesetEditedChangesRulesUpdatedChanges())
                 .rule(webhookCreation())
+                .changes(webhookRepositoryRulesetEditedChangesRulesUpdatedChanges())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetEditedChangesRulesUpdatedChanges
             webhookRepositoryRulesetEditedChangesRulesUpdatedChanges() {
         return GitHubWebhookRepositoryRulesetEditedChangesRulesUpdatedChangesBuilder.builder()
-                .configuration(webhookProjectCardEditedChangesNote())
-                .pattern(webhookProjectCardEditedChangesNote())
-                .ruleType(webhookProjectCardEditedChangesNote())
+                .configuration(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
+                .ruleType(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
+                .pattern(CommonCatalogFixtures.webhookProjectCardEditedChangesNote())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetEditedEvent webhookRepositoryRulesetEditedEvent() {
         return GitHubWebhookRepositoryRulesetEditedEventBuilder.builder()
-                .changes(webhookRepositoryRulesetEditedChanges())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .repositoryRuleset(webhookRepositoryRuleset())
-                .sender(webhookSimpleUser())
+                .changes(webhookRepositoryRulesetEditedChanges())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookRepositoryRulesetLinks webhookRepositoryRulesetLinks() {
         return GitHubWebhookRepositoryRulesetLinksBuilder.builder()
-                .html(webhookRepositoryRulesetLinksHtml())
                 .self(webhookRepositoryRulesetLinksHtml())
+                .html(webhookRepositoryRulesetLinksHtml())
                 .build();
     }
 
@@ -421,21 +413,21 @@ final class RepositoryRulesetCatalogFixtures {
             webhookRepositoryRulesetPropertyTargetingDefinition() {
         return GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionBuilder.builder()
                 .name("name")
-                .propertyValues(List.of("property_values"))
+                .propertyValues(List.of("property_value"))
                 .source(GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionSource.CUSTOM)
                 .build();
     }
 
     static GitHubWebhookRequiredDeployments webhookRequiredDeployments() {
         return GitHubWebhookRequiredDeploymentsBuilder.builder()
-                .parameters(webhookRequiredDeploymentsParameters())
                 .type(GitHubWebhookRequiredDeploymentsType.REQUIRED_DEPLOYMENTS)
+                .parameters(webhookRequiredDeploymentsParameters())
                 .build();
     }
 
     static GitHubWebhookRequiredDeploymentsParameters webhookRequiredDeploymentsParameters() {
         return GitHubWebhookRequiredDeploymentsParametersBuilder.builder()
-                .requiredDeploymentEnvironments(List.of("required_deployment_environments"))
+                .requiredDeploymentEnvironments(List.of("required_deployment_environment"))
                 .build();
     }
 
@@ -447,8 +439,8 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookRequiredReviewerConfiguration webhookRequiredReviewerConfiguration() {
         return GitHubWebhookRequiredReviewerConfigurationBuilder.builder()
-                .filePatterns(List.of("file_patterns"))
-                .minimumApprovals(1L)
+                .filePatterns(List.of("file_pattern"))
+                .minimumApprovals(1)
                 .reviewer(webhookReviewer())
                 .build();
     }
@@ -461,8 +453,8 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookRequiredStatusChecks webhookRequiredStatusChecks() {
         return GitHubWebhookRequiredStatusChecksBuilder.builder()
-                .parameters(webhookRequiredStatusChecksParameters())
                 .type(GitHubWebhookRequiredStatusChecksType.REQUIRED_STATUS_CHECKS)
+                .parameters(webhookRequiredStatusChecksParameters())
                 .build();
     }
 
@@ -476,7 +468,7 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookReviewer webhookReviewer() {
         return GitHubWebhookReviewerBuilder.builder()
-                .id(1L)
+                .id(3_000_000_000L)
                 .type(GitHubWebhookReviewerType.TEAM)
                 .build();
     }
@@ -484,14 +476,14 @@ final class RepositoryRulesetCatalogFixtures {
     static GitHubWebhookStatusCheckConfiguration webhookStatusCheckConfiguration() {
         return GitHubWebhookStatusCheckConfigurationBuilder.builder()
                 .context("context")
-                .integrationId(1L)
+                .integrationId(3_000_000_000L)
                 .build();
     }
 
     static GitHubWebhookTagNamePattern webhookTagNamePattern() {
         return GitHubWebhookTagNamePatternBuilder.builder()
-                .parameters(webhookTagNamePatternParameters())
                 .type(GitHubWebhookTagNamePatternType.TAG_NAME_PATTERN)
+                .parameters(webhookTagNamePatternParameters())
                 .build();
     }
 
@@ -506,8 +498,8 @@ final class RepositoryRulesetCatalogFixtures {
 
     static GitHubWebhookUpdate webhookUpdate() {
         return GitHubWebhookUpdateBuilder.builder()
-                .parameters(webhookUpdateParameters())
                 .type(GitHubWebhookUpdateType.UPDATE)
+                .parameters(webhookUpdateParameters())
                 .build();
     }
 
@@ -521,15 +513,15 @@ final class RepositoryRulesetCatalogFixtures {
         return GitHubWebhookWorkflowFileReferenceBuilder.builder()
                 .path("path")
                 .ref("ref")
-                .repositoryId(1L)
+                .repositoryId(3_000_000_000L)
                 .sha("sha")
                 .build();
     }
 
     static GitHubWebhookWorkflows webhookWorkflows() {
         return GitHubWebhookWorkflowsBuilder.builder()
-                .parameters(webhookWorkflowsParameters())
                 .type(GitHubWebhookWorkflowsType.WORKFLOWS)
+                .parameters(webhookWorkflowsParameters())
                 .build();
     }
 

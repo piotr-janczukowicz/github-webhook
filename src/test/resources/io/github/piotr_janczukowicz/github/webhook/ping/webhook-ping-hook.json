@@ -1,27 +1,27 @@
 {
   "active": true,
-  "app_id": 1,
+  "app_id": 3000000000,
   "config": {
     "content_type": "\"json\"",
-    "insecure_ssl": "\"0\"",
+    "insecure_ssl": "text",
     "secret": "\"********\"",
     "url": "https://example.com/webhook"
   },
   "created_at": "2026-01-01T00:00:00Z",
-  "deliveries_url": "https://api.github.com/deliveries_url",
+  "deliveries_url": "deliveries_url",
   "events": [
-    "events"
+    "event"
   ],
-  "id": 1,
+  "id": 3000000000,
   "last_response": {
     "code": 1,
-    "message": "message",
-    "status": "status"
+    "status": "status",
+    "message": "message"
   },
   "name": "web",
-  "ping_url": "https://api.github.com/ping_url",
-  "test_url": "https://api.github.com/test_url",
+  "ping_url": "ping_url",
+  "test_url": "test_url",
   "type": "type",
   "updated_at": "2026-01-01T00:00:00Z",
-  "url": "https://api.github.com/url"
+  "url": "url"
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookGithubAppAuthorizationRevokedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookGithubAppAuthorizationRevokedEventBuilder builder =
                 GitHubWebhookGithubAppAuthorizationRevokedEventBuilder.builder(
                                 GithubAppAuthorizationCatalogFixtures.webhookGithubAppAuthorizationRevokedEvent())

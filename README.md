@@ -98,6 +98,7 @@ secret. GitHub's first delivery is a `ping`.
 |---|---|
 | [Receiving GitHub webhooks](docs/guide/webhooks.md) | The receiver, the decoded types, what never fails and what does, the payload map, stability and products |
 | [Supported events](docs/guide/webhook-events.md) | Every event the library decodes, with the action, the record and the products that send it |
+| [Known issues](docs/guide/known-issues.md) | Where GitHub's API description is wrong or ambiguous, what this library does about it and what you see |
 
 ## Disclaimer
 

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookWorkflowsParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenWorkflowsNull() {
+    void constructor_shouldRefuseNull_whenWorkflowsIsNull() {
         final GitHubWebhookWorkflowsParametersBuilder builder = GitHubWebhookWorkflowsParametersBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookWorkflowsParameters())
                 .workflows(null);

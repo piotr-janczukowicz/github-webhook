@@ -4,80 +4,35 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookProjectCardDeletedProjectCardTest {
 
-    @Test
-    void constructor_shouldThrow_whenColumnUrlNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .columnUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("columnUrl");
+    private static GitHubWebhookProjectCardDeletedProjectCardBuilder valid() {
+        return GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
+                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("columnUrl", valid().columnUrl(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("projectUrl", valid().projectUrl(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .nodeId(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookProjectCardDeletedProjectCardBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenProjectUrlNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .projectUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("projectUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookProjectCardDeletedProjectCardBuilder builder =
-                GitHubWebhookProjectCardDeletedProjectCardBuilder.builder(
-                                ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -1,10 +1,10 @@
 {
   "cvss_v3": {
-    "score": 1.5,
-    "vector_string": "vector_string"
+    "vector_string": "vector_string",
+    "score": 1.5
   },
   "cvss_v4": {
-    "score": 1.5,
-    "vector_string": "vector_string"
+    "vector_string": "vector_string",
+    "score": 1.5
   }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCommitAuthorEmailPatternTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookCommitAuthorEmailPatternBuilder builder =
                 GitHubWebhookCommitAuthorEmailPatternBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookCommitAuthorEmailPattern())

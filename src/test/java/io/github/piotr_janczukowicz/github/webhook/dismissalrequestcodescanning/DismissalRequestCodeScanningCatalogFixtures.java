@@ -1,12 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.dismissalrequestcodescanning;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookExemptionRequest;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookExemptionResponse;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class DismissalRequestCodeScanningCatalogFixtures {
 
@@ -16,25 +10,25 @@ final class DismissalRequestCodeScanningCatalogFixtures {
 
     static GitHubWebhookDismissalRequestCodeScanningCreatedEvent webhookDismissalRequestCodeScanningCreatedEvent() {
         return GitHubWebhookDismissalRequestCodeScanningCreatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .exemptionRequest(webhookExemptionRequest())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .exemptionRequest(CommonCatalogFixtures.webhookExemptionRequest())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookDismissalRequestCodeScanningResponseSubmittedEvent
             webhookDismissalRequestCodeScanningResponseSubmittedEvent() {
         return GitHubWebhookDismissalRequestCodeScanningResponseSubmittedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .exemptionRequest(webhookExemptionRequest())
-                .exemptionResponse(webhookExemptionResponse())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .exemptionRequest(CommonCatalogFixtures.webhookExemptionRequest())
+                .exemptionResponse(CommonCatalogFixtures.webhookExemptionResponse())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

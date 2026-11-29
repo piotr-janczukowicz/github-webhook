@@ -4,128 +4,39 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDeploymentStatusCreatedDeploymentStatusTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder valid() {
+        return GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
+                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus());
     }
 
-    @Test
-    void constructor_shouldThrow_whenDeploymentUrlNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .deploymentUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("deploymentUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("deploymentUrl", valid().deploymentUrl(null)),
+                Arguments.of("description", valid().description(null)),
+                Arguments.of("environment", valid().environment(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("repositoryUrl", valid().repositoryUrl(null)),
+                Arguments.of("state", valid().state(null)),
+                Arguments.of("targetUrl", valid().targetUrl(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenDescriptionNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .description(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("description");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenEnvironmentNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .environment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("environment");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryUrlNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .repositoryUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .state(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTargetUrlNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .targetUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("targetUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder builder =
-                GitHubWebhookDeploymentStatusCreatedDeploymentStatusBuilder.builder(
-                                DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

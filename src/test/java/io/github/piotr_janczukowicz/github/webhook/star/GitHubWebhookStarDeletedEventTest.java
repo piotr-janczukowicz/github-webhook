@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookStarDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookStarDeletedEventBuilder builder = GitHubWebhookStarDeletedEventBuilder.builder(
                         StarCatalogFixtures.webhookStarDeletedEvent())
                 .repository(null);
@@ -21,7 +21,7 @@ class GitHubWebhookStarDeletedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookStarDeletedEventBuilder builder = GitHubWebhookStarDeletedEventBuilder.builder(
                         StarCatalogFixtures.webhookStarDeletedEvent())
                 .sender(null);

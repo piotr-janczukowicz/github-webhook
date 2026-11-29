@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSimpleInstallationTest {
 
     @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
+    void constructor_shouldRefuseNull_whenNodeIdIsNull() {
         final GitHubWebhookSimpleInstallationBuilder builder = GitHubWebhookSimpleInstallationBuilder.builder(
                         CommonCatalogFixtures.webhookSimpleInstallation())
                 .nodeId(null);

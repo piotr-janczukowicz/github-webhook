@@ -4,63 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookMergeGroupTest {
 
-    @Test
-    void constructor_shouldThrow_whenBaseRefNull() {
-        final GitHubWebhookMergeGroupBuilder builder = GitHubWebhookMergeGroupBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookMergeGroup())
-                .baseRef(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("baseRef");
+    private static GitHubWebhookMergeGroupBuilder valid() {
+        return GitHubWebhookMergeGroupBuilder.builder(MergeGroupCatalogFixtures.webhookMergeGroup());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBaseShaNull() {
-        final GitHubWebhookMergeGroupBuilder builder = GitHubWebhookMergeGroupBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookMergeGroup())
-                .baseSha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("baseSha");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("headSha", valid().headSha(null)),
+                Arguments.of("headRef", valid().headRef(null)),
+                Arguments.of("baseSha", valid().baseSha(null)),
+                Arguments.of("baseRef", valid().baseRef(null)),
+                Arguments.of("headCommit", valid().headCommit(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenHeadCommitNull() {
-        final GitHubWebhookMergeGroupBuilder builder = GitHubWebhookMergeGroupBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookMergeGroup())
-                .headCommit(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookMergeGroupBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headCommit");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadRefNull() {
-        final GitHubWebhookMergeGroupBuilder builder = GitHubWebhookMergeGroupBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookMergeGroup())
-                .headRef(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headRef");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadShaNull() {
-        final GitHubWebhookMergeGroupBuilder builder = GitHubWebhookMergeGroupBuilder.builder(
-                        MergeGroupCatalogFixtures.webhookMergeGroup())
-                .headSha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headSha");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

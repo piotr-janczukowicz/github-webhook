@@ -10,18 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssueStatusTest {
 
     @Test
-    void constructor_shouldThrow_whenCategoryNull() {
-        final GitHubWebhookIssueStatusBuilder builder = GitHubWebhookIssueStatusBuilder.builder(
-                        CommonCatalogFixtures.webhookIssueStatus())
-                .category(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("category");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookIssueStatusBuilder builder = GitHubWebhookIssueStatusBuilder.builder(
                         CommonCatalogFixtures.webhookIssueStatus())
                 .name(null);
@@ -29,5 +18,16 @@ class GitHubWebhookIssueStatusTest {
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenCategoryIsNull() {
+        final GitHubWebhookIssueStatusBuilder builder = GitHubWebhookIssueStatusBuilder.builder(
+                        CommonCatalogFixtures.webhookIssueStatus())
+                .category(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("category");
     }
 }

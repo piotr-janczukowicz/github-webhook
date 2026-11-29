@@ -89,11 +89,6 @@ import io.github.piotr_janczukowicz.github.webhook.workflowdispatch.GitHubWebhoo
 import io.github.piotr_janczukowicz.github.webhook.workflowjob.GitHubWebhookWorkflowJobEvent;
 import io.github.piotr_janczukowicz.github.webhook.workflowrun.GitHubWebhookWorkflowRunEvent;
 
-/**
- * A webhook delivery GitHub sent, decoded: one type for each family of events (an event with actions is a sealed
- * interface of one record per action), or {@link GitHubWebhookUnknownEvent} for an event this library version does not
- * know.
- */
 public sealed interface GitHubWebhookEvent
         permits GitHubWebhookBranchProtectionConfigurationEvent,
                 GitHubWebhookBranchProtectionRuleEvent,

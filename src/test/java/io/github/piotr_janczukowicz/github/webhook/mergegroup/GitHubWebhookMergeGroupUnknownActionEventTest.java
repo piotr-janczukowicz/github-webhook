@@ -20,7 +20,7 @@ class GitHubWebhookMergeGroupUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubWebhookMergeGroupUnknownActionEvent("future", null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("payload");

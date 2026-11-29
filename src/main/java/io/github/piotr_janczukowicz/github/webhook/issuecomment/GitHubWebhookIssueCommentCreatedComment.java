@@ -9,31 +9,12 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAuth
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookMinimizedIssueComment;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPinnedIssueComment;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookReactions;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The [comment](https://docs.github.com/rest/issues/comments#get-an-issue-comment) itself.
- *
- * @param authorAssociation How the author is associated with the repository.
- * @param body Contents of the issue comment
- * @param createdAt created_at
- * @param htmlUrl html_url
- * @param id Unique identifier of the issue comment
- * @param issueUrl issue_url
- * @param minimized minimized
- * @param nodeId node_id
- * @param performedViaGithubApp performed_via_github_app
- * @param pin pin
- * @param reactions reactions
- * @param updatedAt updated_at
- * @param url URL for the issue comment
- * @param user user
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/issue-comment-created/requestBody/properties/comment")
 public record GitHubWebhookIssueCommentCreatedComment(
         GitHubWebhookIssueAuthorAssociation authorAssociation,
         String body,
@@ -41,14 +22,14 @@ public record GitHubWebhookIssueCommentCreatedComment(
         String htmlUrl,
         long id,
         String issueUrl,
-        @Nullable GitHubWebhookMinimizedIssueComment minimized,
         String nodeId,
-        @Nullable GitHubWebhookGitHubApp performedViaGithubApp,
-        @Nullable GitHubWebhookPinnedIssueComment pin,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookGitHubApp performedViaGithubApp,
         GitHubWebhookReactions reactions,
         Instant updatedAt,
         String url,
-        @Nullable GitHubWebhookUser user) {
+        @Nullable GitHubWebhookPinnedIssueComment pin,
+        @Nullable GitHubWebhookMinimizedIssueComment minimized,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser user) {
     public GitHubWebhookIssueCommentCreatedComment {
         requireNonNull(authorAssociation, "authorAssociation");
         requireNonNull(body, "body");

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMemberAddedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookMemberAddedEventBuilder builder = GitHubWebhookMemberAddedEventBuilder.builder(
                         MemberCatalogFixtures.webhookMemberAddedEvent())
                 .repository(null);
@@ -21,7 +21,7 @@ class GitHubWebhookMemberAddedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookMemberAddedEventBuilder builder = GitHubWebhookMemberAddedEventBuilder.builder(
                         MemberCatalogFixtures.webhookMemberAddedEvent())
                 .sender(null);

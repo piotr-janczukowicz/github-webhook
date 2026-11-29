@@ -20,7 +20,7 @@ class GitHubWebhookPullRequestReviewUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookPullRequestReviewUnknownActionEvent("future", null));
 

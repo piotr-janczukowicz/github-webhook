@@ -1,9 +1,5 @@
 {
-  "id": {
-    "key": "id"
-  },
+  "id": "text",
   "name": "name",
-  "value": {
-    "key": true
-  }
+  "value": true
 }

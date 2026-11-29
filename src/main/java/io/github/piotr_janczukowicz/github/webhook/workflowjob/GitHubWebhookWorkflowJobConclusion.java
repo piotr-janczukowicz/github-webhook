@@ -1,14 +1,9 @@
 package io.github.piotr_janczukowicz.github.webhook.workflowjob;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The workflow job conclusion. */
-@CatalogSchema("webhooks/workflow-job-completed/requestBody/properties/workflow_job/properties/conclusion")
 public enum GitHubWebhookWorkflowJobConclusion {
     SUCCESS("success"),
     FAILURE("failure"),
@@ -17,39 +12,31 @@ public enum GitHubWebhookWorkflowJobConclusion {
     ACTION_REQUIRED("action_required"),
     NEUTRAL("neutral"),
     TIMED_OUT("timed_out"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookWorkflowJobConclusion> WIRE_INDEX =
-            EnumUtils.index(GitHubWebhookWorkflowJobConclusion.class, GitHubWebhookWorkflowJobConclusion::wireValue);
+    private static final EnumUtils.ValueIndex<GitHubWebhookWorkflowJobConclusion> VALUE_INDEX =
+            EnumUtils.index(GitHubWebhookWorkflowJobConclusion.class, GitHubWebhookWorkflowJobConclusion::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookWorkflowJobConclusion(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookWorkflowJobConclusion(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The workflow job conclusion from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookWorkflowJobConclusion fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookWorkflowJobConclusion of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

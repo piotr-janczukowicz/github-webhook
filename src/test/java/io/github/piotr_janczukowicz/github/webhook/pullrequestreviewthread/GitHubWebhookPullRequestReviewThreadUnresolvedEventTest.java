@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestReviewThreadUnresolvedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder builder =
-                GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder.builder(
-                                PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadUnresolvedEvent())
-                        .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder valid() {
+        return GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder.builder(
+                PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadUnresolvedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder builder =
-                GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder.builder(
-                                PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadUnresolvedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("thread", valid().thread(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenThreadNull() {
-        final GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder builder =
-                GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder.builder(
-                                PullRequestReviewThreadCatalogFixtures.webhookPullRequestReviewThreadUnresolvedEvent())
-                        .thread(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestReviewThreadUnresolvedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("thread");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

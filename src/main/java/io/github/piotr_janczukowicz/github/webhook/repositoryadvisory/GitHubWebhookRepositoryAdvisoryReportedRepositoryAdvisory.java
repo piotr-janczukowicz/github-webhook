@@ -10,78 +10,56 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDependabo
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * A repository security advisory.
- *
- * @param author The author of the advisory.
- * @param closedAt The date and time of when the advisory was closed, in ISO 8601 format.
- * @param collaboratingTeams A list of teams that collaborate on the advisory.
- * @param collaboratingUsers A list of users that collaborate on the advisory.
- * @param createdAt The date and time of when the advisory was created, in ISO 8601 format.
- * @param credits credits
- * @param creditsDetailed credits_detailed
- * @param cveId The Common Vulnerabilities and Exposures (CVE) ID.
- * @param cvssSeverities cvss_severities
- * @param cweIds A list of only the CWE IDs.
- * @param cwes cwes
- * @param description A detailed description of what the advisory entails.
- * @param ghsaId The GitHub Security Advisory ID.
- * @param htmlUrl The URL for the advisory.
- * @param identifiers identifiers
- * @param privateFork A temporary private fork of the advisory's repository for collaborating on a fix.
- * @param publishedAt The date and time of when the advisory was published, in ISO 8601 format.
- * @param publisher The publisher of the advisory.
- * @param severity The severity of the advisory.
- * @param state The state of the advisory.
- * @param submission submission
- * @param summary A short summary of the advisory.
- * @param updatedAt The date and time of when the advisory was last updated, in ISO 8601 format.
- * @param url The API URL for the advisory.
- * @param vulnerabilities vulnerabilities
- * @param withdrawnAt The date and time of when the advisory was withdrawn, in ISO 8601 format.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
-@CatalogSchema("webhooks/repository-advisory-published/requestBody/properties/repository_advisory")
 @Flavors({GitHubWebhookFlavor.CLOUD, GitHubWebhookFlavor.GHEC})
+@RecordBuilder
 public record GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisory(
-        @Nullable GitHubWebhookSimpleUser author,
-        @Nullable Instant closedAt,
-        @Nullable List<GitHubWebhookTeam> collaboratingTeams,
-        @Nullable List<GitHubWebhookSimpleUser> collaboratingUsers,
-        @Nullable Instant createdAt,
-        @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit> credits,
-        @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed> creditsDetailed,
-        @Nullable String cveId,
-        @Nullable GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities cvssSeverities,
-        @Nullable List<String> cweIds,
-        @Nullable List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe> cwes,
-        @Nullable String description,
         String ghsaId,
-        String htmlUrl,
-        List<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier> identifiers,
-        @Nullable GitHubWebhookSimpleRepository privateFork,
-        @Nullable Instant publishedAt,
-        @Nullable GitHubWebhookSimpleUser publisher,
-        @Nullable GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySeverity severity,
-        GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryState state,
-        @Nullable GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission submission,
-        String summary,
-        @Nullable Instant updatedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String cveId,
         String url,
-        @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability> vulnerabilities,
-        @Nullable Instant withdrawnAt) {
+        String htmlUrl,
+        String summary,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySeverity severity,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookSimpleUser author,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookSimpleUser publisher,
+        List<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier> identifiers,
+        GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryState state,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant createdAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant updatedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant publishedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant withdrawnAt,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission submission,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability> vulnerabilities,
+
+        @Nullable GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities cvssSeverities,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe> cwes,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<String> cweIds,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit> credits,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed> creditsDetailed,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookSimpleUser> collaboratingUsers,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable List<GitHubWebhookTeam> collaboratingTeams,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookSimpleRepository privateFork) {
     public GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisory {
         requireNonNull(ghsaId, "ghsaId");
+        requireNonNull(url, "url");
         requireNonNull(htmlUrl, "htmlUrl");
+        requireNonNull(summary, "summary");
         requireNonNull(identifiers, "identifiers");
         requireNonNull(state, "state");
-        requireNonNull(summary, "summary");
-        requireNonNull(url, "url");
     }
 }

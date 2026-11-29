@@ -4,44 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSubIssuesParentIssueAddedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookSubIssuesParentIssueAddedEventBuilder builder =
-                GitHubWebhookSubIssuesParentIssueAddedEventBuilder.builder(
-                                SubIssuesCatalogFixtures.webhookSubIssuesParentIssueAddedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static GitHubWebhookSubIssuesParentIssueAddedEventBuilder valid() {
+        return GitHubWebhookSubIssuesParentIssueAddedEventBuilder.builder(
+                SubIssuesCatalogFixtures.webhookSubIssuesParentIssueAddedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookSubIssuesParentIssueAddedEventBuilder builder =
-                GitHubWebhookSubIssuesParentIssueAddedEventBuilder.builder(
-                                SubIssuesCatalogFixtures.webhookSubIssuesParentIssueAddedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("subIssue", valid().subIssue(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSubIssueNull() {
-        final GitHubWebhookSubIssuesParentIssueAddedEventBuilder builder =
-                GitHubWebhookSubIssuesParentIssueAddedEventBuilder.builder(
-                                SubIssuesCatalogFixtures.webhookSubIssuesParentIssueAddedEvent())
-                        .subIssue(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSubIssuesParentIssueAddedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subIssue");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

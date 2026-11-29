@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCustomPropertyPromoteToEnterpriseEventTest {
 
     @Test
-    void constructor_shouldThrow_whenDefinitionNull() {
+    void constructor_shouldRefuseNull_whenDefinitionIsNull() {
         final GitHubWebhookCustomPropertyPromoteToEnterpriseEventBuilder builder =
                 GitHubWebhookCustomPropertyPromoteToEnterpriseEventBuilder.builder(
                                 CustomPropertyCatalogFixtures.webhookCustomPropertyPromoteToEnterpriseEvent())

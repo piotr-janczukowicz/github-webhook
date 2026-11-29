@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCustomPropertyCreatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenDefinitionNull() {
+    void constructor_shouldRefuseNull_whenDefinitionIsNull() {
         final GitHubWebhookCustomPropertyCreatedEventBuilder builder =
                 GitHubWebhookCustomPropertyCreatedEventBuilder.builder(
                                 CustomPropertyCatalogFixtures.webhookCustomPropertyCreatedEvent())

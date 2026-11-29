@@ -1,10 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.branchprotectionconfiguration;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class BranchProtectionConfigurationCatalogFixtures {
 
@@ -14,21 +10,21 @@ final class BranchProtectionConfigurationCatalogFixtures {
 
     static GitHubWebhookBranchProtectionConfigurationDisabledEvent webhookBranchProtectionConfigurationDisabledEvent() {
         return GitHubWebhookBranchProtectionConfigurationDisabledEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookBranchProtectionConfigurationEnabledEvent webhookBranchProtectionConfigurationEnabledEvent() {
         return GitHubWebhookBranchProtectionConfigurationEnabledEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

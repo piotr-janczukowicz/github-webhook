@@ -3,24 +3,25 @@
   "completed_at": "2026-01-01T00:00:00Z",
   "conclusion": "success",
   "created_at": "2026-01-01T00:00:00Z",
-  "head_branch": "head_branch",
   "head_sha": "head_sha",
   "html_url": "html_url",
-  "id": 1,
+  "id": 3000000000,
   "labels": [
-    "labels"
+    "label"
   ],
   "name": "name",
   "node_id": "node_id",
   "run_attempt": 1,
-  "run_id": 1,
+  "run_id": 3000000000,
   "run_url": "run_url",
-  "runner_group_id": 1,
+  "runner_group_id": 3000000000,
   "runner_group_name": "runner_group_name",
-  "runner_id": 1,
+  "runner_id": 3000000000,
   "runner_name": "runner_name",
   "started_at": "2026-01-01T00:00:00Z",
   "status": "in_progress",
+  "head_branch": "head_branch",
+  "workflow_name": "workflow_name",
   "steps": [
     {
       "completed_at": "2026-01-01T00:00:00Z",
@@ -31,6 +32,5 @@
       "status": "in_progress"
     }
   ],
-  "url": "url",
-  "workflow_name": "workflow_name"
+  "url": "url"
 }

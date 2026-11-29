@@ -1,56 +1,42 @@
 package io.github.piotr_janczukowicz.github.webhook.organizationcustomproperty;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** Who can edit the values of the property */
-@CatalogSchema(
-        "webhooks/organization-custom-property-created/requestBody/properties/definition/properties/values_editable_by")
 @Flavors({GitHubWebhookFlavor.GHEC, GitHubWebhookFlavor.GHES})
 public enum GitHubWebhookCustomPropertyForOrganizationValuesEditableBy {
     ENTERPRISE_ACTORS("enterprise_actors"),
     ENTERPRISE_AND_ORG_ACTORS("enterprise_and_org_actors"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookCustomPropertyForOrganizationValuesEditableBy> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookCustomPropertyForOrganizationValuesEditableBy> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookCustomPropertyForOrganizationValuesEditableBy.class,
-                    GitHubWebhookCustomPropertyForOrganizationValuesEditableBy::wireValue);
+                    GitHubWebhookCustomPropertyForOrganizationValuesEditableBy::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookCustomPropertyForOrganizationValuesEditableBy(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookCustomPropertyForOrganizationValuesEditableBy(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The custom property for organization values editable by from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookCustomPropertyForOrganizationValuesEditableBy fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookCustomPropertyForOrganizationValuesEditableBy of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

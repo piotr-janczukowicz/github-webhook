@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCustomPropertyValueTest {
 
     @Test
-    void constructor_shouldThrow_whenPropertyNameNull() {
+    void constructor_shouldRefuseNull_whenPropertyNameIsNull() {
         final GitHubWebhookCustomPropertyValueBuilder builder = GitHubWebhookCustomPropertyValueBuilder.builder(
                         CommonCatalogFixtures.webhookCustomPropertyValue())
                 .propertyName(null);

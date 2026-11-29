@@ -1,12 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.custompropertyvalues;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookCustomPropertyValue;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.util.List;
 
 final class CustomPropertyValuesCatalogFixtures {
@@ -17,13 +11,13 @@ final class CustomPropertyValuesCatalogFixtures {
 
     static GitHubWebhookCustomPropertyValuesUpdatedEvent webhookCustomPropertyValuesUpdatedEvent() {
         return GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .newPropertyValues(List.of(webhookCustomPropertyValue()))
-                .oldPropertyValues(List.of(webhookCustomPropertyValue()))
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
+                .newPropertyValues(List.of(CommonCatalogFixtures.webhookCustomPropertyValue()))
+                .oldPropertyValues(List.of(CommonCatalogFixtures.webhookCustomPropertyValue()))
                 .build();
     }
 }

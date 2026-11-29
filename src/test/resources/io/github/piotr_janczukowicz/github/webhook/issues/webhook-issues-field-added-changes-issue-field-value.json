@@ -1,24 +1,24 @@
 {
   "from": {
-    "id": 1,
+    "id": 3000000000,
+    "value": "text",
+    "value_id": 3000000000,
     "option": {
+      "id": 3000000000,
+      "name": "name",
       "color": "color",
-      "description": "description",
-      "id": 1,
-      "name": "name"
+      "description": "description"
     },
+    "value_ids": [
+      3000000000
+    ],
     "options": [
       {
+        "id": 3000000000,
+        "name": "name",
         "color": "color",
-        "description": "description",
-        "id": 1,
-        "name": "name"
+        "description": "description"
       }
-    ],
-    "value": "value",
-    "value_id": 1,
-    "value_ids": [
-      1
     ]
   }
 }

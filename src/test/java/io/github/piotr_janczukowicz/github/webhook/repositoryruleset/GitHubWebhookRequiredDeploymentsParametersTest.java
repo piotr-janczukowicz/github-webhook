@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRequiredDeploymentsParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenRequiredDeploymentEnvironmentsNull() {
+    void constructor_shouldRefuseNull_whenRequiredDeploymentEnvironmentsIsNull() {
         final GitHubWebhookRequiredDeploymentsParametersBuilder builder =
                 GitHubWebhookRequiredDeploymentsParametersBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRequiredDeploymentsParameters())

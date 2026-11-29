@@ -1,77 +1,67 @@
 {
-  "author": {
-    "key": "author"
+  "name": "name",
+  "version": "version",
+  "npm_user": "npm_user",
+  "author": "text",
+  "bugs": "text",
+  "dependencies": {
+    "key": "value"
   },
-  "bin": {
-    "key": {}
+  "dev_dependencies": {
+    "key": "value"
   },
-  "bugs": {
-    "key": "bugs"
+  "peer_dependencies": {
+    "key": "value"
   },
-  "commit_oid": "commit_oid",
+  "optional_dependencies": {
+    "key": "value"
+  },
+  "description": "description",
+  "dist": "text",
+  "git_head": "git_head",
+  "homepage": "homepage",
+  "license": "license",
+  "main": "main",
+  "repository": "text",
+  "scripts": {
+    "key": "value"
+  },
+  "id": "id",
+  "node_version": "node_version",
+  "npm_version": "npm_version",
+  "has_shrinkwrap": true,
+  "maintainers": [
+    "maintainer"
+  ],
   "contributors": [
-    "contributors"
+    "contributor"
+  ],
+  "engines": {
+    "key": "value"
+  },
+  "keywords": [
+    "keyword"
+  ],
+  "files": [
+    "file"
+  ],
+  "bin": {
+    "key": "value"
+  },
+  "man": {
+    "key": "value"
+  },
+  "directories": "text",
+  "os": [
+    "o"
   ],
   "cpu": [
     "cpu"
   ],
-  "deleted_by_id": 1,
-  "dependencies": {
-    "key": {}
-  },
-  "description": "description",
-  "dev_dependencies": {
-    "key": {}
-  },
-  "directories": {
-    "key": "directories"
-  },
-  "dist": {
-    "key": "dist"
-  },
-  "engines": {
-    "key": {}
-  },
-  "files": [
-    "files"
-  ],
-  "git_head": "git_head",
-  "has_shrinkwrap": true,
-  "homepage": "homepage",
-  "id": "id",
-  "installation_command": "installation_command",
-  "keywords": [
-    "keywords"
-  ],
-  "license": "license",
-  "main": "main",
-  "maintainers": [
-    "maintainers"
-  ],
-  "man": {
-    "key": {}
-  },
-  "name": "name",
-  "node_version": "node_version",
-  "npm_user": "npm_user",
-  "npm_version": "npm_version",
-  "optional_dependencies": {
-    "key": {}
-  },
-  "os": [
-    "os"
-  ],
-  "peer_dependencies": {
-    "key": {}
-  },
-  "published_via_actions": true,
   "readme": "readme",
-  "release_id": 1,
-  "repository": {
-    "key": "repository"
-  },
-  "scripts": {
-    "key": {}
-  },
-  "version": "version"
+  "installation_command": "installation_command",
+  "release_id": 3000000000,
+  "commit_oid": "commit_oid",
+  "published_via_actions": true,
+  "deleted_by_id": 3000000000
 }

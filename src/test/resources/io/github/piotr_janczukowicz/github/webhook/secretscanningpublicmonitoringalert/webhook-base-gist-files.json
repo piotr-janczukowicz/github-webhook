@@ -1,8 +1,8 @@
 {
-  "encoding": "encoding",
   "filename": "filename",
+  "type": "type",
   "language": "language",
   "raw_url": "raw_url",
-  "size": 1,
-  "type": "type"
+  "size": 3000000000,
+  "encoding": "encoding"
 }

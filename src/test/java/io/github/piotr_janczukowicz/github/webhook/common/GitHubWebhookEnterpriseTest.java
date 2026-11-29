@@ -4,63 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookEnterpriseTest {
 
-    @Test
-    void constructor_shouldThrow_whenAvatarUrlNull() {
-        final GitHubWebhookEnterpriseBuilder builder = GitHubWebhookEnterpriseBuilder.builder(
-                        CommonCatalogFixtures.webhookEnterprise())
-                .avatarUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("avatarUrl");
+    private static GitHubWebhookEnterpriseBuilder valid() {
+        return GitHubWebhookEnterpriseBuilder.builder(CommonCatalogFixtures.webhookEnterprise());
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookEnterpriseBuilder builder = GitHubWebhookEnterpriseBuilder.builder(
-                        CommonCatalogFixtures.webhookEnterprise())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("slug", valid().slug(null)),
+                Arguments.of("avatarUrl", valid().avatarUrl(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookEnterpriseBuilder builder = GitHubWebhookEnterpriseBuilder.builder(
-                        CommonCatalogFixtures.webhookEnterprise())
-                .name(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookEnterpriseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookEnterpriseBuilder builder = GitHubWebhookEnterpriseBuilder.builder(
-                        CommonCatalogFixtures.webhookEnterprise())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSlugNull() {
-        final GitHubWebhookEnterpriseBuilder builder = GitHubWebhookEnterpriseBuilder.builder(
-                        CommonCatalogFixtures.webhookEnterprise())
-                .slug(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("slug");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

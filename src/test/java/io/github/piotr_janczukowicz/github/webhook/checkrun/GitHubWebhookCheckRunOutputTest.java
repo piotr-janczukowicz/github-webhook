@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCheckRunOutputTest {
 
     @Test
-    void constructor_shouldThrow_whenAnnotationsUrlNull() {
+    void constructor_shouldRefuseNull_whenAnnotationsUrlIsNull() {
         final GitHubWebhookCheckRunOutputBuilder builder = GitHubWebhookCheckRunOutputBuilder.builder(
                         CheckRunCatalogFixtures.webhookCheckRunOutput())
                 .annotationsUrl(null);

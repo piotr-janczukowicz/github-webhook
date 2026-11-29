@@ -4,173 +4,43 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSimpleUserTest {
 
-    @Test
-    void constructor_shouldThrow_whenAvatarUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .avatarUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("avatarUrl");
+    private static GitHubWebhookSimpleUserBuilder valid() {
+        return GitHubWebhookSimpleUserBuilder.builder(CommonCatalogFixtures.webhookSimpleUser());
     }
 
-    @Test
-    void constructor_shouldThrow_whenEventsUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .eventsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("eventsUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("login", valid().login(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("avatarUrl", valid().avatarUrl(null)),
+                Arguments.of("url", valid().url(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("followersUrl", valid().followersUrl(null)),
+                Arguments.of("followingUrl", valid().followingUrl(null)),
+                Arguments.of("gistsUrl", valid().gistsUrl(null)),
+                Arguments.of("starredUrl", valid().starredUrl(null)),
+                Arguments.of("subscriptionsUrl", valid().subscriptionsUrl(null)),
+                Arguments.of("organizationsUrl", valid().organizationsUrl(null)),
+                Arguments.of("reposUrl", valid().reposUrl(null)),
+                Arguments.of("eventsUrl", valid().eventsUrl(null)),
+                Arguments.of("receivedEventsUrl", valid().receivedEventsUrl(null)),
+                Arguments.of("type", valid().type(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenFollowersUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .followersUrl(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSimpleUserBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("followersUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenFollowingUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .followingUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("followingUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenGistsUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .gistsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gistsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLoginNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .login(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("login");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenOrganizationsUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .organizationsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organizationsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReceivedEventsUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .receivedEventsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("receivedEventsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReposUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .reposUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reposUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStarredUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .starredUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("starredUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSubscriptionsUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .subscriptionsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subscriptionsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .type(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookSimpleUserBuilder builder = GitHubWebhookSimpleUserBuilder.builder(
-                        CommonCatalogFixtures.webhookSimpleUser())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

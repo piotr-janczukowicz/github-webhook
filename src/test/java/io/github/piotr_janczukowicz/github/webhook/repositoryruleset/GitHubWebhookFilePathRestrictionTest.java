@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookFilePathRestrictionTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookFilePathRestrictionBuilder builder = GitHubWebhookFilePathRestrictionBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookFilePathRestriction())
                 .type(null);

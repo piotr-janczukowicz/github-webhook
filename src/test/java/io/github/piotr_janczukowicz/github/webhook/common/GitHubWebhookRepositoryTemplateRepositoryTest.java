@@ -1,6 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import org.junit.jupiter.api.Test;
@@ -9,14 +9,19 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryTemplateRepositoryTest {
 
     @Test
-    void build_shouldCopyTheFixture() {
-        final GitHubWebhookRepositoryTemplateRepository fixture =
-                CommonCatalogFixtures.webhookRepositoryTemplateRepository();
+    void toString_shouldMaskTheValue_whenTempCloneTokenIsACredential() {
+        final GitHubWebhookRepositoryTemplateRepository value =
+                GitHubWebhookRepositoryTemplateRepositoryBuilder.builder(
+                                CommonCatalogFixtures.webhookRepositoryTemplateRepository())
+                        .tempCloneToken("s3cr3t-pr0be")
+                        .build();
 
-        final GitHubWebhookRepositoryTemplateRepository copy = GitHubWebhookRepositoryTemplateRepositoryBuilder.builder(
-                        fixture)
-                .build();
+        final String text = value.toString();
 
-        assertThat(copy).isEqualTo(fixture);
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("tempCloneToken=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.tempCloneToken()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookCommitterTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookCommitterBuilder builder = GitHubWebhookCommitterBuilder.builder(
                         CommonCatalogFixtures.webhookCommitter())
                 .name(null);

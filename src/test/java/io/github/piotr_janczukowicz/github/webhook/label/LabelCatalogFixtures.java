@@ -1,13 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.label;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssuesEditedChangesBody;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookPullRequestLabeledLabel;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 
 final class LabelCatalogFixtures {
@@ -18,79 +11,79 @@ final class LabelCatalogFixtures {
 
     static GitHubWebhookArchivedLabel webhookArchivedLabel() {
         return GitHubWebhookArchivedLabelBuilder.builder()
-                .archivedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .archivedBy(webhookSimpleUser())
                 .color("color")
                 .defaultValue(true)
                 .description("description")
-                .id(1L)
+                .archivedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .archivedBy(CommonCatalogFixtures.webhookSimpleUser())
+                .id(3_000_000_000L)
                 .name("name")
                 .nodeId("node_id")
-                .url("https://api.github.com/url")
+                .url("url")
                 .build();
     }
 
     static GitHubWebhookLabelArchivedEvent webhookLabelArchivedEvent() {
         return GitHubWebhookLabelArchivedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
                 .label(webhookArchivedLabel())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookLabelCreatedEvent webhookLabelCreatedEvent() {
         return GitHubWebhookLabelCreatedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .label(webhookPullRequestLabeledLabel())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .label(CommonCatalogFixtures.webhookPullRequestLabeledLabel())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookLabelDeletedEvent webhookLabelDeletedEvent() {
         return GitHubWebhookLabelDeletedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .label(webhookPullRequestLabeledLabel())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .label(CommonCatalogFixtures.webhookPullRequestLabeledLabel())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookLabelEditedChanges webhookLabelEditedChanges() {
         return GitHubWebhookLabelEditedChangesBuilder.builder()
-                .color(webhookIssuesEditedChangesBody())
-                .description(webhookIssuesEditedChangesBody())
-                .name(webhookIssuesEditedChangesBody())
+                .color(CommonCatalogFixtures.webhookIssuesEditedChangesBody())
+                .description(CommonCatalogFixtures.webhookIssuesEditedChangesBody())
+                .name(CommonCatalogFixtures.webhookIssuesEditedChangesBody())
                 .build();
     }
 
     static GitHubWebhookLabelEditedEvent webhookLabelEditedEvent() {
         return GitHubWebhookLabelEditedEventBuilder.builder()
                 .changes(webhookLabelEditedChanges())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .label(webhookPullRequestLabeledLabel())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .label(CommonCatalogFixtures.webhookPullRequestLabeledLabel())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookLabelUnarchivedEvent webhookLabelUnarchivedEvent() {
         return GitHubWebhookLabelUnarchivedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .label(webhookPullRequestLabeledLabel())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .label(CommonCatalogFixtures.webhookPullRequestLabeledLabel())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

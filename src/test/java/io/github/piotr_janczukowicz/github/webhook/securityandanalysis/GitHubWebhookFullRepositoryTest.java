@@ -2,560 +2,98 @@ package io.github.piotr_janczukowicz.github.webhook.securityandanalysis;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookFullRepositoryTest {
 
-    @Test
-    void constructor_shouldThrow_whenArchiveUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .archiveUrl(null);
+    private static GitHubWebhookFullRepositoryBuilder valid() {
+        return GitHubWebhookFullRepositoryBuilder.builder(SecurityAndAnalysisCatalogFixtures.webhookFullRepository());
+    }
 
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("fullName", valid().fullName(null)),
+                Arguments.of("owner", valid().owner(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("url", valid().url(null)),
+                Arguments.of("archiveUrl", valid().archiveUrl(null)),
+                Arguments.of("assigneesUrl", valid().assigneesUrl(null)),
+                Arguments.of("blobsUrl", valid().blobsUrl(null)),
+                Arguments.of("branchesUrl", valid().branchesUrl(null)),
+                Arguments.of("collaboratorsUrl", valid().collaboratorsUrl(null)),
+                Arguments.of("commentsUrl", valid().commentsUrl(null)),
+                Arguments.of("commitsUrl", valid().commitsUrl(null)),
+                Arguments.of("compareUrl", valid().compareUrl(null)),
+                Arguments.of("contentsUrl", valid().contentsUrl(null)),
+                Arguments.of("contributorsUrl", valid().contributorsUrl(null)),
+                Arguments.of("deploymentsUrl", valid().deploymentsUrl(null)),
+                Arguments.of("downloadsUrl", valid().downloadsUrl(null)),
+                Arguments.of("eventsUrl", valid().eventsUrl(null)),
+                Arguments.of("forksUrl", valid().forksUrl(null)),
+                Arguments.of("gitCommitsUrl", valid().gitCommitsUrl(null)),
+                Arguments.of("gitRefsUrl", valid().gitRefsUrl(null)),
+                Arguments.of("gitTagsUrl", valid().gitTagsUrl(null)),
+                Arguments.of("gitUrl", valid().gitUrl(null)),
+                Arguments.of("issueCommentUrl", valid().issueCommentUrl(null)),
+                Arguments.of("issueEventsUrl", valid().issueEventsUrl(null)),
+                Arguments.of("issuesUrl", valid().issuesUrl(null)),
+                Arguments.of("keysUrl", valid().keysUrl(null)),
+                Arguments.of("labelsUrl", valid().labelsUrl(null)),
+                Arguments.of("languagesUrl", valid().languagesUrl(null)),
+                Arguments.of("mergesUrl", valid().mergesUrl(null)),
+                Arguments.of("milestonesUrl", valid().milestonesUrl(null)),
+                Arguments.of("notificationsUrl", valid().notificationsUrl(null)),
+                Arguments.of("pullsUrl", valid().pullsUrl(null)),
+                Arguments.of("releasesUrl", valid().releasesUrl(null)),
+                Arguments.of("sshUrl", valid().sshUrl(null)),
+                Arguments.of("stargazersUrl", valid().stargazersUrl(null)),
+                Arguments.of("statusesUrl", valid().statusesUrl(null)),
+                Arguments.of("subscribersUrl", valid().subscribersUrl(null)),
+                Arguments.of("subscriptionUrl", valid().subscriptionUrl(null)),
+                Arguments.of("tagsUrl", valid().tagsUrl(null)),
+                Arguments.of("teamsUrl", valid().teamsUrl(null)),
+                Arguments.of("treesUrl", valid().treesUrl(null)),
+                Arguments.of("cloneUrl", valid().cloneUrl(null)),
+                Arguments.of("hooksUrl", valid().hooksUrl(null)),
+                Arguments.of("svnUrl", valid().svnUrl(null)),
+                Arguments.of("defaultBranch", valid().defaultBranch(null)),
+                Arguments.of("pushedAt", valid().pushedAt(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
+    }
+
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookFullRepositoryBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("archiveUrl");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 
     @Test
-    void constructor_shouldThrow_whenAssigneesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
+    void toString_shouldMaskTheValue_whenTempCloneTokenIsACredential() {
+        final GitHubWebhookFullRepository value = GitHubWebhookFullRepositoryBuilder.builder(
                         SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .assigneesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assigneesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenBlobsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .blobsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("blobsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenBranchesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .branchesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("branchesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCloneUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .cloneUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("cloneUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCollaboratorsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .collaboratorsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("collaboratorsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCommentsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .commentsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commentsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCommitsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .commitsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commitsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCompareUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .compareUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("compareUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenContentsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .contentsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("contentsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenContributorsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .contributorsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("contributorsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenDefaultBranchNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .defaultBranch(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("defaultBranch");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenDeploymentsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .deploymentsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("deploymentsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenDownloadsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .downloadsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("downloadsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenEventsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .eventsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("eventsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenForksUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .forksUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("forksUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenFullNameNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .fullName(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("fullName");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenGitCommitsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .gitCommitsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitCommitsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenGitRefsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .gitRefsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitRefsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenGitTagsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .gitTagsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitTagsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenGitUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .gitUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("gitUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHooksUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .hooksUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("hooksUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenIssueCommentUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .issueCommentUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueCommentUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenIssueEventsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .issueEventsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issueEventsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenIssuesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .issuesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("issuesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenKeysUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .keysUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("keysUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLabelsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .labelsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("labelsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLanguagesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .languagesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("languagesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenMergesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .mergesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("mergesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenMilestonesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .milestonesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("milestonesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNotificationsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .notificationsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("notificationsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenOwnerNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .owner(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("owner");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPullsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .pullsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPushedAtNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .pushedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pushedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReleasesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .releasesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("releasesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSshUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .sshUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sshUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStargazersUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .stargazersUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("stargazersUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStatusesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .statusesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("statusesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSubscribersUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .subscribersUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subscribersUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSubscriptionUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .subscriptionUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("subscriptionUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSvnUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .svnUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("svnUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTagsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .tagsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tagsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTeamsUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .teamsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("teamsUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTreesUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .treesUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("treesUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookFullRepositoryBuilder builder = GitHubWebhookFullRepositoryBuilder.builder(
-                        SecurityAndAnalysisCatalogFixtures.webhookFullRepository())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+                .tempCloneToken("s3cr3t-pr0be")
+                .build();
+
+        final String text = value.toString();
+
+        assertSoftly(softly -> {
+            softly.assertThat(text).contains("tempCloneToken=<redacted>");
+            softly.assertThat(text).doesNotContain("s3cr3t-pr0be");
+            softly.assertThat(value.tempCloneToken()).isEqualTo("s3cr3t-pr0be");
+        });
     }
 }

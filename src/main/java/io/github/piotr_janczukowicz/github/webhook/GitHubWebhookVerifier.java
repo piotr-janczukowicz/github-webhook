@@ -43,9 +43,9 @@ import org.slf4j.LoggerFactory;
 public final class GitHubWebhookVerifier {
 
     private static final Logger LOG = LoggerFactory.getLogger(GitHubWebhookVerifier.class);
-    private static final String SECRET = "secret";
+    private static final String PARAM_SECRET = "secret";
     private static final String PREFIX = "sha256=";
-    private static final String HMAC = "HmacSHA256";
+    private static final String HMAC_ALGORITHM = "HmacSHA256";
     private static final HexFormat HEX = HexFormat.of();
 
     private final SecretKeySpec key;
@@ -70,8 +70,8 @@ public final class GitHubWebhookVerifier {
      * @throws IllegalStateException if this JVM cannot compute HMAC-SHA256
      */
     public static GitHubWebhookVerifier of(final String secret) {
-        requireNonNull(secret, SECRET);
-        return withAlgorithm(secret.getBytes(StandardCharsets.UTF_8), HMAC);
+        requireNonNull(secret, PARAM_SECRET);
+        return withAlgorithm(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
     }
 
     /**
@@ -84,7 +84,7 @@ public final class GitHubWebhookVerifier {
      * @throws IllegalStateException if this JVM cannot compute HMAC-SHA256
      */
     public static GitHubWebhookVerifier of(final byte[] secret) {
-        return withAlgorithm(requireNonNull(secret, SECRET), HMAC);
+        return withAlgorithm(requireNonNull(secret, PARAM_SECRET), HMAC_ALGORITHM);
     }
 
     /**

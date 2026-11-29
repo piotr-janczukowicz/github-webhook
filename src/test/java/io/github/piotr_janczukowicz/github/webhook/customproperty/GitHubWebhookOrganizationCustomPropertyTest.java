@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookOrganizationCustomPropertyTest {
 
     @Test
-    void constructor_shouldThrow_whenPropertyNameNull() {
+    void constructor_shouldRefuseNull_whenPropertyNameIsNull() {
         final GitHubWebhookOrganizationCustomPropertyBuilder builder =
                 GitHubWebhookOrganizationCustomPropertyBuilder.builder(
                                 CustomPropertyCatalogFixtures.webhookOrganizationCustomProperty())
@@ -22,7 +22,7 @@ class GitHubWebhookOrganizationCustomPropertyTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenValueTypeNull() {
+    void constructor_shouldRefuseNull_whenValueTypeIsNull() {
         final GitHubWebhookOrganizationCustomPropertyBuilder builder =
                 GitHubWebhookOrganizationCustomPropertyBuilder.builder(
                                 CustomPropertyCatalogFixtures.webhookOrganizationCustomProperty())

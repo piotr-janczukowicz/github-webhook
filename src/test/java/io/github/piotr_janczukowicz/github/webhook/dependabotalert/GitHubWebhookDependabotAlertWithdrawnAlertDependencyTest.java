@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDependabotAlertWithdrawnAlertDependencyTest {
 
     @Test
-    void constructor_shouldThrow_whenPackageValueNull() {
+    void constructor_shouldRefuseNull_whenPackageValueIsNull() {
         final GitHubWebhookDependabotAlertWithdrawnAlertDependencyBuilder builder =
                 GitHubWebhookDependabotAlertWithdrawnAlertDependencyBuilder.builder(
                                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnAlertDependency())

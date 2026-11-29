@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionBuilder builder =
                 GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetPropertyTargetingDefinition())
@@ -22,7 +22,7 @@ class GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPropertyValuesNull() {
+    void constructor_shouldRefuseNull_whenPropertyValuesIsNull() {
         final GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionBuilder builder =
                 GitHubWebhookRepositoryRulesetPropertyTargetingDefinitionBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetPropertyTargetingDefinition())

@@ -1,10 +1,10 @@
 {
-  "manifest_path": "manifest_path",
   "package": {
     "ecosystem": "ecosystem",
     "name": "name"
   },
-  "relationship": "unknown",
+  "manifest_path": "manifest_path",
+  "version_requirement": "version_requirement",
   "scope": "development",
-  "version_requirement": "version_requirement"
+  "relationship": "unknown"
 }

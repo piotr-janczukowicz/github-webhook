@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookLicenseComplianceScanningTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookLicenseComplianceScanningBuilder builder =
                 GitHubWebhookLicenseComplianceScanningBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookLicenseComplianceScanning())

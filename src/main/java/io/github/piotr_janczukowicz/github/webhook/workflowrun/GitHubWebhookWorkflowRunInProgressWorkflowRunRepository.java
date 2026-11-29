@@ -5,62 +5,11 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUserWithoutViewType;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The workflow run in progress workflow run repository payload.
- *
- * @param archiveUrl archive_url
- * @param assigneesUrl assignees_url
- * @param blobsUrl blobs_url
- * @param branchesUrl branches_url
- * @param collaboratorsUrl collaborators_url
- * @param commentsUrl comments_url
- * @param commitsUrl commits_url
- * @param compareUrl compare_url
- * @param contentsUrl contents_url
- * @param contributorsUrl contributors_url
- * @param deploymentsUrl deployments_url
- * @param description description
- * @param downloadsUrl downloads_url
- * @param eventsUrl events_url
- * @param fork fork
- * @param forksUrl forks_url
- * @param fullName full_name
- * @param gitCommitsUrl git_commits_url
- * @param gitRefsUrl git_refs_url
- * @param gitTagsUrl git_tags_url
- * @param hooksUrl hooks_url
- * @param htmlUrl html_url
- * @param id Unique identifier of the repository
- * @param issueCommentUrl issue_comment_url
- * @param issueEventsUrl issue_events_url
- * @param issuesUrl issues_url
- * @param keysUrl keys_url
- * @param labelsUrl labels_url
- * @param languagesUrl languages_url
- * @param mergesUrl merges_url
- * @param milestonesUrl milestones_url
- * @param name The name of the repository.
- * @param nodeId node_id
- * @param notificationsUrl notifications_url
- * @param owner owner
- * @param privateValue Whether the repository is private or public.
- * @param pullsUrl pulls_url
- * @param releasesUrl releases_url
- * @param stargazersUrl stargazers_url
- * @param statusesUrl statuses_url
- * @param subscribersUrl subscribers_url
- * @param subscriptionUrl subscription_url
- * @param tagsUrl tags_url
- * @param teamsUrl teams_url
- * @param treesUrl trees_url
- * @param url url
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/workflow-run-in-progress/requestBody/properties/workflow_run/properties/repository")
 public record GitHubWebhookWorkflowRunInProgressWorkflowRunRepository(
         String archiveUrl,
         String assigneesUrl,
@@ -73,7 +22,7 @@ public record GitHubWebhookWorkflowRunInProgressWorkflowRunRepository(
         String contentsUrl,
         String contributorsUrl,
         String deploymentsUrl,
-        @Nullable String description,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         String downloadsUrl,
         String eventsUrl,
         boolean fork,
@@ -96,7 +45,7 @@ public record GitHubWebhookWorkflowRunInProgressWorkflowRunRepository(
         String name,
         String nodeId,
         String notificationsUrl,
-        @Nullable GitHubWebhookWorkflowRunInProgressWorkflowRunActor owner,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUserWithoutViewType owner,
         @JsonProperty("private") boolean privateValue,
         String pullsUrl,
         String releasesUrl,

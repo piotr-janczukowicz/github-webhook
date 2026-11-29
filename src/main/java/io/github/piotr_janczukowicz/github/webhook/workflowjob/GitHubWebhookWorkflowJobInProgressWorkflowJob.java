@@ -4,77 +4,42 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
-import io.github.piotr_janczukowicz.openapi.model.SuppressSchemaTypeMismatch;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The workflow job in progress workflow job payload.
- *
- * @param checkRunUrl check_run_url
- * @param completedAt completed_at
- * @param conclusion conclusion
- * @param createdAt The time that the job created.
- * @param headBranch The name of the current branch.
- * @param headSha head_sha
- * @param htmlUrl html_url
- * @param id id
- * @param labels labels
- * @param name name
- * @param nodeId node_id
- * @param runAttempt run_attempt
- * @param runId run_id
- * @param runUrl run_url
- * @param runnerGroupId The ID of the runner group that is running this job. This will be {@code null} as long as
- *     {@code workflow_job[status]} is {@code queued}.
- * @param runnerGroupName runner_group_name
- * @param runnerId The ID of the runner that is running this job. This will be {@code null} as long as
- *     {@code workflow_job[status]} is {@code queued}.
- * @param runnerName runner_name
- * @param startedAt started_at
- * @param status status
- * @param steps steps
- * @param url url
- * @param workflowName The name of the workflow.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/workflow-job-in-progress/requestBody/properties/workflow_job")
 public record GitHubWebhookWorkflowJobInProgressWorkflowJob(
         String checkRunUrl,
 
-        @Nullable @SuppressSchemaTypeMismatch("type rule: date-time (completed_at)")
-        Instant completedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant completedAt,
 
-        @Nullable GitHubWebhookWorkflowJobInProgressWorkflowJobConclusion conclusion,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookWorkflowJobInProgressWorkflowJobConclusion conclusion,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (created_at)")
         Instant createdAt,
 
-        @Nullable String headBranch,
         String headSha,
         String htmlUrl,
         long id,
         List<String> labels,
         String name,
         String nodeId,
-        long runAttempt,
+        int runAttempt,
         long runId,
         String runUrl,
-        @Nullable Long runnerGroupId,
-        @Nullable String runnerGroupName,
-        @Nullable Long runnerId,
-        @Nullable String runnerName,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Long runnerGroupId,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String runnerGroupName,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Long runnerId,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String runnerName,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (started_at)")
         Instant startedAt,
 
         GitHubWebhookWorkflowJobInProgressWorkflowJobStatus status,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String headBranch,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String workflowName,
         List<GitHubWebhookWorkflowJobInProgressWorkflowJobStep> steps,
-        String url,
-        @Nullable String workflowName) {
+        String url) {
     public GitHubWebhookWorkflowJobInProgressWorkflowJob {
         requireNonNull(checkRunUrl, "checkRunUrl");
         requireNonNull(createdAt, "createdAt");

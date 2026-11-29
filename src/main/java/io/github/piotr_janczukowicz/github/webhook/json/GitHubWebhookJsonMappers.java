@@ -34,7 +34,6 @@ public final class GitHubWebhookJsonMappers {
                 cfg.setCoercion(CoercionInputShape.String, CoercionAction.Fail);
                 cfg.setCoercion(CoercionInputShape.Float, CoercionAction.Fail);
             })
-            .addModule(new GitHubWebhookModule())
             .build();
 
     private GitHubWebhookJsonMappers() {

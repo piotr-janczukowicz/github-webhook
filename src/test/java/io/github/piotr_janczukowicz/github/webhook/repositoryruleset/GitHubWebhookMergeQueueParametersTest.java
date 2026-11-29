@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMergeQueueParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenGroupingStrategyNull() {
+    void constructor_shouldRefuseNull_whenGroupingStrategyIsNull() {
         final GitHubWebhookMergeQueueParametersBuilder builder = GitHubWebhookMergeQueueParametersBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookMergeQueueParameters())
                 .groupingStrategy(null);
@@ -21,7 +21,7 @@ class GitHubWebhookMergeQueueParametersTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenMergeMethodNull() {
+    void constructor_shouldRefuseNull_whenMergeMethodIsNull() {
         final GitHubWebhookMergeQueueParametersBuilder builder = GitHubWebhookMergeQueueParametersBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookMergeQueueParameters())
                 .mergeMethod(null);

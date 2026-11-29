@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.secretscanningscan;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
 import java.util.List;
 
@@ -17,18 +12,18 @@ final class SecretScanningScanCatalogFixtures {
 
     static GitHubWebhookSecretScanningScanCompletedEvent webhookSecretScanningScanCompletedEvent() {
         return GitHubWebhookSecretScanningScanCompletedEventBuilder.builder()
-                .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .customPatternName("custom_pattern_name")
-                .customPatternScope(GitHubWebhookSecretScanningScanCompletedCustomPatternScope.REPOSITORY)
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .secretTypes(List.of("secret_types"))
-                .sender(webhookSimpleUser())
+                .type(GitHubWebhookSecretScanningScanCompletedType.BACKFILL)
                 .source(GitHubWebhookSecretScanningScanCompletedSource.GIT)
                 .startedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .type(GitHubWebhookSecretScanningScanCompletedType.BACKFILL)
+                .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .secretTypes(List.of("secret_type"))
+                .customPatternName("custom_pattern_name")
+                .customPatternScope(GitHubWebhookSecretScanningScanCompletedCustomPatternScope.REPOSITORY)
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectNull() {
+    void constructor_shouldRefuseNull_whenProjectIsNull() {
         final GitHubWebhookProjectDeletedEventBuilder builder = GitHubWebhookProjectDeletedEventBuilder.builder(
                         ProjectCatalogFixtures.webhookProjectDeletedEvent())
                 .project(null);

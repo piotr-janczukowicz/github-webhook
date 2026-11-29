@@ -4,52 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDeployKeyCreatedKeyTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDeployKeyCreatedKeyBuilder builder = GitHubWebhookDeployKeyCreatedKeyBuilder.builder(
-                        DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookDeployKeyCreatedKeyBuilder valid() {
+        return GitHubWebhookDeployKeyCreatedKeyBuilder.builder(DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey());
     }
 
-    @Test
-    void constructor_shouldThrow_whenKeyNull() {
-        final GitHubWebhookDeployKeyCreatedKeyBuilder builder = GitHubWebhookDeployKeyCreatedKeyBuilder.builder(
-                        DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey())
-                .key(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("key");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("key", valid().key(null)),
+                Arguments.of("title", valid().title(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenTitleNull() {
-        final GitHubWebhookDeployKeyCreatedKeyBuilder builder = GitHubWebhookDeployKeyCreatedKeyBuilder.builder(
-                        DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey())
-                .title(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDeployKeyCreatedKeyBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("title");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookDeployKeyCreatedKeyBuilder builder = GitHubWebhookDeployKeyCreatedKeyBuilder.builder(
-                        DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

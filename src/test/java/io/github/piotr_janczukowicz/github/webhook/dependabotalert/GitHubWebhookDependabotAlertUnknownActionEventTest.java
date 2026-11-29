@@ -20,7 +20,7 @@ class GitHubWebhookDependabotAlertUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookDependabotAlertUnknownActionEvent("future", null));
 

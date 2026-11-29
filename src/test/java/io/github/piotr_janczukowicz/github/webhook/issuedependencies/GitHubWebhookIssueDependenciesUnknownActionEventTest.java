@@ -20,7 +20,7 @@ class GitHubWebhookIssueDependenciesUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookIssueDependenciesUnknownActionEvent("future", null));
 

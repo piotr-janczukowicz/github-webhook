@@ -10,18 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepoRefTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookRepoRefBuilder builder = GitHubWebhookRepoRefBuilder.builder(
-                        CommonCatalogFixtures.webhookRepoRef())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
+    void constructor_shouldRefuseNull_whenUrlIsNull() {
         final GitHubWebhookRepoRefBuilder builder = GitHubWebhookRepoRefBuilder.builder(
                         CommonCatalogFixtures.webhookRepoRef())
                 .url(null);
@@ -29,5 +18,16 @@ class GitHubWebhookRepoRefTest {
         final Throwable thrown = catchThrowable(builder::build);
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenNameIsNull() {
+        final GitHubWebhookRepoRefBuilder builder = GitHubWebhookRepoRefBuilder.builder(
+                        CommonCatalogFixtures.webhookRepoRef())
+                .name(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
     }
 }

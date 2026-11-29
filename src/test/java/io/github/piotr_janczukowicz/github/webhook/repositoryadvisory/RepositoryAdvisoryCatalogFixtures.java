@@ -1,15 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.repositoryadvisory;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookTeamSimple;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookTeamType;
 import java.time.Instant;
 import java.util.List;
@@ -22,55 +13,56 @@ final class RepositoryAdvisoryCatalogFixtures {
 
     static GitHubWebhookRepositoryAdvisoryPublishedEvent webhookRepositoryAdvisoryPublishedEvent() {
         return GitHubWebhookRepositoryAdvisoryPublishedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .repositoryAdvisory(webhookRepositoryAdvisoryReportedRepositoryAdvisory())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookRepositoryAdvisoryReportedEvent webhookRepositoryAdvisoryReportedEvent() {
         return GitHubWebhookRepositoryAdvisoryReportedEventBuilder.builder()
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .repositoryAdvisory(webhookRepositoryAdvisoryReportedRepositoryAdvisory())
-                .sender(webhookSimpleUser())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisory
             webhookRepositoryAdvisoryReportedRepositoryAdvisory() {
         return GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryBuilder.builder()
-                .author(webhookSimpleUser())
-                .closedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .collaboratingTeams(List.of(webhookTeam()))
-                .collaboratingUsers(List.of(webhookSimpleUser()))
+                .ghsaId("ghsa_id")
+                .cveId("cve_id")
+                .url("url")
+                .htmlUrl("html_url")
+                .summary("summary")
+                .description("description")
+                .severity(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySeverity.CRITICAL)
+                .author(CommonCatalogFixtures.webhookSimpleUser())
+                .publisher(CommonCatalogFixtures.webhookSimpleUser())
+                .identifiers(
+                        List.of(CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier()))
+                .state(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryState.PUBLISHED)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .closedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .withdrawnAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .submission(webhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission())
+                .vulnerabilities(List.of(webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability()))
+                .cvssSeverities(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
+                .cwes(List.of(CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
+                .cweIds(List.of("cwe_id"))
                 .credits(List.of(webhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit()))
                 .creditsDetailed(List.of(webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed()))
-                .cveId("cve_id")
-                .cvssSeverities(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities())
-                .cweIds(List.of("cwe_ids"))
-                .cwes(List.of(webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe()))
-                .description("description")
-                .ghsaId("ghsa_id")
-                .htmlUrl("https://api.github.com/html_url")
-                .identifiers(List.of(webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier()))
+                .collaboratingUsers(List.of(CommonCatalogFixtures.webhookSimpleUser()))
+                .collaboratingTeams(List.of(webhookTeam()))
                 .privateFork(webhookSimpleRepository())
-                .publishedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .publisher(webhookSimpleUser())
-                .severity(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySeverity.CRITICAL)
-                .state(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryState.PUBLISHED)
-                .submission(webhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission())
-                .summary("summary")
-                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
-                .vulnerabilities(List.of(webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability()))
-                .withdrawnAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .build();
     }
 
@@ -85,9 +77,9 @@ final class RepositoryAdvisoryCatalogFixtures {
     static GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed
             webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed() {
         return GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder.builder()
-                .state(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedState.ACCEPTED)
+                .user(CommonCatalogFixtures.webhookSimpleUser())
                 .type(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditType.ANALYST)
-                .user(webhookSimpleUser())
+                .state(GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedState.ACCEPTED)
                 .build();
     }
 
@@ -102,9 +94,9 @@ final class RepositoryAdvisoryCatalogFixtures {
             webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability() {
         return GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityBuilder.builder()
                 .packageValue(webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityPackage())
-                .patchedVersions("patched_versions")
-                .vulnerableFunctions(List.of("vulnerable_functions"))
                 .vulnerableVersionRange("vulnerable_version_range")
+                .patchedVersions("patched_versions")
+                .vulnerableFunctions(List.of("vulnerable_function"))
                 .build();
     }
 
@@ -118,6 +110,16 @@ final class RepositoryAdvisoryCatalogFixtures {
 
     static GitHubWebhookSimpleRepository webhookSimpleRepository() {
         return GitHubWebhookSimpleRepositoryBuilder.builder()
+                .id(3_000_000_000L)
+                .nodeId("MDEwOlJlcG9zaXRvcnkxMjk2MjY5")
+                .name("Hello-World")
+                .fullName("octocat/Hello-World")
+                .owner(CommonCatalogFixtures.webhookSimpleUser())
+                .privateValue(true)
+                .htmlUrl("https://github.com/octocat/Hello-World")
+                .description("This your first repo!")
+                .fork(true)
+                .url("https://api.github.com/repos/octocat/Hello-World")
                 .archiveUrl("https://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}")
                 .assigneesUrl("https://api.github.com/repos/octocat/Hello-World/assignees{/user}")
                 .blobsUrl("https://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}")
@@ -129,18 +131,12 @@ final class RepositoryAdvisoryCatalogFixtures {
                 .contentsUrl("https://api.github.com/repos/octocat/Hello-World/contents/{+path}")
                 .contributorsUrl("https://api.github.com/repos/octocat/Hello-World/contributors")
                 .deploymentsUrl("https://api.github.com/repos/octocat/Hello-World/deployments")
-                .description("This your first repo!")
                 .downloadsUrl("https://api.github.com/repos/octocat/Hello-World/downloads")
                 .eventsUrl("https://api.github.com/repos/octocat/Hello-World/events")
-                .fork(true)
                 .forksUrl("https://api.github.com/repos/octocat/Hello-World/forks")
-                .fullName("octocat/Hello-World")
                 .gitCommitsUrl("https://api.github.com/repos/octocat/Hello-World/git/commits{/sha}")
                 .gitRefsUrl("https://api.github.com/repos/octocat/Hello-World/git/refs{/sha}")
                 .gitTagsUrl("https://api.github.com/repos/octocat/Hello-World/git/tags{/sha}")
-                .hooksUrl("https://api.github.com/repos/octocat/Hello-World/hooks")
-                .htmlUrl("https://github.com/octocat/Hello-World")
-                .id(1_296_269L)
                 .issueCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments{/number}")
                 .issueEventsUrl("https://api.github.com/repos/octocat/Hello-World/issues/events{/number}")
                 .issuesUrl("https://api.github.com/repos/octocat/Hello-World/issues{/number}")
@@ -149,12 +145,8 @@ final class RepositoryAdvisoryCatalogFixtures {
                 .languagesUrl("https://api.github.com/repos/octocat/Hello-World/languages")
                 .mergesUrl("https://api.github.com/repos/octocat/Hello-World/merges")
                 .milestonesUrl("https://api.github.com/repos/octocat/Hello-World/milestones{/number}")
-                .name("Hello-World")
-                .nodeId("MDEwOlJlcG9zaXRvcnkxMjk2MjY5")
                 .notificationsUrl(
                         "https://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}")
-                .owner(webhookSimpleUser())
-                .privateValue(true)
                 .pullsUrl("https://api.github.com/repos/octocat/Hello-World/pulls{/number}")
                 .releasesUrl("https://api.github.com/repos/octocat/Hello-World/releases{/id}")
                 .stargazersUrl("https://api.github.com/repos/octocat/Hello-World/stargazers")
@@ -164,40 +156,40 @@ final class RepositoryAdvisoryCatalogFixtures {
                 .tagsUrl("https://api.github.com/repos/octocat/Hello-World/tags")
                 .teamsUrl("https://api.github.com/repos/octocat/Hello-World/teams")
                 .treesUrl("https://api.github.com/repos/octocat/Hello-World/git/trees{/sha}")
-                .url("https://api.github.com/repos/octocat/Hello-World")
+                .hooksUrl("https://api.github.com/repos/octocat/Hello-World/hooks")
                 .build();
     }
 
     static GitHubWebhookTeam webhookTeam() {
         return GitHubWebhookTeamBuilder.builder()
-                .accessSource(GitHubWebhookTeamAccessSource.DIRECT)
-                .description("description")
-                .enterpriseId(42L)
-                .htmlUrl("https://github.com/orgs/rails/teams/core")
-                .id(1L)
-                .membersUrl("members_url")
-                .name("name")
+                .id(3_000_000_000L)
                 .nodeId("node_id")
+                .name("name")
+                .slug("slug")
+                .description("description")
+                .privacy("privacy")
                 .notificationSetting("notification_setting")
-                .organizationId(37L)
-                .parent(webhookTeamSimple())
                 .permission("permission")
                 .permissions(webhookTeamPermissions())
-                .privacy("privacy")
-                .repositoriesUrl("https://api.github.com/repositories_url")
-                .slug("slug")
+                .url("url")
+                .htmlUrl("https://github.com/orgs/rails/teams/core")
+                .membersUrl("members_url")
+                .repositoriesUrl("repositories_url")
                 .type(GitHubWebhookTeamType.ENTERPRISE)
-                .url("https://api.github.com/url")
+                .accessSource(GitHubWebhookTeamAccessSource.DIRECT)
+                .organizationId(3_000_000_000L)
+                .enterpriseId(3_000_000_000L)
+                .parent(CommonCatalogFixtures.webhookTeamSimple())
                 .build();
     }
 
     static GitHubWebhookTeamPermissions webhookTeamPermissions() {
         return GitHubWebhookTeamPermissionsBuilder.builder()
-                .admin(true)
-                .maintain(true)
                 .pull(true)
-                .push(true)
                 .triage(true)
+                .push(true)
+                .maintain(true)
+                .admin(true)
                 .build();
     }
 }

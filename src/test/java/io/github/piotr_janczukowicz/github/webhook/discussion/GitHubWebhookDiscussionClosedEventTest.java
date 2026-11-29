@@ -4,41 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDiscussionClosedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenDiscussionNull() {
-        final GitHubWebhookDiscussionClosedEventBuilder builder = GitHubWebhookDiscussionClosedEventBuilder.builder(
-                        DiscussionCatalogFixtures.webhookDiscussionClosedEvent())
-                .discussion(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("discussion");
+    private static GitHubWebhookDiscussionClosedEventBuilder valid() {
+        return GitHubWebhookDiscussionClosedEventBuilder.builder(
+                DiscussionCatalogFixtures.webhookDiscussionClosedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookDiscussionClosedEventBuilder builder = GitHubWebhookDiscussionClosedEventBuilder.builder(
-                        DiscussionCatalogFixtures.webhookDiscussionClosedEvent())
-                .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("discussion", valid().discussion(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookDiscussionClosedEventBuilder builder = GitHubWebhookDiscussionClosedEventBuilder.builder(
-                        DiscussionCatalogFixtures.webhookDiscussionClosedEvent())
-                .sender(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDiscussionClosedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

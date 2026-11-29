@@ -4,96 +4,36 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookReleaseTest {
 
-    @Test
-    void constructor_shouldThrow_whenAssetsNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .assets(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assets");
+    private static GitHubWebhookReleaseBuilder valid() {
+        return GitHubWebhookReleaseBuilder.builder(ReleaseCatalogFixtures.webhookRelease());
     }
 
-    @Test
-    void constructor_shouldThrow_whenAssetsUrlNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .assetsUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("assetsUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("assets", valid().assets(null)),
+                Arguments.of("assetsUrl", valid().assetsUrl(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("tagName", valid().tagName(null)),
+                Arguments.of("targetCommitish", valid().targetCommitish(null)),
+                Arguments.of("uploadUrl", valid().uploadUrl(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .htmlUrl(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookReleaseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTagNameNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .tagName(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tagName");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTargetCommitishNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .targetCommitish(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("targetCommitish");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUploadUrlNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .uploadUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("uploadUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookReleaseBuilder builder = GitHubWebhookReleaseBuilder.builder(
-                        ReleaseCatalogFixtures.webhookRelease())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

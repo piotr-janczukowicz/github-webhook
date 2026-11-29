@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestEditedChangesBaseTest {
 
     @Test
-    void constructor_shouldThrow_whenRefNull() {
+    void constructor_shouldRefuseNull_whenRefIsNull() {
         final GitHubWebhookPullRequestEditedChangesBaseBuilder builder =
                 GitHubWebhookPullRequestEditedChangesBaseBuilder.builder(
                                 PullRequestCatalogFixtures.webhookPullRequestEditedChangesBase())
@@ -22,7 +22,7 @@ class GitHubWebhookPullRequestEditedChangesBaseTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenShaNull() {
+    void constructor_shouldRefuseNull_whenShaIsNull() {
         final GitHubWebhookPullRequestEditedChangesBaseBuilder builder =
                 GitHubWebhookPullRequestEditedChangesBaseBuilder.builder(
                                 PullRequestCatalogFixtures.webhookPullRequestEditedChangesBase())

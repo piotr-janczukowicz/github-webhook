@@ -4,13 +4,13 @@
     "content_type": "json",
     "insecure_ssl": "insecure_ssl",
     "secret": "secret",
-    "url": "https://api.github.com/url"
+    "url": "url"
   },
   "created_at": "2026-01-01T00:00:00Z",
   "events": [
     "*"
   ],
-  "id": 1,
+  "id": 3000000000,
   "name": "name",
   "type": "type",
   "updated_at": "2026-01-01T00:00:00Z"

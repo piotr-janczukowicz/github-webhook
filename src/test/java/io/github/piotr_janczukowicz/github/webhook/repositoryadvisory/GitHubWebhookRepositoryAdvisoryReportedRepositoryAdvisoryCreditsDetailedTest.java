@@ -4,47 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedTest {
 
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder builder =
-                GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder.builder(
-                                RepositoryAdvisoryCatalogFixtures
-                                        .webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed())
-                        .state(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
+    private static GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder valid() {
+        return GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder.builder(
+                RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed());
     }
 
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder builder =
-                GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder.builder(
-                                RepositoryAdvisoryCatalogFixtures
-                                        .webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed())
-                        .type(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("user", valid().user(null)),
+                Arguments.of("type", valid().type(null)),
+                Arguments.of("state", valid().state(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenUserNull() {
-        final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder builder =
-                GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder.builder(
-                                RepositoryAdvisoryCatalogFixtures
-                                        .webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed())
-                        .user(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component,
+            final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("user");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

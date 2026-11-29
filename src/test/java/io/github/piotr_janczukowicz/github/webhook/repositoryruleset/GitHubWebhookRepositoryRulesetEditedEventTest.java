@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryRulesetEditedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryRulesetNull() {
+    void constructor_shouldRefuseNull_whenRepositoryRulesetIsNull() {
         final GitHubWebhookRepositoryRulesetEditedEventBuilder builder =
                 GitHubWebhookRepositoryRulesetEditedEventBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookRepositoryRulesetEditedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookRepositoryRulesetEditedEventBuilder builder =
                 GitHubWebhookRepositoryRulesetEditedEventBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedEvent())

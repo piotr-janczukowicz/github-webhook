@@ -1,10 +1,10 @@
 {
   "ref_name": {
-    "exclude": [
-      "exclude"
-    ],
     "include": [
       "include"
+    ],
+    "exclude": [
+      "exclude"
     ]
   }
 }

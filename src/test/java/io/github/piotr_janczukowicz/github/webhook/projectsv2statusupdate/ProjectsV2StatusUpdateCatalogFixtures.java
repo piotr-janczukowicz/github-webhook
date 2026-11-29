@@ -1,12 +1,8 @@
 package io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookMemberEditedChangesPermission;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookProjectsV2StatusUpdate;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookProjectsV2StatusUpdateStatus;
+import java.time.LocalDate;
 
 final class ProjectsV2StatusUpdateCatalogFixtures {
 
@@ -16,28 +12,36 @@ final class ProjectsV2StatusUpdateCatalogFixtures {
 
     static GitHubWebhookProjectsV2StatusUpdateCreatedEvent webhookProjectsV2StatusUpdateCreatedEvent() {
         return GitHubWebhookProjectsV2StatusUpdateCreatedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .projectsV2StatusUpdate(webhookProjectsV2StatusUpdate())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .projectsV2StatusUpdate(CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookProjectsV2StatusUpdateDeletedEvent webhookProjectsV2StatusUpdateDeletedEvent() {
         return GitHubWebhookProjectsV2StatusUpdateDeletedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .projectsV2StatusUpdate(webhookProjectsV2StatusUpdate())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .projectsV2StatusUpdate(CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookProjectsV2StatusUpdateEditedChanges webhookProjectsV2StatusUpdateEditedChanges() {
         return GitHubWebhookProjectsV2StatusUpdateEditedChangesBuilder.builder()
-                .body(webhookMemberEditedChangesPermission())
-                .startDate(webhookMemberEditedChangesPermission())
+                .body(CommonCatalogFixtures.webhookMemberEditedChangesPermission())
                 .status(webhookProjectsV2StatusUpdateEditedChangesStatus())
-                .targetDate(webhookMemberEditedChangesPermission())
+                .startDate(webhookProjectsV2StatusUpdateEditedChangesStartDate())
+                .targetDate(webhookProjectsV2StatusUpdateEditedChangesStartDate())
+                .build();
+    }
+
+    static GitHubWebhookProjectsV2StatusUpdateEditedChangesStartDate
+            webhookProjectsV2StatusUpdateEditedChangesStartDate() {
+        return GitHubWebhookProjectsV2StatusUpdateEditedChangesStartDateBuilder.builder()
+                .from(LocalDate.parse("2026-01-01"))
+                .to(LocalDate.parse("2026-01-01"))
                 .build();
     }
 
@@ -51,10 +55,10 @@ final class ProjectsV2StatusUpdateCatalogFixtures {
     static GitHubWebhookProjectsV2StatusUpdateEditedEvent webhookProjectsV2StatusUpdateEditedEvent() {
         return GitHubWebhookProjectsV2StatusUpdateEditedEventBuilder.builder()
                 .changes(webhookProjectsV2StatusUpdateEditedChanges())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .projectsV2StatusUpdate(webhookProjectsV2StatusUpdate())
-                .sender(webhookSimpleUser())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .projectsV2StatusUpdate(CommonCatalogFixtures.webhookProjectsV2StatusUpdate())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

@@ -4,118 +4,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookStatusEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenBranchesNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .branches(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("branches");
+    private static GitHubWebhookStatusEventBuilder valid() {
+        return GitHubWebhookStatusEventBuilder.builder(StatusCatalogFixtures.webhookStatusEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCommitNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .commit(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("commit");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("branches", valid().branches(null)),
+                Arguments.of("commit", valid().commit(null)),
+                Arguments.of("context", valid().context(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("sha", valid().sha(null)),
+                Arguments.of("state", valid().state(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenContextNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .context(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookStatusEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("context");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .sha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStateNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .state(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("state");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookStatusEventBuilder builder = GitHubWebhookStatusEventBuilder.builder(
-                        StatusCatalogFixtures.webhookStatusEvent())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookIssuesEditedIssueAssigneeTest {
 
     @Test
-    void constructor_shouldThrow_whenLoginNull() {
+    void constructor_shouldRefuseNull_whenLoginIsNull() {
         final GitHubWebhookIssuesEditedIssueAssigneeBuilder builder =
                 GitHubWebhookIssuesEditedIssueAssigneeBuilder.builder(
                                 CommonCatalogFixtures.webhookIssuesEditedIssueAssignee())

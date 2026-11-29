@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookEnterprise;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
-
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPublicMonitoringAlertWebhookValidity;
 import java.time.Instant;
 import java.util.Map;
@@ -18,349 +13,190 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
 
     static GitHubWebhookBaseGist webhookBaseGist() {
         return GitHubWebhookBaseGistBuilder.builder()
-                .comments(1L)
-                .commentsEnabled(true)
-                .commentsUrl("https://api.github.com/comments_url")
-                .commitsUrl("https://api.github.com/commits_url")
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .description("description")
-                .files(Map.of("key", webhookBaseGistFiles()))
-                .forksUrl("https://api.github.com/forks_url")
-                .gitPullUrl("https://api.github.com/git_pull_url")
-                .gitPushUrl("https://api.github.com/git_push_url")
-                .htmlUrl("https://api.github.com/html_url")
+                .url("url")
+                .forksUrl("forks_url")
+                .commitsUrl("commits_url")
                 .id("id")
                 .nodeId("node_id")
-                .owner(webhookSimpleUser())
+                .gitPullUrl("git_pull_url")
+                .gitPushUrl("git_push_url")
+                .htmlUrl("html_url")
+                .files(Map.of("key", webhookBaseGistFiles()))
                 .publicValue(true)
-                .truncated(true)
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .url("https://api.github.com/url")
+                .description("description")
+                .comments(1)
+                .commentsEnabled(true)
+                .commentsUrl("comments_url")
+                .owner(CommonCatalogFixtures.webhookSimpleUser())
+                .truncated(true)
                 .build();
     }
 
     static GitHubWebhookBaseGistFiles webhookBaseGistFiles() {
         return GitHubWebhookBaseGistFilesBuilder.builder()
-                .encoding("encoding")
                 .filename("filename")
+                .type("type")
                 .language("language")
                 .rawUrl("raw_url")
-                .size(1L)
-                .type("type")
+                .size(3_000_000_000L)
+                .encoding("encoding")
                 .build();
     }
 
     static GitHubWebhookPublicMonitoringAlertWebhook webhookPublicMonitoringAlertWebhook() {
         return GitHubWebhookPublicMonitoringAlertWebhookBuilder.builder()
-                .attribution(webhookPublicMonitoringAlertWebhookAttribution())
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .gist(webhookBaseGist())
-                .number(1L)
-                .repository(webhookPublicMonitoringAlertWebhookRepository())
+                .number(1)
+                .url("url")
                 .secretType("secret_type")
                 .secretTypeDisplayName("secret_type_display_name")
-                .url("https://api.github.com/url")
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .validity(GitHubWebhookPublicMonitoringAlertWebhookValidity.ACTIVE)
+                .repository(webhookPublicMonitoringAlertWebhookRepository())
+                .gist(webhookBaseGist())
+                .attribution(webhookPublicMonitoringAlertWebhookAttribution())
                 .build();
     }
 
     static GitHubWebhookPublicMonitoringAlertWebhookAttribution webhookPublicMonitoringAlertWebhookAttribution() {
         return GitHubWebhookPublicMonitoringAlertWebhookAttributionBuilder.builder()
-                .actionsLog(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
-                .commit(webhookPublicMonitoringAlertWebhookAttributionCommit())
-                .commitComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
-                .commitMetadata(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
-                .committerEmail("committer_email")
-                .discussionBody(webhookPublicMonitoringAlertWebhookAttributionDiscussionBody())
-                .discussionComment(webhookPublicMonitoringAlertWebhookAttributionDiscussionComment())
-                .discussionTitle(webhookPublicMonitoringAlertWebhookAttributionDiscussionTitle())
-                .gistBlob(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
-                .issueBody(webhookPublicMonitoringAlertWebhookAttributionIssueBody())
-                .issueComment(webhookPublicMonitoringAlertWebhookAttributionIssueComment())
-                .issueTitle(webhookPublicMonitoringAlertWebhookAttributionIssueTitle())
-                .method(GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod.MEMBER_ACTIVITY)
-                .pullRequestBody(webhookPublicMonitoringAlertWebhookAttributionPullRequestBody())
-                .pullRequestComment(webhookPublicMonitoringAlertWebhookAttributionPullRequestComment())
-                .pullRequestReview(webhookPublicMonitoringAlertWebhookAttributionPullRequestReview())
-                .pullRequestReviewComment(webhookPublicMonitoringAlertWebhookAttributionPullRequestReviewComment())
-                .pullRequestTimelineComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
-                .pullRequestTitle(webhookPublicMonitoringAlertWebhookAttributionPullRequestTitle())
                 .secretAuthor(webhookPublicMonitoringAlertWebhookAttributionSecretAuthor())
-                .wikiCommit(webhookPublicMonitoringAlertWebhookAttributionWikiCommit())
+                .committerEmail("committer_email")
+                .commit(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .wikiCommit(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .issueTitle(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .issueBody(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .issueComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestTitle(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestBody(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestReviewComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestReview(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .pullRequestTimelineComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .discussionTitle(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .discussionBody(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .discussionComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .commitMetadata(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .commitComment(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .actionsLog(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .gistBlob(webhookPublicMonitoringAlertWebhookAttributionActionsLog())
+                .method(GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod.MEMBER_ACTIVITY)
                 .build();
     }
 
     static GitHubWebhookPublicMonitoringAlertWebhookAttributionActionsLog
             webhookPublicMonitoringAlertWebhookAttributionActionsLog() {
         return GitHubWebhookPublicMonitoringAlertWebhookAttributionActionsLogBuilder.builder()
+                .path("path")
+                .startLine(1)
+                .endLine(1)
+                .startColumn(1)
+                .endColumn(1)
                 .blobSha("blob_sha")
                 .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://api.github.com/html_url")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
+                .htmlUrl("html_url")
+                .contentNumber(1)
+                .contentId(3_000_000_000L)
                 .build();
     }
 
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionCommit
-            webhookPublicMonitoringAlertWebhookAttributionCommit() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionCommitBuilder.builder()
+    static GitHubWebhookPublicMonitoringAlertWebhookAttributionCommitBlobUrl
+            webhookPublicMonitoringAlertWebhookAttributionCommitBlobUrl() {
+        return GitHubWebhookPublicMonitoringAlertWebhookAttributionCommitBlobUrlBuilder.builder()
+                .path("/example/secrets.txt")
+                .startLine(1)
+                .endLine(1)
+                .startColumn(1)
+                .endColumn(1)
                 .blobSha("af5626b4a114abcb82d63db7c8082c3c4756e51b")
                 .blobUrl("blob_url")
                 .commitSha("af5626b4a114abcb82d63db7c8082c3c4756e51b")
                 .commitUrl("commit_url")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
                 .htmlUrl("https://github.com/octocat/Hello-World/blob/af5626b/example/secrets.txt#L1-L1")
-                .path("/example/secrets.txt")
-                .startColumn(1L)
-                .startLine(1L)
                 .build();
     }
 
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionBody
-            webhookPublicMonitoringAlertWebhookAttributionDiscussionBody() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionBodyBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .discussionBodyUrl("https://github.com/community/community/discussions/39082#discussion-4566270")
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://api.github.com/html_url")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionComment
-            webhookPublicMonitoringAlertWebhookAttributionDiscussionComment() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionCommentBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .discussionCommentUrl(
-                        "https://github.com/community/community/discussions/39082#discussioncomment-4158232")
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://api.github.com/html_url")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionTitle
-            webhookPublicMonitoringAlertWebhookAttributionDiscussionTitle() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionDiscussionTitleBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .discussionTitleUrl("https://github.com/community/community/discussions/39082")
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://api.github.com/html_url")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueBody
-            webhookPublicMonitoringAlertWebhookAttributionIssueBody() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueBodyBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/issues/1")
+    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrl
+            webhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrl() {
+        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrlBuilder.builder()
                 .issueBodyUrl("https://api.github.com/repos/octocat/Hello-World/issues/1347")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueComment
-            webhookPublicMonitoringAlertWebhookAttributionIssueComment() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueCommentBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/issues/1#issuecomment-1081119451")
-                .issueCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueTitle
-            webhookPublicMonitoringAlertWebhookAttributionIssueTitle() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueTitleBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
                 .htmlUrl("https://github.com/octocat/Hello-World/issues/1")
+                .build();
+    }
+
+    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrl
+            webhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrl() {
+        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrlBuilder.builder()
+                .issueCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451")
+                .htmlUrl("https://github.com/octocat/Hello-World/issues/1#issuecomment-1081119451")
+                .build();
+    }
+
+    static GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrl
+            webhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrl() {
+        return GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrlBuilder.builder()
                 .issueTitleUrl("https://api.github.com/repos/octocat/Hello-World/issues/1347")
-                .path("path")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestBody
-            webhookPublicMonitoringAlertWebhookAttributionPullRequestBody() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestBodyBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846")
-                .path("path")
-                .pullRequestBodyUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestComment
-            webhookPublicMonitoringAlertWebhookAttributionPullRequestComment() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestCommentBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#issuecomment-1081119451")
-                .path("path")
-                .pullRequestCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestReview
-            webhookPublicMonitoringAlertWebhookAttributionPullRequestReview() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestReviewBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#pullrequestreview-80")
-                .path("path")
-                .pullRequestReviewUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestReviewComment
-            webhookPublicMonitoringAlertWebhookAttributionPullRequestReviewComment() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestReviewCommentBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#discussion_r12")
-                .path("path")
-                .pullRequestReviewCommentUrl("https://api.github.com/repos/octocat/Hello-World/pulls/comments/12")
-                .startColumn(1L)
-                .startLine(1L)
-                .build();
-    }
-
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestTitle
-            webhookPublicMonitoringAlertWebhookAttributionPullRequestTitle() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionPullRequestTitleBuilder.builder()
-                .blobSha("blob_sha")
-                .commitSha("commit_sha")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846")
-                .path("path")
-                .pullRequestTitleUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846")
-                .startColumn(1L)
-                .startLine(1L)
+                .htmlUrl("https://github.com/octocat/Hello-World/issues/1")
                 .build();
     }
 
     static GitHubWebhookPublicMonitoringAlertWebhookAttributionSecretAuthor
             webhookPublicMonitoringAlertWebhookAttributionSecretAuthor() {
         return GitHubWebhookPublicMonitoringAlertWebhookAttributionSecretAuthorBuilder.builder()
-                .avatarUrl("https://github.com/images/error/octocat_happy.gif")
+                .name("name")
                 .email("email")
-                .eventsUrl("https://api.github.com/users/octocat/events{/privacy}")
+                .login("login")
+                .id(3_000_000_000L)
+                .nodeId("MDQ6VXNlcjE=")
+                .avatarUrl("avatar_url")
+                .gravatarId("41d064eb2195891e12d0413f63227ea7")
+                .url("https://api.github.com/users/octocat")
+                .htmlUrl("html_url")
                 .followersUrl("https://api.github.com/users/octocat/followers")
                 .followingUrl("https://api.github.com/users/octocat/following{/other_user}")
                 .gistsUrl("https://api.github.com/users/octocat/gists{/gist_id}")
-                .gravatarId("41d064eb2195891e12d0413f63227ea7")
-                .htmlUrl("https://github.com/octocat")
-                .id(1L)
-                .login("octocat")
-                .name("name")
-                .nodeId("MDQ6VXNlcjE=")
-                .organizationsUrl("https://api.github.com/users/octocat/orgs")
-                .receivedEventsUrl("https://api.github.com/users/octocat/received_events")
-                .reposUrl("https://api.github.com/users/octocat/repos")
-                .siteAdmin(true)
-                .starredAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .starredUrl("https://api.github.com/users/octocat/starred{/owner}{/repo}")
                 .subscriptionsUrl("https://api.github.com/users/octocat/subscriptions")
+                .organizationsUrl("https://api.github.com/users/octocat/orgs")
+                .reposUrl("https://api.github.com/users/octocat/repos")
+                .eventsUrl("https://api.github.com/users/octocat/events{/privacy}")
+                .receivedEventsUrl("https://api.github.com/users/octocat/received_events")
                 .type("User")
-                .url("https://api.github.com/users/octocat")
+                .siteAdmin(true)
+                .starredAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .userViewType("public")
                 .build();
     }
 
-    static GitHubWebhookPublicMonitoringAlertWebhookAttributionWikiCommit
-            webhookPublicMonitoringAlertWebhookAttributionWikiCommit() {
-        return GitHubWebhookPublicMonitoringAlertWebhookAttributionWikiCommitBuilder.builder()
+    static GitHubWebhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrl
+            webhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrl() {
+        return GitHubWebhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrlBuilder.builder()
+                .path("/example/Home.md")
+                .startLine(1)
+                .endLine(1)
+                .startColumn(1)
+                .endColumn(1)
                 .blobSha("af5626b4a114abcb82d63db7c8082c3c4756e51b")
+                .pageUrl("https://github.com/octocat/Hello-World/wiki/Home/302c0b7e200761c9dd9b57e57db540ee0b4293a5")
                 .commitSha("302c0b7e200761c9dd9b57e57db540ee0b4293a5")
                 .commitUrl(
                         "https://github.com/octocat/Hello-World/wiki/_compare/302c0b7e200761c9dd9b57e57db540ee0b4293a5")
-                .contentId(1L)
-                .contentNumber(1L)
-                .endColumn(1L)
-                .endLine(1L)
-                .htmlUrl("https://api.github.com/html_url")
-                .pageUrl("https://github.com/octocat/Hello-World/wiki/Home/302c0b7e200761c9dd9b57e57db540ee0b4293a5")
-                .path("/example/Home.md")
-                .startColumn(1L)
-                .startLine(1L)
                 .build();
     }
 
     static GitHubWebhookPublicMonitoringAlertWebhookRepository webhookPublicMonitoringAlertWebhookRepository() {
         return GitHubWebhookPublicMonitoringAlertWebhookRepositoryBuilder.builder()
+                .id(3_000_000_000L)
+                .nodeId("MDEwOlJlcG9zaXRvcnkxMjk2MjY5")
+                .name("name")
+                .fullName("full_name")
+                .owner(CommonCatalogFixtures.webhookSimpleUser())
+                .privateValue(true)
+                .htmlUrl("html_url")
+                .description("This your first repo!")
+                .fork(true)
+                .url("https://api.github.com/repos/octocat/Hello-World")
                 .archiveUrl("https://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}")
                 .assigneesUrl("https://api.github.com/repos/octocat/Hello-World/assignees{/user}")
                 .blobsUrl("https://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}")
@@ -372,18 +208,12 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
                 .contentsUrl("https://api.github.com/repos/octocat/Hello-World/contents/{+path}")
                 .contributorsUrl("https://api.github.com/repos/octocat/Hello-World/contributors")
                 .deploymentsUrl("https://api.github.com/repos/octocat/Hello-World/deployments")
-                .description("This your first repo!")
                 .downloadsUrl("https://api.github.com/repos/octocat/Hello-World/downloads")
                 .eventsUrl("https://api.github.com/repos/octocat/Hello-World/events")
-                .fork(true)
                 .forksUrl("https://api.github.com/repos/octocat/Hello-World/forks")
-                .fullName("octocat/Hello-World")
                 .gitCommitsUrl("https://api.github.com/repos/octocat/Hello-World/git/commits{/sha}")
                 .gitRefsUrl("https://api.github.com/repos/octocat/Hello-World/git/refs{/sha}")
                 .gitTagsUrl("https://api.github.com/repos/octocat/Hello-World/git/tags{/sha}")
-                .hooksUrl("https://api.github.com/repos/octocat/Hello-World/hooks")
-                .htmlUrl("https://github.com/octocat/Hello-World")
-                .id(1_296_269L)
                 .issueCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments{/number}")
                 .issueEventsUrl("https://api.github.com/repos/octocat/Hello-World/issues/events{/number}")
                 .issuesUrl("https://api.github.com/repos/octocat/Hello-World/issues{/number}")
@@ -392,12 +222,8 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
                 .languagesUrl("https://api.github.com/repos/octocat/Hello-World/languages")
                 .mergesUrl("https://api.github.com/repos/octocat/Hello-World/merges")
                 .milestonesUrl("https://api.github.com/repos/octocat/Hello-World/milestones{/number}")
-                .name("Hello-World")
-                .nodeId("MDEwOlJlcG9zaXRvcnkxMjk2MjY5")
                 .notificationsUrl(
                         "https://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}")
-                .owner(webhookSimpleUser())
-                .privateValue(true)
                 .pullsUrl("https://api.github.com/repos/octocat/Hello-World/pulls{/number}")
                 .releasesUrl("https://api.github.com/repos/octocat/Hello-World/releases{/id}")
                 .stargazersUrl("https://api.github.com/repos/octocat/Hello-World/stargazers")
@@ -407,7 +233,7 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
                 .tagsUrl("https://api.github.com/repos/octocat/Hello-World/tags")
                 .teamsUrl("https://api.github.com/repos/octocat/Hello-World/teams")
                 .treesUrl("https://api.github.com/repos/octocat/Hello-World/git/trees{/sha}")
-                .url("https://api.github.com/repos/octocat/Hello-World")
+                .hooksUrl("https://api.github.com/repos/octocat/Hello-World/hooks")
                 .build();
     }
 
@@ -415,10 +241,10 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
             webhookSecretScanningPublicMonitoringAlertCreatedEvent() {
         return GitHubWebhookSecretScanningPublicMonitoringAlertCreatedEventBuilder.builder()
                 .alert(webhookPublicMonitoringAlertWebhook())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
                 .build();
     }
 
@@ -426,11 +252,11 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
             webhookSecretScanningPublicMonitoringAlertDismissedEvent() {
         return GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEventBuilder.builder()
                 .alert(webhookPublicMonitoringAlertWebhook())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -438,11 +264,11 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
             webhookSecretScanningPublicMonitoringAlertReopenedEvent() {
         return GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEventBuilder.builder()
                 .alert(webhookPublicMonitoringAlertWebhook())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
@@ -450,10 +276,72 @@ final class SecretScanningPublicMonitoringAlertCatalogFixtures {
             webhookSecretScanningPublicMonitoringAlertValidatedEvent() {
         return GitHubWebhookSecretScanningPublicMonitoringAlertValidatedEventBuilder.builder()
                 .alert(webhookPublicMonitoringAlertWebhook())
-                .enterprise(webhookEnterprise())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
+                .enterprise(CommonCatalogFixtures.webhookEnterprise())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionDiscussionBodyDiscussionBodyUrl
+            webhookWebhookAttributionDiscussionBodyDiscussionBodyUrl() {
+        return GitHubWebhookWebhookAttributionDiscussionBodyDiscussionBodyUrlBuilder.builder()
+                .discussionBodyUrl("https://github.com/community/community/discussions/39082#discussion-4566270")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionDiscussionCommentDiscussionCommentUrl
+            webhookWebhookAttributionDiscussionCommentDiscussionCommentUrl() {
+        return GitHubWebhookWebhookAttributionDiscussionCommentDiscussionCommentUrlBuilder.builder()
+                .discussionCommentUrl(
+                        "https://github.com/community/community/discussions/39082#discussioncomment-4158232")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionDiscussionTitleDiscussionTitleUrl
+            webhookWebhookAttributionDiscussionTitleDiscussionTitleUrl() {
+        return GitHubWebhookWebhookAttributionDiscussionTitleDiscussionTitleUrlBuilder.builder()
+                .discussionTitleUrl("https://github.com/community/community/discussions/39082")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionPullRequestBodyPullRequestBodyUrl
+            webhookWebhookAttributionPullRequestBodyPullRequestBodyUrl() {
+        return GitHubWebhookWebhookAttributionPullRequestBodyPullRequestBodyUrlBuilder.builder()
+                .pullRequestBodyUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846")
+                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionPullRequestCommentPullRequestCommentUrl
+            webhookWebhookAttributionPullRequestCommentPullRequestCommentUrl() {
+        return GitHubWebhookWebhookAttributionPullRequestCommentPullRequestCommentUrlBuilder.builder()
+                .pullRequestCommentUrl("https://api.github.com/repos/octocat/Hello-World/issues/comments/1081119451")
+                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#issuecomment-1081119451")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrl
+            webhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrl() {
+        return GitHubWebhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrlBuilder.builder()
+                .pullRequestReviewCommentUrl("https://api.github.com/repos/octocat/Hello-World/pulls/comments/12")
+                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#discussion_r12")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionPullRequestReviewPullRequestReviewUrl
+            webhookWebhookAttributionPullRequestReviewPullRequestReviewUrl() {
+        return GitHubWebhookWebhookAttributionPullRequestReviewPullRequestReviewUrlBuilder.builder()
+                .pullRequestReviewUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846/reviews/80")
+                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#pullrequestreview-80")
+                .build();
+    }
+
+    static GitHubWebhookWebhookAttributionPullRequestTitlePullRequestTitleUrl
+            webhookWebhookAttributionPullRequestTitlePullRequestTitleUrl() {
+        return GitHubWebhookWebhookAttributionPullRequestTitlePullRequestTitleUrlBuilder.builder()
+                .pullRequestTitleUrl("https://api.github.com/repos/octocat/Hello-World/pulls/2846")
+                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846")
                 .build();
     }
 }

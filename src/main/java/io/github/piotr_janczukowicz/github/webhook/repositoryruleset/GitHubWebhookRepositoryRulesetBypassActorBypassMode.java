@@ -1,59 +1,40 @@
 package io.github.piotr_janczukowicz.github.webhook.repositoryruleset;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * When the specified actor can bypass the ruleset. {@code pull_request} means that an actor can only bypass rules on
- * pull requests. {@code pull_request} is not applicable for the {@code DeployKey} actor type. Also,
- * {@code pull_request} is only applicable to branch rulesets. When {@code bypass_mode} is {@code exempt}, rules will
- * not be run for that actor and a bypass audit entry will not be created.
- */
-@CatalogSchema(
-        "webhooks/repository-ruleset-created/requestBody/properties/repository_ruleset/properties/bypass_actors/items/properties/bypass_mode")
 public enum GitHubWebhookRepositoryRulesetBypassActorBypassMode {
     ALWAYS("always"),
     PULL_REQUEST("pull_request"),
     EXEMPT("exempt"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookRepositoryRulesetBypassActorBypassMode> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookRepositoryRulesetBypassActorBypassMode> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookRepositoryRulesetBypassActorBypassMode.class,
-                    GitHubWebhookRepositoryRulesetBypassActorBypassMode::wireValue);
+                    GitHubWebhookRepositoryRulesetBypassActorBypassMode::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookRepositoryRulesetBypassActorBypassMode(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookRepositoryRulesetBypassActorBypassMode(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The repository ruleset bypass actor bypass mode from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookRepositoryRulesetBypassActorBypassMode fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookRepositoryRulesetBypassActorBypassMode of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

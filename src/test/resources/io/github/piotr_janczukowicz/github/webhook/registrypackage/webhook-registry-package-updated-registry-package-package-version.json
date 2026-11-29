@@ -7,7 +7,7 @@
     "gists_url": "gists_url",
     "gravatar_id": "gravatar_id",
     "html_url": "html_url",
-    "id": 1,
+    "id": 3000000000,
     "login": "login",
     "node_id": "node_id",
     "organizations_url": "organizations_url",
@@ -27,18 +27,18 @@
   "docker_metadata": [
     {
       "tags": [
-        "tags"
+        "tag"
       ]
     }
   ],
   "draft": true,
   "html_url": "html_url",
-  "id": 1,
+  "id": 3000000000,
   "installation_command": "installation_command",
   "manifest": "manifest",
   "metadata": [
     {
-      "key": {}
+      "key": "value"
     }
   ],
   "name": "name",
@@ -47,12 +47,12 @@
       "content_type": "content_type",
       "created_at": "2026-01-01T00:00:00Z",
       "download_url": "download_url",
-      "id": 1,
+      "id": 3000000000,
       "md5": "md5",
       "name": "name",
       "sha1": "sha1",
       "sha256": "sha256",
-      "size": 1,
+      "size": 3000000000,
       "state": "state",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -68,7 +68,7 @@
       "gists_url": "gists_url",
       "gravatar_id": "gravatar_id",
       "html_url": "html_url",
-      "id": 1,
+      "id": 3000000000,
       "login": "login",
       "node_id": "node_id",
       "organizations_url": "organizations_url",
@@ -84,7 +84,7 @@
     "created_at": "2026-01-01T00:00:00Z",
     "draft": true,
     "html_url": "html_url",
-    "id": 1,
+    "id": 3000000000,
     "name": "name",
     "prerelease": true,
     "published_at": "2026-01-01T00:00:00Z",
@@ -94,24 +94,24 @@
   },
   "rubygems_metadata": [
     {
-      "commit_oid": "commit_oid",
-      "dependencies": [
-        {
-          "key": "dependencies"
-        }
-      ],
-      "description": "description",
-      "homepage": "homepage",
-      "metadata": {
-        "key": "metadata"
-      },
       "name": "name",
-      "platform": "platform",
+      "description": "description",
       "readme": "readme",
-      "repo": "repo",
+      "homepage": "homepage",
       "version_info": {
         "version": "version"
-      }
+      },
+      "platform": "platform",
+      "metadata": {
+        "key": "value"
+      },
+      "repo": "repo",
+      "dependencies": [
+        {
+          "key": "value"
+        }
+      ],
+      "commit_oid": "commit_oid"
     }
   ],
   "summary": "summary",

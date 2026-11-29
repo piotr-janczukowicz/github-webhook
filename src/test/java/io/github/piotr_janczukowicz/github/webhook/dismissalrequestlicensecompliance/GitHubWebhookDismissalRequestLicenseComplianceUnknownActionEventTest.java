@@ -20,7 +20,7 @@ class GitHubWebhookDismissalRequestLicenseComplianceUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown = catchThrowable(
                 () -> new GitHubWebhookDismissalRequestLicenseComplianceUnknownActionEvent("future", null));
 

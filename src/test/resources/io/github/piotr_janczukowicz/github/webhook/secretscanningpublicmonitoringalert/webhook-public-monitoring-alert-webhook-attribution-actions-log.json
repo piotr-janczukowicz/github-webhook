@@ -1,12 +1,12 @@
 {
+  "path": "path",
+  "start_line": 1,
+  "end_line": 1,
+  "start_column": 1,
+  "end_column": 1,
   "blob_sha": "blob_sha",
   "commit_sha": "commit_sha",
-  "content_id": 1,
+  "html_url": "html_url",
   "content_number": 1,
-  "end_column": 1,
-  "end_line": 1,
-  "html_url": "https://api.github.com/html_url",
-  "path": "path",
-  "start_column": 1,
-  "start_line": 1
+  "content_id": 3000000000
 }

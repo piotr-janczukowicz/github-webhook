@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestStackBaseTest {
 
     @Test
-    void constructor_shouldThrow_whenRefNull() {
+    void constructor_shouldRefuseNull_whenRefIsNull() {
         final GitHubWebhookPullRequestStackBaseBuilder builder = GitHubWebhookPullRequestStackBaseBuilder.builder(
                         CommonCatalogFixtures.webhookPullRequestStackBase())
                 .ref(null);
@@ -21,7 +21,7 @@ class GitHubWebhookPullRequestStackBaseTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenShaNull() {
+    void constructor_shouldRefuseNull_whenShaIsNull() {
         final GitHubWebhookPullRequestStackBaseBuilder builder = GitHubWebhookPullRequestStackBaseBuilder.builder(
                         CommonCatalogFixtures.webhookPullRequestStackBase())
                 .sha(null);

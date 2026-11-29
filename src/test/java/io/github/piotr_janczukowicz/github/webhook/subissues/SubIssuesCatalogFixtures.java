@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.subissues;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssue;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class SubIssuesCatalogFixtures {
 
@@ -15,57 +10,57 @@ final class SubIssuesCatalogFixtures {
 
     static GitHubWebhookSubIssuesParentIssueAddedEvent webhookSubIssuesParentIssueAddedEvent() {
         return GitHubWebhookSubIssuesParentIssueAddedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .parentIssue(webhookIssue())
-                .parentIssueId(1L)
-                .parentIssueRepo(webhookRepository())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
-                .subIssue(webhookIssue())
-                .subIssueId(1L)
+                .parentIssueId(3_000_000_000L)
+                .parentIssue(CommonCatalogFixtures.webhookIssue())
+                .parentIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .subIssueId(3_000_000_000L)
+                .subIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSubIssuesParentIssueRemovedEvent webhookSubIssuesParentIssueRemovedEvent() {
         return GitHubWebhookSubIssuesParentIssueRemovedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .parentIssue(webhookIssue())
-                .parentIssueId(1L)
-                .parentIssueRepo(webhookRepository())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
-                .subIssue(webhookIssue())
-                .subIssueId(1L)
+                .parentIssueId(3_000_000_000L)
+                .parentIssue(CommonCatalogFixtures.webhookIssue())
+                .parentIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .subIssueId(3_000_000_000L)
+                .subIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSubIssuesSubIssueAddedEvent webhookSubIssuesSubIssueAddedEvent() {
         return GitHubWebhookSubIssuesSubIssueAddedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .parentIssue(webhookIssue())
-                .parentIssueId(1L)
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
-                .subIssue(webhookIssue())
-                .subIssueId(1L)
-                .subIssueRepo(webhookRepository())
+                .subIssueId(3_000_000_000L)
+                .subIssue(CommonCatalogFixtures.webhookIssue())
+                .subIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .parentIssueId(3_000_000_000L)
+                .parentIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookSubIssuesSubIssueRemovedEvent webhookSubIssuesSubIssueRemovedEvent() {
         return GitHubWebhookSubIssuesSubIssueRemovedEventBuilder.builder()
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .parentIssue(webhookIssue())
-                .parentIssueId(1L)
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
-                .subIssue(webhookIssue())
-                .subIssueId(1L)
-                .subIssueRepo(webhookRepository())
+                .subIssueId(3_000_000_000L)
+                .subIssue(CommonCatalogFixtures.webhookIssue())
+                .subIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .parentIssueId(3_000_000_000L)
+                .parentIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

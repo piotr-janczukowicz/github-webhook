@@ -1,9 +1,9 @@
 {
   "ref": "ref",
+  "sha": "sha",
   "repo": {
-    "id": 1,
-    "name": "name",
-    "url": "https://api.github.com/url"
-  },
-  "sha": "sha"
+    "id": 3000000000,
+    "url": "url",
+    "name": "name"
+  }
 }

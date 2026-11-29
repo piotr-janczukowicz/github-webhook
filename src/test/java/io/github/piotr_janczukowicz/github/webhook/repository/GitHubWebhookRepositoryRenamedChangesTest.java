@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookRepositoryRenamedChangesTest {
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookRepositoryRenamedChangesBuilder builder =
                 GitHubWebhookRepositoryRenamedChangesBuilder.builder(
                                 RepositoryCatalogFixtures.webhookRepositoryRenamedChanges())

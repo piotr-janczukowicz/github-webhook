@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestReviewCommentCreatedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenCommentNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedEventBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedEventBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedEvent())
-                        .comment(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("comment");
+    private static GitHubWebhookPullRequestReviewCommentCreatedEventBuilder valid() {
+        return GitHubWebhookPullRequestReviewCommentCreatedEventBuilder.builder(
+                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenPullRequestNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedEventBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedEventBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedEvent())
-                        .pullRequest(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequest");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("comment", valid().comment(null)),
+                Arguments.of("pullRequest", valid().pullRequest(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedEventBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedEventBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedEvent())
-                        .repository(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestReviewCommentCreatedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookPullRequestReviewCommentCreatedEventBuilder builder =
-                GitHubWebhookPullRequestReviewCommentCreatedEventBuilder.builder(
-                                PullRequestReviewCommentCatalogFixtures.webhookPullRequestReviewCommentCreatedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

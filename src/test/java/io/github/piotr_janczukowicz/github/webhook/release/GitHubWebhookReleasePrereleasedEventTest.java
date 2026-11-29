@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookReleasePrereleasedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenReleaseNull() {
+    void constructor_shouldRefuseNull_whenReleaseIsNull() {
         final GitHubWebhookReleasePrereleasedEventBuilder builder = GitHubWebhookReleasePrereleasedEventBuilder.builder(
                         ReleaseCatalogFixtures.webhookReleasePrereleasedEvent())
                 .release(null);
@@ -21,7 +21,7 @@ class GitHubWebhookReleasePrereleasedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
         final GitHubWebhookReleasePrereleasedEventBuilder builder = GitHubWebhookReleasePrereleasedEventBuilder.builder(
                         ReleaseCatalogFixtures.webhookReleasePrereleasedEvent())
                 .repository(null);

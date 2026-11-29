@@ -4,189 +4,48 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookBranchProtectionRuleTest {
 
-    @Test
-    void constructor_shouldThrow_whenAllowDeletionsEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .allowDeletionsEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("allowDeletionsEnforcementLevel");
+    private static GitHubWebhookBranchProtectionRuleBuilder valid() {
+        return GitHubWebhookBranchProtectionRuleBuilder.builder(
+                BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule());
     }
 
-    @Test
-    void constructor_shouldThrow_whenAllowForcePushesEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .allowForcePushesEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("allowForcePushesEnforcementLevel");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("allowDeletionsEnforcementLevel", valid().allowDeletionsEnforcementLevel(null)),
+                Arguments.of("allowForcePushesEnforcementLevel", valid().allowForcePushesEnforcementLevel(null)),
+                Arguments.of("authorizedActorNames", valid().authorizedActorNames(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of(
+                        "linearHistoryRequirementEnforcementLevel",
+                        valid().linearHistoryRequirementEnforcementLevel(null)),
+                Arguments.of("lockBranchEnforcementLevel", valid().lockBranchEnforcementLevel(null)),
+                Arguments.of("mergeQueueEnforcementLevel", valid().mergeQueueEnforcementLevel(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("pullRequestReviewsEnforcementLevel", valid().pullRequestReviewsEnforcementLevel(null)),
+                Arguments.of("requiredConversationResolutionLevel", valid().requiredConversationResolutionLevel(null)),
+                Arguments.of("requiredDeploymentsEnforcementLevel", valid().requiredDeploymentsEnforcementLevel(null)),
+                Arguments.of("requiredStatusChecks", valid().requiredStatusChecks(null)),
+                Arguments.of(
+                        "requiredStatusChecksEnforcementLevel", valid().requiredStatusChecksEnforcementLevel(null)),
+                Arguments.of(
+                        "signatureRequirementEnforcementLevel", valid().signatureRequirementEnforcementLevel(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenAuthorizedActorNamesNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .authorizedActorNames(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookBranchProtectionRuleBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("authorizedActorNames");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLinearHistoryRequirementEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .linearHistoryRequirementEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("linearHistoryRequirementEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenLockBranchEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .lockBranchEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("lockBranchEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenMergeQueueEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .mergeQueueEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("mergeQueueEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPullRequestReviewsEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .pullRequestReviewsEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("pullRequestReviewsEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRequiredConversationResolutionLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .requiredConversationResolutionLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("requiredConversationResolutionLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRequiredDeploymentsEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .requiredDeploymentsEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("requiredDeploymentsEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRequiredStatusChecksNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .requiredStatusChecks(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("requiredStatusChecks");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRequiredStatusChecksEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .requiredStatusChecksEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("requiredStatusChecksEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSignatureRequirementEnforcementLevelNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .signatureRequirementEnforcementLevel(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown)
-                .isInstanceOf(NullPointerException.class)
-                .hasMessageContaining("signatureRequirementEnforcementLevel");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookBranchProtectionRuleBuilder builder = GitHubWebhookBranchProtectionRuleBuilder.builder(
-                        BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

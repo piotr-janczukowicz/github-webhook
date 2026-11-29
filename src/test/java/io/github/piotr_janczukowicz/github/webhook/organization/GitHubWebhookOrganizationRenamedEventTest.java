@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookOrganizationRenamedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
+    void constructor_shouldRefuseNull_whenOrganizationIsNull() {
         final GitHubWebhookOrganizationRenamedEventBuilder builder =
                 GitHubWebhookOrganizationRenamedEventBuilder.builder(
                                 OrganizationCatalogFixtures.webhookOrganizationRenamedEvent())
@@ -22,7 +22,7 @@ class GitHubWebhookOrganizationRenamedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookOrganizationRenamedEventBuilder builder =
                 GitHubWebhookOrganizationRenamedEventBuilder.builder(
                                 OrganizationCatalogFixtures.webhookOrganizationRenamedEvent())

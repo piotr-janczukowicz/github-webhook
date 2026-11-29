@@ -15,263 +15,142 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositor
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositorySquashMergeCommitMessage;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositorySquashMergeCommitTitle;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Full Repository
- *
- * @param allowAutoMerge allow_auto_merge
- * @param allowForking allow_forking
- * @param allowMergeCommit allow_merge_commit
- * @param allowRebaseMerge allow_rebase_merge
- * @param allowSquashMerge allow_squash_merge
- * @param allowUpdateBranch allow_update_branch
- * @param anonymousAccessEnabled Whether anonymous git access is allowed.
- * @param archiveUrl archive_url
- * @param archived archived
- * @param assigneesUrl assignees_url
- * @param blobsUrl blobs_url
- * @param branchesUrl branches_url
- * @param cloneUrl clone_url
- * @param codeOfConduct Code of Conduct Simple
- * @param collaboratorsUrl collaborators_url
- * @param commentsUrl comments_url
- * @param commitsUrl commits_url
- * @param compareUrl compare_url
- * @param contentsUrl contents_url
- * @param contributorsUrl contributors_url
- * @param createdAt created_at
- * @param customProperties The custom properties that were defined for the repository. The keys are the custom property
- *     names, and the values are the corresponding custom property values.
- * @param defaultBranch default_branch
- * @param deleteBranchOnMerge delete_branch_on_merge
- * @param deploymentsUrl deployments_url
- * @param description description
- * @param disabled Returns whether or not this repository disabled.
- * @param downloadsUrl downloads_url
- * @param eventsUrl events_url
- * @param fork fork
- * @param forks forks
- * @param forksCount forks_count
- * @param forksUrl forks_url
- * @param fullName full_name
- * @param gitCommitsUrl git_commits_url
- * @param gitRefsUrl git_refs_url
- * @param gitTagsUrl git_tags_url
- * @param gitUrl git_url
- * @param hasDiscussions has_discussions
- * @param hasIssues has_issues
- * @param hasPages has_pages
- * @param hasProjects has_projects
- * @param hasPullRequests has_pull_requests
- * @param hasWiki has_wiki
- * @param homepage homepage
- * @param hooksUrl hooks_url
- * @param htmlUrl html_url
- * @param id id
- * @param isTemplate is_template
- * @param issueCommentUrl issue_comment_url
- * @param issueEventsUrl issue_events_url
- * @param issuesUrl issues_url
- * @param keysUrl keys_url
- * @param labelsUrl labels_url
- * @param language language
- * @param languagesUrl languages_url
- * @param license license
- * @param masterBranch master_branch
- * @param mergeCommitMessage The default value for a merge commit message. - {@code PR_TITLE} - default to the pull
- *     request's title. - {@code PR_BODY} - default to the pull request's body. - {@code BLANK} - default to a blank
- *     commit message.
- * @param mergeCommitTitle The default value for a merge commit title. - {@code PR_TITLE} - default to the pull
- *     request's title. - {@code MERGE_MESSAGE} - default to the classic title for a merge message (e.g., Merge pull
- *     request #123 from branch-name).
- * @param mergesUrl merges_url
- * @param milestonesUrl milestones_url
- * @param mirrorUrl mirror_url
- * @param name name
- * @param networkCount network_count
- * @param nodeId node_id
- * @param notificationsUrl notifications_url
- * @param openIssues open_issues
- * @param openIssuesCount open_issues_count
- * @param organization organization
- * @param owner A GitHub user.
- * @param parent A repository on GitHub.
- * @param permissions permissions
- * @param privateValue private
- * @param pullRequestCreationPolicy The policy controlling who can create pull requests: all or collaborators_only.
- * @param pullsUrl pulls_url
- * @param pushedAt pushed_at
- * @param releasesUrl releases_url
- * @param securityAndAnalysis security_and_analysis
- * @param size The size of the repository, in kilobytes. Size is calculated hourly. When a repository is initially
- *     created, the size is 0.
- * @param source A repository on GitHub.
- * @param squashMergeCommitMessage The default value for a squash merge commit message: - {@code PR_BODY} - default to
- *     the pull request's body. - {@code COMMIT_MESSAGES} - default to the branch's commit messages. - {@code BLANK} -
- *     default to a blank commit message.
- * @param squashMergeCommitTitle The default value for a squash merge commit title: - {@code PR_TITLE} - default to the
- *     pull request's title. - {@code COMMIT_OR_PR_TITLE} - default to the commit's title (if only one commit) or the
- *     pull request's title (when more than one commit).
- * @param sshUrl ssh_url
- * @param stargazersCount stargazers_count
- * @param stargazersUrl stargazers_url
- * @param statusesUrl statuses_url
- * @param subscribersCount subscribers_count
- * @param subscribersUrl subscribers_url
- * @param subscriptionUrl subscription_url
- * @param svnUrl svn_url
- * @param tagsUrl tags_url
- * @param teamsUrl teams_url
- * @param tempCloneToken When present and non-empty, a temporary credential for read-only Git access to this repository.
- *     It expires five minutes after generation and cannot be used to push changes. Treat this value as sensitive and
- *     avoid recording it in logs.
- * @param templateRepository template_repository
- * @param topics topics
- * @param treesUrl trees_url
- * @param updatedAt updated_at
- * @param url url
- * @param visibility The repository visibility: public, private, or internal.
- * @param watchers watchers
- * @param watchersCount watchers_count
- * @param webCommitSignoffRequired web_commit_signoff_required
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/security-and-analysis/requestBody/properties/repository")
 public record GitHubWebhookFullRepository(
-        @Nullable Boolean allowAutoMerge,
-        @Nullable Boolean allowForking,
-        @Nullable Boolean allowMergeCommit,
-        @Nullable Boolean allowRebaseMerge,
-        @Nullable Boolean allowSquashMerge,
-        @Nullable Boolean allowUpdateBranch,
-        @Nullable Boolean anonymousAccessEnabled,
+        long id,
+        String nodeId,
+        String name,
+        String fullName,
+        GitHubWebhookSimpleUser owner,
+        @JsonProperty("private") boolean privateValue,
+        String htmlUrl,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
+        boolean fork,
+        String url,
         String archiveUrl,
-        boolean archived,
         String assigneesUrl,
         String blobsUrl,
         String branchesUrl,
-        String cloneUrl,
-        @Nullable GitHubWebhookCodeOfConductSimple codeOfConduct,
         String collaboratorsUrl,
         String commentsUrl,
         String commitsUrl,
         String compareUrl,
         String contentsUrl,
         String contributorsUrl,
-        Instant createdAt,
-        @Nullable Map<String, Object> customProperties,
-        String defaultBranch,
-        @Nullable Boolean deleteBranchOnMerge,
         String deploymentsUrl,
-        @Nullable String description,
-        boolean disabled,
         String downloadsUrl,
         String eventsUrl,
-        boolean fork,
-        long forks,
-        long forksCount,
         String forksUrl,
-        String fullName,
         String gitCommitsUrl,
         String gitRefsUrl,
         String gitTagsUrl,
         String gitUrl,
-        boolean hasDiscussions,
-        boolean hasIssues,
-        boolean hasPages,
-        boolean hasProjects,
-        @Nullable Boolean hasPullRequests,
-        boolean hasWiki,
-        @Nullable String homepage,
-        String hooksUrl,
-        String htmlUrl,
-        long id,
-        @Nullable Boolean isTemplate,
         String issueCommentUrl,
         String issueEventsUrl,
         String issuesUrl,
         String keysUrl,
         String labelsUrl,
-        @Nullable String language,
         String languagesUrl,
-        @Nullable GitHubWebhookLicenseSimple license,
-        @Nullable String masterBranch,
-        @Nullable GitHubWebhookRepositoryMergeCommitMessage mergeCommitMessage,
-        @Nullable GitHubWebhookRepositoryMergeCommitTitle mergeCommitTitle,
         String mergesUrl,
         String milestonesUrl,
-        @Nullable String mirrorUrl,
-        String name,
-        long networkCount,
-        String nodeId,
         String notificationsUrl,
-        long openIssues,
-        long openIssuesCount,
-        @Nullable GitHubWebhookSimpleUser organization,
-        GitHubWebhookSimpleUser owner,
-        @Nullable GitHubWebhookRepository parent,
-        @Nullable GitHubWebhookRepositoryPermissions permissions,
-        @JsonProperty("private") boolean privateValue,
-        @Nullable GitHubWebhookRepositoryPullRequestCreationPolicy pullRequestCreationPolicy,
         String pullsUrl,
-        Instant pushedAt,
         String releasesUrl,
-        @Nullable GitHubWebhookFullRepositorySecurityAndAnalysis securityAndAnalysis,
-        long size,
-        @Nullable GitHubWebhookRepository source,
-        @Nullable GitHubWebhookRepositorySquashMergeCommitMessage squashMergeCommitMessage,
-        @Nullable GitHubWebhookRepositorySquashMergeCommitTitle squashMergeCommitTitle,
         String sshUrl,
-        long stargazersCount,
         String stargazersUrl,
         String statusesUrl,
-        long subscribersCount,
         String subscribersUrl,
         String subscriptionUrl,
-        String svnUrl,
         String tagsUrl,
         String teamsUrl,
-        @Nullable String tempCloneToken,
-        @Nullable GitHubWebhookRepository templateRepository,
-        @Nullable List<String> topics,
         String treesUrl,
-        Instant updatedAt,
-        String url,
+        String cloneUrl,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String mirrorUrl,
+        String hooksUrl,
+        String svnUrl,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String homepage,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String language,
+        int forksCount,
+        int stargazersCount,
+        int watchersCount,
+        long size,
+        String defaultBranch,
+        int openIssuesCount,
+        @Nullable Boolean isTemplate,
+        @Nullable List<String> topics,
+        boolean hasIssues,
+        boolean hasProjects,
+        boolean hasWiki,
+        boolean hasPages,
+        boolean hasDiscussions,
+        @Nullable Boolean hasPullRequests,
+        @Nullable GitHubWebhookRepositoryPullRequestCreationPolicy pullRequestCreationPolicy,
+        boolean archived,
+        boolean disabled,
         @Nullable String visibility,
-        long watchers,
-        long watchersCount,
-        @Nullable Boolean webCommitSignoffRequired) {
+        Instant pushedAt,
+        Instant createdAt,
+        Instant updatedAt,
+        @Nullable GitHubWebhookRepositoryPermissions permissions,
+        @Nullable Boolean allowRebaseMerge,
+        @Nullable GitHubWebhookRepository templateRepository,
+        @Nullable String tempCloneToken,
+        @Nullable Boolean allowSquashMerge,
+        @Nullable Boolean allowAutoMerge,
+        @Nullable Boolean deleteBranchOnMerge,
+        @Nullable Boolean allowMergeCommit,
+        @Nullable Boolean allowUpdateBranch,
+        @Nullable GitHubWebhookRepositorySquashMergeCommitTitle squashMergeCommitTitle,
+        @Nullable GitHubWebhookRepositorySquashMergeCommitMessage squashMergeCommitMessage,
+        @Nullable GitHubWebhookRepositoryMergeCommitTitle mergeCommitTitle,
+        @Nullable GitHubWebhookRepositoryMergeCommitMessage mergeCommitMessage,
+        @Nullable Boolean allowForking,
+        @Nullable Boolean webCommitSignoffRequired,
+        int subscribersCount,
+        int networkCount,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookLicenseSimple license,
+        @Nullable GitHubWebhookSimpleUser organization,
+        @Nullable GitHubWebhookRepository parent,
+        @Nullable GitHubWebhookRepository source,
+        int forks,
+        @Nullable String masterBranch,
+        int openIssues,
+        int watchers,
+        @Nullable Boolean anonymousAccessEnabled,
+        @Nullable GitHubWebhookCodeOfConductSimple codeOfConduct,
+        @Nullable GitHubWebhookFullRepositorySecurityAndAnalysis securityAndAnalysis,
+        @Nullable Map<String, Object> customProperties) {
     public GitHubWebhookFullRepository {
+        requireNonNull(nodeId, "nodeId");
+        requireNonNull(name, "name");
+        requireNonNull(fullName, "fullName");
+        requireNonNull(owner, "owner");
+        requireNonNull(htmlUrl, "htmlUrl");
+        requireNonNull(url, "url");
         requireNonNull(archiveUrl, "archiveUrl");
         requireNonNull(assigneesUrl, "assigneesUrl");
         requireNonNull(blobsUrl, "blobsUrl");
         requireNonNull(branchesUrl, "branchesUrl");
-        requireNonNull(cloneUrl, "cloneUrl");
         requireNonNull(collaboratorsUrl, "collaboratorsUrl");
         requireNonNull(commentsUrl, "commentsUrl");
         requireNonNull(commitsUrl, "commitsUrl");
         requireNonNull(compareUrl, "compareUrl");
         requireNonNull(contentsUrl, "contentsUrl");
         requireNonNull(contributorsUrl, "contributorsUrl");
-        requireNonNull(createdAt, "createdAt");
-        requireNonNull(defaultBranch, "defaultBranch");
         requireNonNull(deploymentsUrl, "deploymentsUrl");
         requireNonNull(downloadsUrl, "downloadsUrl");
         requireNonNull(eventsUrl, "eventsUrl");
         requireNonNull(forksUrl, "forksUrl");
-        requireNonNull(fullName, "fullName");
         requireNonNull(gitCommitsUrl, "gitCommitsUrl");
         requireNonNull(gitRefsUrl, "gitRefsUrl");
         requireNonNull(gitTagsUrl, "gitTagsUrl");
         requireNonNull(gitUrl, "gitUrl");
-        requireNonNull(hooksUrl, "hooksUrl");
-        requireNonNull(htmlUrl, "htmlUrl");
         requireNonNull(issueCommentUrl, "issueCommentUrl");
         requireNonNull(issueEventsUrl, "issueEventsUrl");
         requireNonNull(issuesUrl, "issuesUrl");
@@ -280,23 +159,69 @@ public record GitHubWebhookFullRepository(
         requireNonNull(languagesUrl, "languagesUrl");
         requireNonNull(mergesUrl, "mergesUrl");
         requireNonNull(milestonesUrl, "milestonesUrl");
-        requireNonNull(name, "name");
-        requireNonNull(nodeId, "nodeId");
         requireNonNull(notificationsUrl, "notificationsUrl");
-        requireNonNull(owner, "owner");
         requireNonNull(pullsUrl, "pullsUrl");
-        requireNonNull(pushedAt, "pushedAt");
         requireNonNull(releasesUrl, "releasesUrl");
         requireNonNull(sshUrl, "sshUrl");
         requireNonNull(stargazersUrl, "stargazersUrl");
         requireNonNull(statusesUrl, "statusesUrl");
         requireNonNull(subscribersUrl, "subscribersUrl");
         requireNonNull(subscriptionUrl, "subscriptionUrl");
-        requireNonNull(svnUrl, "svnUrl");
         requireNonNull(tagsUrl, "tagsUrl");
         requireNonNull(teamsUrl, "teamsUrl");
         requireNonNull(treesUrl, "treesUrl");
+        requireNonNull(cloneUrl, "cloneUrl");
+        requireNonNull(hooksUrl, "hooksUrl");
+        requireNonNull(svnUrl, "svnUrl");
+        requireNonNull(defaultBranch, "defaultBranch");
+        requireNonNull(pushedAt, "pushedAt");
+        requireNonNull(createdAt, "createdAt");
         requireNonNull(updatedAt, "updatedAt");
-        requireNonNull(url, "url");
+    }
+
+    /**
+     * Describes this record without its secret.
+     *
+     * @return text with {@code tempCloneToken} redacted
+     */
+    @Override
+    public String toString() {
+        return "GitHubWebhookFullRepository[id=" + id + ", nodeId=" + nodeId + ", name=" + name + ", fullName="
+                + fullName + ", owner=" + owner + ", privateValue=" + privateValue + ", htmlUrl=" + htmlUrl
+                + ", description=" + description + ", fork=" + fork + ", url=" + url + ", archiveUrl=" + archiveUrl
+                + ", assigneesUrl=" + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl=" + branchesUrl
+                + ", collaboratorsUrl=" + collaboratorsUrl + ", commentsUrl=" + commentsUrl + ", commitsUrl="
+                + commitsUrl + ", compareUrl=" + compareUrl + ", contentsUrl=" + contentsUrl + ", contributorsUrl="
+                + contributorsUrl + ", deploymentsUrl=" + deploymentsUrl + ", downloadsUrl=" + downloadsUrl
+                + ", eventsUrl=" + eventsUrl + ", forksUrl=" + forksUrl + ", gitCommitsUrl=" + gitCommitsUrl
+                + ", gitRefsUrl=" + gitRefsUrl + ", gitTagsUrl=" + gitTagsUrl + ", gitUrl=" + gitUrl
+                + ", issueCommentUrl=" + issueCommentUrl + ", issueEventsUrl=" + issueEventsUrl + ", issuesUrl="
+                + issuesUrl + ", keysUrl=" + keysUrl + ", labelsUrl=" + labelsUrl + ", languagesUrl=" + languagesUrl
+                + ", mergesUrl=" + mergesUrl + ", milestonesUrl=" + milestonesUrl + ", notificationsUrl="
+                + notificationsUrl + ", pullsUrl=" + pullsUrl + ", releasesUrl=" + releasesUrl + ", sshUrl=" + sshUrl
+                + ", stargazersUrl=" + stargazersUrl + ", statusesUrl=" + statusesUrl + ", subscribersUrl="
+                + subscribersUrl + ", subscriptionUrl=" + subscriptionUrl + ", tagsUrl=" + tagsUrl + ", teamsUrl="
+                + teamsUrl + ", treesUrl=" + treesUrl + ", cloneUrl=" + cloneUrl + ", mirrorUrl=" + mirrorUrl
+                + ", hooksUrl=" + hooksUrl + ", svnUrl=" + svnUrl + ", homepage=" + homepage + ", language=" + language
+                + ", forksCount=" + forksCount + ", stargazersCount=" + stargazersCount + ", watchersCount="
+                + watchersCount + ", size=" + size + ", defaultBranch=" + defaultBranch + ", openIssuesCount="
+                + openIssuesCount + ", isTemplate=" + isTemplate + ", topics=" + topics + ", hasIssues=" + hasIssues
+                + ", hasProjects=" + hasProjects + ", hasWiki=" + hasWiki + ", hasPages=" + hasPages
+                + ", hasDiscussions=" + hasDiscussions + ", hasPullRequests=" + hasPullRequests
+                + ", pullRequestCreationPolicy=" + pullRequestCreationPolicy + ", archived=" + archived + ", disabled="
+                + disabled + ", visibility=" + visibility + ", pushedAt=" + pushedAt + ", createdAt=" + createdAt
+                + ", updatedAt=" + updatedAt + ", permissions=" + permissions + ", allowRebaseMerge=" + allowRebaseMerge
+                + ", templateRepository=" + templateRepository + ", tempCloneToken=<redacted>, allowSquashMerge="
+                + allowSquashMerge + ", allowAutoMerge=" + allowAutoMerge + ", deleteBranchOnMerge="
+                + deleteBranchOnMerge + ", allowMergeCommit=" + allowMergeCommit + ", allowUpdateBranch="
+                + allowUpdateBranch + ", squashMergeCommitTitle=" + squashMergeCommitTitle
+                + ", squashMergeCommitMessage=" + squashMergeCommitMessage + ", mergeCommitTitle=" + mergeCommitTitle
+                + ", mergeCommitMessage=" + mergeCommitMessage + ", allowForking=" + allowForking
+                + ", webCommitSignoffRequired=" + webCommitSignoffRequired + ", subscribersCount=" + subscribersCount
+                + ", networkCount=" + networkCount + ", license=" + license + ", organization=" + organization
+                + ", parent=" + parent + ", source=" + source + ", forks=" + forks + ", masterBranch=" + masterBranch
+                + ", openIssues=" + openIssues + ", watchers=" + watchers + ", anonymousAccessEnabled="
+                + anonymousAccessEnabled + ", codeOfConduct=" + codeOfConduct + ", securityAndAnalysis="
+                + securityAndAnalysis + ", customProperties=" + customProperties + "]";
     }
 }

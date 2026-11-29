@@ -1,5 +1,5 @@
 {
   "required_deployment_environments": [
-    "required_deployment_environments"
+    "required_deployment_environment"
   ]
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookReactionsTest {
 
     @Test
-    void constructor_shouldThrow_whenUrlNull() {
+    void constructor_shouldRefuseNull_whenUrlIsNull() {
         final GitHubWebhookReactionsBuilder builder = GitHubWebhookReactionsBuilder.builder(
                         CommonCatalogFixtures.webhookReactions())
                 .url(null);

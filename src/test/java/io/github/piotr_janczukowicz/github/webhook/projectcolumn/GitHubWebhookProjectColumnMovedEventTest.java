@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectColumnMovedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectColumnNull() {
+    void constructor_shouldRefuseNull_whenProjectColumnIsNull() {
         final GitHubWebhookProjectColumnMovedEventBuilder builder = GitHubWebhookProjectColumnMovedEventBuilder.builder(
                         ProjectColumnCatalogFixtures.webhookProjectColumnMovedEvent())
                 .projectColumn(null);
@@ -21,7 +21,7 @@ class GitHubWebhookProjectColumnMovedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookProjectColumnMovedEventBuilder builder = GitHubWebhookProjectColumnMovedEventBuilder.builder(
                         ProjectColumnCatalogFixtures.webhookProjectColumnMovedEvent())
                 .sender(null);

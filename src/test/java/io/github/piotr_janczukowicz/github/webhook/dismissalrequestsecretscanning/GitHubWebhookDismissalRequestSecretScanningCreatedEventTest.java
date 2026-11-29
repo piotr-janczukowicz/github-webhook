@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDismissalRequestSecretScanningCreatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenExemptionRequestNull() {
+    void constructor_shouldRefuseNull_whenExemptionRequestIsNull() {
         final GitHubWebhookDismissalRequestSecretScanningCreatedEventBuilder builder =
                 GitHubWebhookDismissalRequestSecretScanningCreatedEventBuilder.builder(
                                 DismissalRequestSecretScanningCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookDismissalRequestSecretScanningCreatedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookDismissalRequestSecretScanningCreatedEventBuilder builder =
                 GitHubWebhookDismissalRequestSecretScanningCreatedEventBuilder.builder(
                                 DismissalRequestSecretScanningCatalogFixtures

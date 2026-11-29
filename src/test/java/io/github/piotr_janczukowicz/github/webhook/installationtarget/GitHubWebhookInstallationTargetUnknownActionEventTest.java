@@ -20,7 +20,7 @@ class GitHubWebhookInstallationTargetUnknownActionEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenPayloadNull() {
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookInstallationTargetUnknownActionEvent("future", null));
 

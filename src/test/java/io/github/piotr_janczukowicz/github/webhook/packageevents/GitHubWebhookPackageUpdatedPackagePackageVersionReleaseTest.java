@@ -4,92 +4,36 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPackageUpdatedPackagePackageVersionReleaseTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder valid() {
+        return GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
+                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease());
     }
 
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("publishedAt", valid().publishedAt(null)),
+                Arguments.of("tagName", valid().tagName(null)),
+                Arguments.of("targetCommitish", valid().targetCommitish(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .name(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPublishedAtNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .publishedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("publishedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTagNameNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .tagName(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("tagName");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTargetCommitishNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .targetCommitish(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("targetCommitish");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder builder =
-                GitHubWebhookPackageUpdatedPackagePackageVersionReleaseBuilder.builder(
-                                PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

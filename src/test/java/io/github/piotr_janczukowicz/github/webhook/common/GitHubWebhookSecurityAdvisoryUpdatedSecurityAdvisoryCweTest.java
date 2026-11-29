@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweTest {
 
     @Test
-    void constructor_shouldThrow_whenCweIdNull() {
+    void constructor_shouldRefuseNull_whenCweIdIsNull() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweBuilder builder =
                 GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweBuilder.builder(
                                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe())
@@ -22,7 +22,7 @@ class GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweBuilder builder =
                 GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweBuilder.builder(
                                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe())

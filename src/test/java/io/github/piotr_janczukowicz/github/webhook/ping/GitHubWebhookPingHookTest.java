@@ -4,74 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPingHookTest {
 
-    @Test
-    void constructor_shouldThrow_whenConfigNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .config(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("config");
+    private static GitHubWebhookPingHookBuilder valid() {
+        return GitHubWebhookPingHookBuilder.builder(PingCatalogFixtures.webhookPingHook());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("config", valid().config(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("events", valid().events(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("type", valid().type(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenEventsNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .events(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPingHookBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("events");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenTypeNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .type(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("type");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookPingHookBuilder builder = GitHubWebhookPingHookBuilder.builder(
-                        PingCatalogFixtures.webhookPingHook())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

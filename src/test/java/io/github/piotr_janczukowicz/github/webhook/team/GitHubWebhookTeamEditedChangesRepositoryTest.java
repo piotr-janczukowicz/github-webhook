@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookTeamEditedChangesRepositoryTest {
 
     @Test
-    void constructor_shouldThrow_whenPermissionsNull() {
+    void constructor_shouldRefuseNull_whenPermissionsIsNull() {
         final GitHubWebhookTeamEditedChangesRepositoryBuilder builder =
                 GitHubWebhookTeamEditedChangesRepositoryBuilder.builder(
                                 TeamCatalogFixtures.webhookTeamEditedChangesRepository())

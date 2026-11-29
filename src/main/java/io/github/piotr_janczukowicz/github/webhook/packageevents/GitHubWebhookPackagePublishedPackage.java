@@ -4,47 +4,29 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
-import io.github.piotr_janczukowicz.openapi.model.SuppressSchemaTypeMismatch;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Information about the package.
- *
- * @param createdAt created_at
- * @param description description
- * @param ecosystem ecosystem
- * @param htmlUrl html_url
- * @param id id
- * @param name name
- * @param namespace namespace
- * @param owner owner
- * @param packageType package_type
- * @param packageVersion package_version
- * @param registry registry
- * @param updatedAt updated_at
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/package-published/requestBody/properties/package")
 public record GitHubWebhookPackagePublishedPackage(
-        @Nullable @SuppressSchemaTypeMismatch("type rule: date-time (created_at)")
-        Instant createdAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant createdAt,
 
-        @Nullable String description,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         String ecosystem,
         String htmlUrl,
         long id,
         String name,
         String namespace,
-        @Nullable GitHubWebhookUser owner,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser owner,
         String packageType,
-        @Nullable GitHubWebhookPackagePublishedPackagePackageVersion packageVersion,
-        @Nullable GitHubWebhookPackageUpdatedPackageRegistry registry,
 
-        @Nullable @SuppressSchemaTypeMismatch("type rule: date-time (updated_at)")
-        Instant updatedAt) {
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookPackagePublishedPackagePackageVersion packageVersion,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookPackageUpdatedPackageRegistry registry,
+
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant updatedAt) {
     public GitHubWebhookPackagePublishedPackage {
         requireNonNull(ecosystem, "ecosystem");
         requireNonNull(htmlUrl, "htmlUrl");

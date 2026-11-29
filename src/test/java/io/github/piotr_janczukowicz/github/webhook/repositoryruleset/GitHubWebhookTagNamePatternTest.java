@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookTagNamePatternTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookTagNamePatternBuilder builder = GitHubWebhookTagNamePatternBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookTagNamePattern())
                 .type(null);

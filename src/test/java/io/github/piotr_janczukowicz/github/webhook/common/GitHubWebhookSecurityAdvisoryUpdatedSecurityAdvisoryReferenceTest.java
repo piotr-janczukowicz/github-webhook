@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReferenceTest {
 
     @Test
-    void constructor_shouldThrow_whenUrlNull() {
+    void constructor_shouldRefuseNull_whenUrlIsNull() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReferenceBuilder builder =
                 GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReferenceBuilder.builder(
                                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference())

@@ -4,33 +4,15 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
-import io.github.piotr_janczukowicz.openapi.model.SuppressSchemaTypeMismatch;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The package updated package package version release payload.
- *
- * @param author author
- * @param createdAt created_at
- * @param draft draft
- * @param htmlUrl html_url
- * @param id id
- * @param name name
- * @param prerelease prerelease
- * @param publishedAt published_at
- * @param tagName tag_name
- * @param targetCommitish target_commitish
- * @param url url
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/package-updated/requestBody/properties/package/properties/package_version/properties/release")
 public record GitHubWebhookPackageUpdatedPackagePackageVersionRelease(
-        @Nullable GitHubWebhookUser author,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser author,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (created_at)")
         Instant createdAt,
 
         boolean draft,
@@ -39,7 +21,6 @@ public record GitHubWebhookPackageUpdatedPackagePackageVersionRelease(
         String name,
         boolean prerelease,
 
-        @SuppressSchemaTypeMismatch("type rule: date-time (published_at)")
         Instant publishedAt,
 
         String tagName,

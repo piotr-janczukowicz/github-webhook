@@ -8,59 +8,38 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDependabo
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReference;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * Details for the GitHub Security Advisory.
- *
- * @param classification The classification of the advisory.
- * @param cveId The unique CVE ID assigned to the advisory.
- * @param cvssSeverities cvss_severities
- * @param cwes Details for the advisory pertaining to Common Weakness Enumeration.
- * @param description A long-form Markdown-supported description of the advisory.
- * @param epss The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
- * @param ghsaId The unique GitHub Security Advisory ID assigned to the advisory.
- * @param identifiers Values that identify this advisory among security information sources.
- * @param publishedAt The time that the advisory was published in ISO 8601 format: {@code YYYY-MM-DDTHH:MM:SSZ}.
- * @param references Links to additional advisory information.
- * @param severity The severity of the advisory.
- * @param summary A short, plain text summary of the advisory.
- * @param updatedAt The time that the advisory was last modified in ISO 8601 format: {@code YYYY-MM-DDTHH:MM:SSZ}.
- * @param vulnerabilities Vulnerable version range information for the advisory.
- * @param withdrawnAt The time that the advisory was withdrawn in ISO 8601 format: {@code YYYY-MM-DDTHH:MM:SSZ}.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/dependabot-alert-assignees-changed/requestBody/properties/alert/properties/security_advisory")
 public record GitHubWebhookDependabotAlertFixedAlertSecurityAdvisory(
-        @Nullable GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryClassification classification,
-        @Nullable String cveId,
-        @Nullable GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities cvssSeverities,
-        List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe> cwes,
-        String description,
-        @Nullable GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryEpss epss,
         String ghsaId,
-        List<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier> identifiers,
-        Instant publishedAt,
-        List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReference> references,
-        GitHubWebhookDependabotAlertFixedAlertSecurityAdvisorySeverity severity,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String cveId,
         String summary,
-        Instant updatedAt,
+        String description,
         List<GitHubWebhookDependabotAlertFixedAlertSecurityVulnerability> vulnerabilities,
-        @Nullable Instant withdrawnAt) {
+        GitHubWebhookDependabotAlertFixedAlertSecurityAdvisorySeverity severity,
+        @Nullable GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryClassification classification,
+        @Nullable GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities cvssSeverities,
+        @Nullable GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryEpss epss,
+        List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe> cwes,
+        List<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier> identifiers,
+        List<GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReference> references,
+        Instant publishedAt,
+        Instant updatedAt,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant withdrawnAt) {
     public GitHubWebhookDependabotAlertFixedAlertSecurityAdvisory {
-        requireNonNull(cwes, "cwes");
-        requireNonNull(description, "description");
         requireNonNull(ghsaId, "ghsaId");
-        requireNonNull(identifiers, "identifiers");
-        requireNonNull(publishedAt, "publishedAt");
-        requireNonNull(references, "references");
-        requireNonNull(severity, "severity");
         requireNonNull(summary, "summary");
-        requireNonNull(updatedAt, "updatedAt");
+        requireNonNull(description, "description");
         requireNonNull(vulnerabilities, "vulnerabilities");
+        requireNonNull(severity, "severity");
+        requireNonNull(cwes, "cwes");
+        requireNonNull(identifiers, "identifiers");
+        requireNonNull(references, "references");
+        requireNonNull(publishedAt, "publishedAt");
+        requireNonNull(updatedAt, "updatedAt");
     }
 }

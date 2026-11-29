@@ -1,4 +1,5 @@
 {
+  "type": "code_scanning",
   "parameters": {
     "code_scanning_tools": [
       {
@@ -7,6 +8,5 @@
         "tool": "tool"
       }
     ]
-  },
-  "type": "code_scanning"
+  }
 }

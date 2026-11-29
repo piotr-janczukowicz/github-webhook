@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookStatusCommitValueVerificationTest {
 
     @Test
-    void constructor_shouldThrow_whenReasonNull() {
+    void constructor_shouldRefuseNull_whenReasonIsNull() {
         final GitHubWebhookStatusCommitValueVerificationBuilder builder =
                 GitHubWebhookStatusCommitValueVerificationBuilder.builder(
                                 StatusCatalogFixtures.webhookStatusCommitValueVerification())

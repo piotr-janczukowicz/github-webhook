@@ -11,32 +11,12 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookInstallat
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookInstallationRepositorySelection;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookOrganizationSimple;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
-/**
- * The installation repositories removed event payload.
- *
- * @param enterprise An enterprise on GitHub. Webhook payloads contain the {@code enterprise} property when the webhook
- *     is configured on an enterprise account or an organization that's part of an enterprise account. For more
- *     information, see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
- * @param installation Installation
- * @param organization A GitHub organization. Webhook payloads contain the {@code organization} property when the
- *     webhook is configured for an organization, or when the event occurs from activity in a repository owned by an
- *     organization.
- * @param repositoriesAdded An array of repository objects, which were added to the installation.
- * @param repositoriesRemoved An array of repository objects, which were removed from the installation. When
- *     {@code repository_selection} changes from {@code all} to {@code selected}, this array is empty.
- * @param repository The repository on GitHub where the event occurred. Webhook payloads contain the {@code repository}
- *     property when the event occurs from activity in a repository.
- * @param repositorySelection Describe whether all repositories have been selected or there's a selection involved
- * @param requester requester
- * @param sender A GitHub user.
- */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @RecordBuilder
-@CatalogSchema("webhooks/installation-repositories-removed/requestBody")
 public record GitHubWebhookInstallationRepositoriesRemovedEvent(
         @Nullable GitHubWebhookEnterprise enterprise,
         GitHubWebhookInstallation installation,
@@ -45,7 +25,7 @@ public record GitHubWebhookInstallationRepositoriesRemovedEvent(
         List<GitHubWebhookInstallationCreatedRepository> repositoriesRemoved,
         @Nullable GitHubWebhookForkRepository repository,
         GitHubWebhookInstallationRepositorySelection repositorySelection,
-        @Nullable GitHubWebhookUser requester,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser requester,
         GitHubWebhookSimpleUser sender)
         implements GitHubWebhookInstallationRepositoriesEvent {
     public GitHubWebhookInstallationRepositoriesRemovedEvent {

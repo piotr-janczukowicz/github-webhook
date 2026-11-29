@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookSimplePullRequestHeadTest {
 
     @Test
-    void constructor_shouldThrow_whenRefNull() {
+    void constructor_shouldRefuseNull_whenRefIsNull() {
         final GitHubWebhookSimplePullRequestHeadBuilder builder = GitHubWebhookSimplePullRequestHeadBuilder.builder(
                         PullRequestReviewThreadCatalogFixtures.webhookSimplePullRequestHead())
                 .ref(null);
@@ -21,7 +21,7 @@ class GitHubWebhookSimplePullRequestHeadTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenShaNull() {
+    void constructor_shouldRefuseNull_whenShaIsNull() {
         final GitHubWebhookSimplePullRequestHeadBuilder builder = GitHubWebhookSimplePullRequestHeadBuilder.builder(
                         PullRequestReviewThreadCatalogFixtures.webhookSimplePullRequestHead())
                 .sha(null);

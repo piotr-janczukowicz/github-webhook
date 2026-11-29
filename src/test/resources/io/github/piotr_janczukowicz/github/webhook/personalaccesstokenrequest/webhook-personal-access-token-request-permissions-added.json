@@ -1,11 +1,11 @@
 {
   "organization": {
-    "key": "organization"
-  },
-  "other": {
-    "key": "other"
+    "key": "value"
   },
   "repository": {
-    "key": "repository"
+    "key": "value"
+  },
+  "other": {
+    "key": "value"
   }
 }

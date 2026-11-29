@@ -1,6 +1,6 @@
 {
-  "rule_type": "rule_type",
-  "ruleset_id": 1,
+  "ruleset_id": 3000000000,
   "ruleset_name": "ruleset_name",
-  "total_violations": 1
+  "total_violations": 1,
+  "rule_type": "rule_type"
 }

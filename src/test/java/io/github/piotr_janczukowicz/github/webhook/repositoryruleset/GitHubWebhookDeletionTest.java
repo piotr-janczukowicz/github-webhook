@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookDeletionTest {
 
     @Test
-    void constructor_shouldThrow_whenTypeNull() {
+    void constructor_shouldRefuseNull_whenTypeIsNull() {
         final GitHubWebhookDeletionBuilder builder = GitHubWebhookDeletionBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookDeletion())
                 .type(null);

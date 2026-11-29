@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookWorkflowFileReferenceTest {
 
     @Test
-    void constructor_shouldThrow_whenPathNull() {
+    void constructor_shouldRefuseNull_whenPathIsNull() {
         final GitHubWebhookWorkflowFileReferenceBuilder builder = GitHubWebhookWorkflowFileReferenceBuilder.builder(
                         RepositoryRulesetCatalogFixtures.webhookWorkflowFileReference())
                 .path(null);

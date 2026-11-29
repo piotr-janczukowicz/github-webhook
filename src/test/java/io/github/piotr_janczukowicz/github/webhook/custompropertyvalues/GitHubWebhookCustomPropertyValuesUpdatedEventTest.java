@@ -4,56 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookCustomPropertyValuesUpdatedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenNewPropertyValuesNull() {
-        final GitHubWebhookCustomPropertyValuesUpdatedEventBuilder builder =
-                GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder(
-                                CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent())
-                        .newPropertyValues(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("newPropertyValues");
+    private static GitHubWebhookCustomPropertyValuesUpdatedEventBuilder valid() {
+        return GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder(
+                CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenOldPropertyValuesNull() {
-        final GitHubWebhookCustomPropertyValuesUpdatedEventBuilder builder =
-                GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder(
-                                CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent())
-                        .oldPropertyValues(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("oldPropertyValues");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("newPropertyValues", valid().newPropertyValues(null)),
+                Arguments.of("oldPropertyValues", valid().oldPropertyValues(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookCustomPropertyValuesUpdatedEventBuilder builder =
-                GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder(
-                                CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent())
-                        .organization(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookCustomPropertyValuesUpdatedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookCustomPropertyValuesUpdatedEventBuilder builder =
-                GitHubWebhookCustomPropertyValuesUpdatedEventBuilder.builder(
-                                CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent())
-                        .repository(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

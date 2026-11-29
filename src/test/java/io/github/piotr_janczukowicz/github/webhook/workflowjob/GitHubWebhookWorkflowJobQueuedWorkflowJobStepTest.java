@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookWorkflowJobQueuedWorkflowJobStepTest {
 
     @Test
-    void constructor_shouldThrow_whenNameNull() {
+    void constructor_shouldRefuseNull_whenNameIsNull() {
         final GitHubWebhookWorkflowJobQueuedWorkflowJobStepBuilder builder =
                 GitHubWebhookWorkflowJobQueuedWorkflowJobStepBuilder.builder(
                                 WorkflowJobCatalogFixtures.webhookWorkflowJobQueuedWorkflowJobStep())
@@ -22,7 +22,7 @@ class GitHubWebhookWorkflowJobQueuedWorkflowJobStepTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenStatusNull() {
+    void constructor_shouldRefuseNull_whenStatusIsNull() {
         final GitHubWebhookWorkflowJobQueuedWorkflowJobStepBuilder builder =
                 GitHubWebhookWorkflowJobQueuedWorkflowJobStepBuilder.builder(
                                 WorkflowJobCatalogFixtures.webhookWorkflowJobQueuedWorkflowJobStep())

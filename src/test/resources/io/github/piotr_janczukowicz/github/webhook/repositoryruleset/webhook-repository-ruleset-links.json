@@ -1,8 +1,8 @@
 {
-  "html": {
+  "self": {
     "href": "href"
   },
-  "self": {
+  "html": {
     "href": "href"
   }
 }

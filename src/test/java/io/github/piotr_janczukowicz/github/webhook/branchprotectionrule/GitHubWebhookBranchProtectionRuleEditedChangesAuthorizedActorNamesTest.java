@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookBranchProtectionRuleEditedChangesAuthorizedActorNamesTest {
 
     @Test
-    void constructor_shouldThrow_whenFromNull() {
+    void constructor_shouldRefuseNull_whenFromIsNull() {
         final GitHubWebhookBranchProtectionRuleEditedChangesAuthorizedActorNamesBuilder builder =
                 GitHubWebhookBranchProtectionRuleEditedChangesAuthorizedActorNamesBuilder.builder(
                                 BranchProtectionRuleCatalogFixtures

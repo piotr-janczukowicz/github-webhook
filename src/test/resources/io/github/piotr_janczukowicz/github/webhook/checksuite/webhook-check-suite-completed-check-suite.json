@@ -1,39 +1,39 @@
 {
   "after": "after",
   "app": {
-    "client_id": "client_id",
     "created_at": "2026-01-01T00:00:00Z",
     "description": "description",
     "events": [
       "branch_protection_rule"
     ],
-    "external_url": "https://api.github.com/external_url",
-    "html_url": "https://api.github.com/html_url",
-    "id": 1,
+    "external_url": "external_url",
+    "html_url": "html_url",
+    "id": 3000000000,
+    "client_id": "client_id",
     "name": "name",
     "node_id": "node_id",
     "owner": {
-      "avatar_url": "https://api.github.com/avatar_url",
+      "avatar_url": "avatar_url",
       "deleted": true,
       "email": "email",
-      "events_url": "https://api.github.com/events_url{/id}",
-      "followers_url": "https://api.github.com/followers_url",
-      "following_url": "https://api.github.com/following_url{/id}",
-      "gists_url": "https://api.github.com/gists_url{/id}",
+      "events_url": "events_url",
+      "followers_url": "followers_url",
+      "following_url": "following_url",
+      "gists_url": "gists_url",
       "gravatar_id": "gravatar_id",
-      "html_url": "https://api.github.com/html_url",
-      "id": 1,
+      "html_url": "html_url",
+      "id": 3000000000,
       "login": "login",
       "name": "name",
       "node_id": "node_id",
-      "organizations_url": "https://api.github.com/organizations_url",
-      "received_events_url": "https://api.github.com/received_events_url",
-      "repos_url": "https://api.github.com/repos_url",
+      "organizations_url": "organizations_url",
+      "received_events_url": "received_events_url",
+      "repos_url": "repos_url",
       "site_admin": true,
-      "starred_url": "https://api.github.com/starred_url{/id}",
-      "subscriptions_url": "https://api.github.com/subscriptions_url",
+      "starred_url": "starred_url",
+      "subscriptions_url": "subscriptions_url",
       "type": "Bot",
-      "url": "https://api.github.com/url",
+      "url": "url",
       "user_view_type": "user_view_type"
     },
     "permissions": {
@@ -76,20 +76,20 @@
     "updated_at": "2026-01-01T00:00:00Z"
   },
   "before": "before",
-  "check_runs_url": "https://api.github.com/check_runs_url",
+  "check_runs_url": "check_runs_url",
   "conclusion": "success",
   "created_at": "2026-01-01T00:00:00Z",
   "head_branch": "head_branch",
   "head_commit": {
     "author": {
       "date": "2026-01-01T00:00:00Z",
-      "email": "octocat@github.com",
+      "email": "email",
       "name": "name",
       "username": "username"
     },
     "committer": {
       "date": "2026-01-01T00:00:00Z",
-      "email": "octocat@github.com",
+      "email": "email",
       "name": "name",
       "username": "username"
     },
@@ -99,37 +99,37 @@
     "tree_id": "tree_id"
   },
   "head_sha": "head_sha",
-  "id": 1,
+  "id": 3000000000,
   "latest_check_runs_count": 1,
   "node_id": "node_id",
   "pull_requests": [
     {
-      "base": {
-        "ref": "ref",
-        "repo": {
-          "id": 1,
-          "name": "name",
-          "url": "https://api.github.com/url"
-        },
-        "sha": "sha"
-      },
+      "id": 3000000000,
+      "number": 1,
+      "url": "url",
       "head": {
         "ref": "ref",
+        "sha": "sha",
         "repo": {
-          "id": 1,
-          "name": "name",
-          "url": "https://api.github.com/url"
-        },
-        "sha": "sha"
+          "id": 3000000000,
+          "url": "url",
+          "name": "name"
+        }
       },
-      "id": 1,
-      "number": 1,
-      "url": "https://api.github.com/url"
+      "base": {
+        "ref": "ref",
+        "sha": "sha",
+        "repo": {
+          "id": 3000000000,
+          "url": "url",
+          "name": "name"
+        }
+      }
     }
   ],
   "rerequestable": true,
   "runs_rerequestable": true,
   "status": "requested",
   "updated_at": "2026-01-01T00:00:00Z",
-  "url": "https://api.github.com/url"
+  "url": "url"
 }

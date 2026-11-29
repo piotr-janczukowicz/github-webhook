@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookExemptionRequestPushRulesetCreatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenExemptionRequestNull() {
+    void constructor_shouldRefuseNull_whenExemptionRequestIsNull() {
         final GitHubWebhookExemptionRequestPushRulesetCreatedEventBuilder builder =
                 GitHubWebhookExemptionRequestPushRulesetCreatedEventBuilder.builder(
                                 ExemptionRequestPushRulesetCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookExemptionRequestPushRulesetCreatedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenSenderNull() {
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
         final GitHubWebhookExemptionRequestPushRulesetCreatedEventBuilder builder =
                 GitHubWebhookExemptionRequestPushRulesetCreatedEventBuilder.builder(
                                 ExemptionRequestPushRulesetCatalogFixtures

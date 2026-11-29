@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookOrganizationCustomPropertyDeletedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenDefinitionNull() {
+    void constructor_shouldRefuseNull_whenDefinitionIsNull() {
         final GitHubWebhookOrganizationCustomPropertyDeletedEventBuilder builder =
                 GitHubWebhookOrganizationCustomPropertyDeletedEventBuilder.builder(
                                 OrganizationCustomPropertyCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookOrganizationCustomPropertyDeletedEventTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenEnterpriseNull() {
+    void constructor_shouldRefuseNull_whenEnterpriseIsNull() {
         final GitHubWebhookOrganizationCustomPropertyDeletedEventBuilder builder =
                 GitHubWebhookOrganizationCustomPropertyDeletedEventBuilder.builder(
                                 OrganizationCustomPropertyCatalogFixtures

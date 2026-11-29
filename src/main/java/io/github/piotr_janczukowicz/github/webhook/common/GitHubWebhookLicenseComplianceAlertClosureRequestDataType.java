@@ -1,55 +1,41 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The type of request */
-@CatalogSchema(
-        "webhooks/bypass-request-secret-scanning-cancelled/requestBody/properties/exemption_request/properties/exemption_request_data/oneOf/5/properties/type")
 @Flavors({GitHubWebhookFlavor.GHEC, GitHubWebhookFlavor.GHES})
 public enum GitHubWebhookLicenseComplianceAlertClosureRequestDataType {
     LICENSE_COMPLIANCE_DISMISSAL("license_compliance_dismissal"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookLicenseComplianceAlertClosureRequestDataType> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookLicenseComplianceAlertClosureRequestDataType> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookLicenseComplianceAlertClosureRequestDataType.class,
-                    GitHubWebhookLicenseComplianceAlertClosureRequestDataType::wireValue);
+                    GitHubWebhookLicenseComplianceAlertClosureRequestDataType::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookLicenseComplianceAlertClosureRequestDataType(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookLicenseComplianceAlertClosureRequestDataType(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The license compliance alert closure request data type from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookLicenseComplianceAlertClosureRequestDataType fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookLicenseComplianceAlertClosureRequestDataType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

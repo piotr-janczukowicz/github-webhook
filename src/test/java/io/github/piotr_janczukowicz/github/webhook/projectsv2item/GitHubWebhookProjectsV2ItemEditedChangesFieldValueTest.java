@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectsV2ItemEditedChangesFieldValueTest {
 
     @Test
-    void constructor_shouldThrow_whenFieldValueNull() {
+    void constructor_shouldRefuseNull_whenFieldValueIsNull() {
         final GitHubWebhookProjectsV2ItemEditedChangesFieldValueBuilder builder =
                 GitHubWebhookProjectsV2ItemEditedChangesFieldValueBuilder.builder(
                                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedChangesFieldValue())

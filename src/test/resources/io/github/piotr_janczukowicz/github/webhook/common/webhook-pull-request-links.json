@@ -1,26 +1,26 @@
 {
   "comments": {
-    "href": "https://api.github.com/href{/id}"
+    "href": "href"
   },
   "commits": {
-    "href": "https://api.github.com/href{/id}"
-  },
-  "html": {
-    "href": "https://api.github.com/href{/id}"
-  },
-  "issue": {
-    "href": "https://api.github.com/href{/id}"
-  },
-  "review_comment": {
-    "href": "https://api.github.com/href{/id}"
-  },
-  "review_comments": {
-    "href": "https://api.github.com/href{/id}"
-  },
-  "self": {
-    "href": "https://api.github.com/href{/id}"
+    "href": "href"
   },
   "statuses": {
-    "href": "https://api.github.com/href{/id}"
+    "href": "href"
+  },
+  "html": {
+    "href": "href"
+  },
+  "issue": {
+    "href": "href"
+  },
+  "review_comments": {
+    "href": "href"
+  },
+  "review_comment": {
+    "href": "href"
+  },
+  "self": {
+    "href": "href"
   }
 }

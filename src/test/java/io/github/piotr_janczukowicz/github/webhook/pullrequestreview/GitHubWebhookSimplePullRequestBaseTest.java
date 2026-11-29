@@ -4,52 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSimplePullRequestBaseTest {
 
-    @Test
-    void constructor_shouldThrow_whenLabelNull() {
-        final GitHubWebhookSimplePullRequestBaseBuilder builder = GitHubWebhookSimplePullRequestBaseBuilder.builder(
-                        PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase())
-                .label(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("label");
+    private static GitHubWebhookSimplePullRequestBaseBuilder valid() {
+        return GitHubWebhookSimplePullRequestBaseBuilder.builder(
+                PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookSimplePullRequestBaseBuilder builder = GitHubWebhookSimplePullRequestBaseBuilder.builder(
-                        PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase())
-                .ref(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("label", valid().label(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("repo", valid().repo(null)),
+                Arguments.of("sha", valid().sha(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepoNull() {
-        final GitHubWebhookSimplePullRequestBaseBuilder builder = GitHubWebhookSimplePullRequestBaseBuilder.builder(
-                        PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase())
-                .repo(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSimplePullRequestBaseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repo");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookSimplePullRequestBaseBuilder builder = GitHubWebhookSimplePullRequestBaseBuilder.builder(
-                        PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase())
-                .sha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

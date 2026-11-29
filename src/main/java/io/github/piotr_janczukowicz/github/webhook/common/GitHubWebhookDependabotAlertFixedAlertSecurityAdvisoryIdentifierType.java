@@ -1,53 +1,39 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/** The type of advisory identifier. */
-@CatalogSchema(
-        "webhooks/dependabot-alert-assignees-changed/requestBody/properties/alert/properties/security_advisory/properties/identifiers/items/properties/type")
 public enum GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType {
     CVE("CVE"),
     GHSA("GHSA"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType>
-            WIRE_INDEX = EnumUtils.index(
+    private static final EnumUtils.ValueIndex<GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType>
+            VALUE_INDEX = EnumUtils.index(
                     GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType.class,
-                    GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType::wireValue);
+                    GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The dependabot alert fixed alert security advisory identifier type from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierType of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

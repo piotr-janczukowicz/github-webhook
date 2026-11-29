@@ -13,6 +13,12 @@
       "secret_scanning": {
         "status": "enabled"
       },
+      "secret_scanning_push_protection": {
+        "status": "enabled"
+      },
+      "secret_scanning_non_provider_patterns": {
+        "status": "enabled"
+      },
       "secret_scanning_ai_detection": {
         "status": "enabled"
       },
@@ -25,17 +31,11 @@
       "secret_scanning_delegated_bypass_options": {
         "reviewers": [
           {
-            "mode": "ALWAYS",
-            "reviewer_id": 1,
-            "reviewer_type": "TEAM"
+            "reviewer_id": 3000000000,
+            "reviewer_type": "TEAM",
+            "mode": "ALWAYS"
           }
         ]
-      },
-      "secret_scanning_non_provider_patterns": {
-        "status": "enabled"
-      },
-      "secret_scanning_push_protection": {
-        "status": "enabled"
       },
       "secret_scanning_validity_checks": {
         "status": "enabled"

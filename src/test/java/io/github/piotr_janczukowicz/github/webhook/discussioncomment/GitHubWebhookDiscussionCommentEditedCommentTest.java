@@ -4,104 +4,37 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDiscussionCommentEditedCommentTest {
 
-    @Test
-    void constructor_shouldThrow_whenAuthorAssociationNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .authorAssociation(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("authorAssociation");
+    private static GitHubWebhookDiscussionCommentEditedCommentBuilder valid() {
+        return GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
+                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment());
     }
 
-    @Test
-    void constructor_shouldThrow_whenBodyNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .body(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("body");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("authorAssociation", valid().authorAssociation(null)),
+                Arguments.of("body", valid().body(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("reactions", valid().reactions(null)),
+                Arguments.of("repositoryUrl", valid().repositoryUrl(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .createdAt(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDiscussionCommentEditedCommentBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenReactionsNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .reactions(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("reactions");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRepositoryUrlNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .repositoryUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repositoryUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookDiscussionCommentEditedCommentBuilder builder =
-                GitHubWebhookDiscussionCommentEditedCommentBuilder.builder(
-                                DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookMemberAddedChangesPermissionTest {
 
     @Test
-    void constructor_shouldThrow_whenToNull() {
+    void constructor_shouldRefuseNull_whenToIsNull() {
         final GitHubWebhookMemberAddedChangesPermissionBuilder builder =
                 GitHubWebhookMemberAddedChangesPermissionBuilder.builder(
                                 MemberCatalogFixtures.webhookMemberAddedChangesPermission())

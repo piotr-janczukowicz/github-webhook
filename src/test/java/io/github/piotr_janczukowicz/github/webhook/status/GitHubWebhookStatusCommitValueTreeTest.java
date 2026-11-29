@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookStatusCommitValueTreeTest {
 
     @Test
-    void constructor_shouldThrow_whenShaNull() {
+    void constructor_shouldRefuseNull_whenShaIsNull() {
         final GitHubWebhookStatusCommitValueTreeBuilder builder = GitHubWebhookStatusCommitValueTreeBuilder.builder(
                         StatusCatalogFixtures.webhookStatusCommitValueTree())
                 .sha(null);
@@ -21,7 +21,7 @@ class GitHubWebhookStatusCommitValueTreeTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenUrlNull() {
+    void constructor_shouldRefuseNull_whenUrlIsNull() {
         final GitHubWebhookStatusCommitValueTreeBuilder builder = GitHubWebhookStatusCommitValueTreeBuilder.builder(
                         StatusCatalogFixtures.webhookStatusCommitValueTree())
                 .url(null);

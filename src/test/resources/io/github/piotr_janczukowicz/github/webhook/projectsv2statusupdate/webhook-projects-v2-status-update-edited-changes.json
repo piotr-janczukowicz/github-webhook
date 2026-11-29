@@ -3,16 +3,16 @@
     "from": "from",
     "to": "to"
   },
-  "start_date": {
-    "from": "from",
-    "to": "to"
-  },
   "status": {
     "from": "INACTIVE",
     "to": "INACTIVE"
   },
+  "start_date": {
+    "from": "2026-01-01",
+    "to": "2026-01-01"
+  },
   "target_date": {
-    "from": "from",
-    "to": "to"
+    "from": "2026-01-01",
+    "to": "2026-01-01"
   }
 }

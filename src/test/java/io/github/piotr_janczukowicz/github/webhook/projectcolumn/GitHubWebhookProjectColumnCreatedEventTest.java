@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectColumnCreatedEventTest {
 
     @Test
-    void constructor_shouldThrow_whenProjectColumnNull() {
+    void constructor_shouldRefuseNull_whenProjectColumnIsNull() {
         final GitHubWebhookProjectColumnCreatedEventBuilder builder =
                 GitHubWebhookProjectColumnCreatedEventBuilder.builder(
                                 ProjectColumnCatalogFixtures.webhookProjectColumnCreatedEvent())

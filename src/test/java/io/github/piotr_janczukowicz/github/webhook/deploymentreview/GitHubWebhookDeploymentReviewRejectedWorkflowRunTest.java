@@ -4,188 +4,44 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDeploymentReviewRejectedWorkflowRunTest {
 
-    @Test
-    void constructor_shouldThrow_whenCheckSuiteNodeIdNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .checkSuiteNodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("checkSuiteNodeId");
+    private static GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder valid() {
+        return GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
+                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun());
     }
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("checkSuiteNodeId", valid().checkSuiteNodeId(null)),
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("event", valid().event(null)),
+                Arguments.of("headBranch", valid().headBranch(null)),
+                Arguments.of("headSha", valid().headSha(null)),
+                Arguments.of("htmlUrl", valid().htmlUrl(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("nodeId", valid().nodeId(null)),
+                Arguments.of("path", valid().path(null)),
+                Arguments.of("pullRequests", valid().pullRequests(null)),
+                Arguments.of("runStartedAt", valid().runStartedAt(null)),
+                Arguments.of("status", valid().status(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)),
+                Arguments.of("displayTitle", valid().displayTitle(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenDisplayTitleNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .displayTitle(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("displayTitle");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenEventNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .event(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("event");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadBranchNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .headBranch(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headBranch");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHeadShaNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .headSha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("headSha");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenHtmlUrlNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .htmlUrl(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("htmlUrl");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNodeIdNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .nodeId(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("nodeId");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPathNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .path(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("path");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenPullRequestsNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .pullRequests(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("pullRequests");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenRunStartedAtNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .runStartedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("runStartedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenStatusNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .status(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("status");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder builder =
-                GitHubWebhookDeploymentReviewRejectedWorkflowRunBuilder.builder(
-                                DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun())
-                        .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

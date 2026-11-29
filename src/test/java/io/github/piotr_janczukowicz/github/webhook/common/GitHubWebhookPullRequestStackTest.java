@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestStackTest {
 
     @Test
-    void constructor_shouldThrow_whenBaseNull() {
+    void constructor_shouldRefuseNull_whenBaseIsNull() {
         final GitHubWebhookPullRequestStackBuilder builder = GitHubWebhookPullRequestStackBuilder.builder(
                         CommonCatalogFixtures.webhookPullRequestStack())
                 .base(null);

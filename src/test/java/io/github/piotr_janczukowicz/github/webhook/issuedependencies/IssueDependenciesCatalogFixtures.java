@@ -1,11 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.issuedependencies;
 
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookForkRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookIssue;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookOrganizationSimple;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookRepository;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleInstallation;
-import static io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures.webhookSimpleUser;
+import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 
 final class IssueDependenciesCatalogFixtures {
 
@@ -15,57 +10,57 @@ final class IssueDependenciesCatalogFixtures {
 
     static GitHubWebhookIssueDependenciesBlockedByAddedEvent webhookIssueDependenciesBlockedByAddedEvent() {
         return GitHubWebhookIssueDependenciesBlockedByAddedEventBuilder.builder()
-                .blockedIssue(webhookIssue())
-                .blockedIssueId(1L)
-                .blockingIssue(webhookIssue())
-                .blockingIssueId(1L)
-                .blockingIssueRepo(webhookRepository())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .blockedIssueId(3_000_000_000L)
+                .blockedIssue(CommonCatalogFixtures.webhookIssue())
+                .blockingIssueId(3_000_000_000L)
+                .blockingIssue(CommonCatalogFixtures.webhookIssue())
+                .blockingIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookIssueDependenciesBlockedByRemovedEvent webhookIssueDependenciesBlockedByRemovedEvent() {
         return GitHubWebhookIssueDependenciesBlockedByRemovedEventBuilder.builder()
-                .blockedIssue(webhookIssue())
-                .blockedIssueId(1L)
-                .blockingIssue(webhookIssue())
-                .blockingIssueId(1L)
-                .blockingIssueRepo(webhookRepository())
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .blockedIssueId(3_000_000_000L)
+                .blockedIssue(CommonCatalogFixtures.webhookIssue())
+                .blockingIssueId(3_000_000_000L)
+                .blockingIssue(CommonCatalogFixtures.webhookIssue())
+                .blockingIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookIssueDependenciesBlockingAddedEvent webhookIssueDependenciesBlockingAddedEvent() {
         return GitHubWebhookIssueDependenciesBlockingAddedEventBuilder.builder()
-                .blockedIssue(webhookIssue())
-                .blockedIssueId(1L)
-                .blockedIssueRepo(webhookRepository())
-                .blockingIssue(webhookIssue())
-                .blockingIssueId(1L)
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .blockedIssueId(3_000_000_000L)
+                .blockedIssue(CommonCatalogFixtures.webhookIssue())
+                .blockedIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .blockingIssueId(3_000_000_000L)
+                .blockingIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 
     static GitHubWebhookIssueDependenciesBlockingRemovedEvent webhookIssueDependenciesBlockingRemovedEvent() {
         return GitHubWebhookIssueDependenciesBlockingRemovedEventBuilder.builder()
-                .blockedIssue(webhookIssue())
-                .blockedIssueId(1L)
-                .blockedIssueRepo(webhookRepository())
-                .blockingIssue(webhookIssue())
-                .blockingIssueId(1L)
-                .installation(webhookSimpleInstallation())
-                .organization(webhookOrganizationSimple())
-                .repository(webhookForkRepository())
-                .sender(webhookSimpleUser())
+                .blockedIssueId(3_000_000_000L)
+                .blockedIssue(CommonCatalogFixtures.webhookIssue())
+                .blockedIssueRepo(CommonCatalogFixtures.webhookRepository())
+                .blockingIssueId(3_000_000_000L)
+                .blockingIssue(CommonCatalogFixtures.webhookIssue())
+                .installation(CommonCatalogFixtures.webhookSimpleInstallation())
+                .organization(CommonCatalogFixtures.webhookOrganizationSimple())
+                .repository(CommonCatalogFixtures.webhookForkRepository())
+                .sender(CommonCatalogFixtures.webhookSimpleUser())
                 .build();
     }
 }

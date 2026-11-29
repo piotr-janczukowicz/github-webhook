@@ -4,63 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPageBuildValueTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookPageBuildValueBuilder builder = GitHubWebhookPageBuildValueBuilder.builder(
-                        PageBuildCatalogFixtures.webhookPageBuildValue())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookPageBuildValueBuilder valid() {
+        return GitHubWebhookPageBuildValueBuilder.builder(PageBuildCatalogFixtures.webhookPageBuildValue());
     }
 
-    @Test
-    void constructor_shouldThrow_whenErrorNull() {
-        final GitHubWebhookPageBuildValueBuilder builder = GitHubWebhookPageBuildValueBuilder.builder(
-                        PageBuildCatalogFixtures.webhookPageBuildValue())
-                .error(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("error");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("error", valid().error(null)),
+                Arguments.of("status", valid().status(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)),
+                Arguments.of("url", valid().url(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenStatusNull() {
-        final GitHubWebhookPageBuildValueBuilder builder = GitHubWebhookPageBuildValueBuilder.builder(
-                        PageBuildCatalogFixtures.webhookPageBuildValue())
-                .status(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPageBuildValueBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("status");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookPageBuildValueBuilder builder = GitHubWebhookPageBuildValueBuilder.builder(
-                        PageBuildCatalogFixtures.webhookPageBuildValue())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUrlNull() {
-        final GitHubWebhookPageBuildValueBuilder builder = GitHubWebhookPageBuildValueBuilder.builder(
-                        PageBuildCatalogFixtures.webhookPageBuildValue())
-                .url(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("url");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

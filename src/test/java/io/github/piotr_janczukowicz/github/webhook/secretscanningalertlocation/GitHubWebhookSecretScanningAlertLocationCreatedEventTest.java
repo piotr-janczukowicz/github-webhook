@@ -4,60 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookSecretScanningAlertLocationCreatedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenAlertNull() {
-        final GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder builder =
-                GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder.builder(
-                                SecretScanningAlertLocationCatalogFixtures
-                                        .webhookSecretScanningAlertLocationCreatedEvent())
-                        .alert(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("alert");
+    private static GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder valid() {
+        return GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder.builder(
+                SecretScanningAlertLocationCatalogFixtures.webhookSecretScanningAlertLocationCreatedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenLocationNull() {
-        final GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder builder =
-                GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder.builder(
-                                SecretScanningAlertLocationCatalogFixtures
-                                        .webhookSecretScanningAlertLocationCreatedEvent())
-                        .location(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("location");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("alert", valid().alert(null)),
+                Arguments.of("location", valid().location(null)),
+                Arguments.of("repository", valid().repository(null)),
+                Arguments.of("sender", valid().sender(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepositoryNull() {
-        final GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder builder =
-                GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder.builder(
-                                SecretScanningAlertLocationCatalogFixtures
-                                        .webhookSecretScanningAlertLocationCreatedEvent())
-                        .repository(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder builder =
-                GitHubWebhookSecretScanningAlertLocationCreatedEventBuilder.builder(
-                                SecretScanningAlertLocationCatalogFixtures
-                                        .webhookSecretScanningAlertLocationCreatedEvent())
-                        .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

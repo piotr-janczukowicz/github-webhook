@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeTest {
 
     @Test
-    void constructor_shouldThrow_whenCommitTitleNull() {
+    void constructor_shouldRefuseNull_whenCommitTitleIsNull() {
         final GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeBuilder builder =
                 GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeBuilder.builder(
                                 PullRequestReviewThreadCatalogFixtures
@@ -23,7 +23,7 @@ class GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeTest {
     }
 
     @Test
-    void constructor_shouldThrow_whenMergeMethodNull() {
+    void constructor_shouldRefuseNull_whenMergeMethodIsNull() {
         final GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeBuilder builder =
                 GitHubWebhookPullRequestReviewThreadUnresolvedPullRequestAutoMergeBuilder.builder(
                                 PullRequestReviewThreadCatalogFixtures

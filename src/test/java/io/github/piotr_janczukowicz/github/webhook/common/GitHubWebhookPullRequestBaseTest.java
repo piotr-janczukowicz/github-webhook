@@ -4,63 +4,33 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookPullRequestBaseTest {
 
-    @Test
-    void constructor_shouldThrow_whenLabelNull() {
-        final GitHubWebhookPullRequestBaseBuilder builder = GitHubWebhookPullRequestBaseBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestBase())
-                .label(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("label");
+    private static GitHubWebhookPullRequestBaseBuilder valid() {
+        return GitHubWebhookPullRequestBaseBuilder.builder(CommonCatalogFixtures.webhookPullRequestBase());
     }
 
-    @Test
-    void constructor_shouldThrow_whenRefNull() {
-        final GitHubWebhookPullRequestBaseBuilder builder = GitHubWebhookPullRequestBaseBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestBase())
-                .ref(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("ref");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("label", valid().label(null)),
+                Arguments.of("ref", valid().ref(null)),
+                Arguments.of("repo", valid().repo(null)),
+                Arguments.of("sha", valid().sha(null)),
+                Arguments.of("user", valid().user(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenRepoNull() {
-        final GitHubWebhookPullRequestBaseBuilder builder = GitHubWebhookPullRequestBaseBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestBase())
-                .repo(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookPullRequestBaseBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repo");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenShaNull() {
-        final GitHubWebhookPullRequestBaseBuilder builder = GitHubWebhookPullRequestBaseBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestBase())
-                .sha(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sha");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUserNull() {
-        final GitHubWebhookPullRequestBaseBuilder builder = GitHubWebhookPullRequestBaseBuilder.builder(
-                        CommonCatalogFixtures.webhookPullRequestBase())
-                .user(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("user");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

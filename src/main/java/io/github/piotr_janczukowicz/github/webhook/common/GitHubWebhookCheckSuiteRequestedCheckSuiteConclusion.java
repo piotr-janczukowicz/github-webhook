@@ -1,17 +1,9 @@
 package io.github.piotr_janczukowicz.github.webhook.common;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
-import io.github.piotr_janczukowicz.openapi.model.CatalogSchema;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-/**
- * The summary conclusion for all check runs that are part of the check suite. This value will be {@code null} until the
- * check run has completed.
- */
-@CatalogSchema("webhooks/check-suite-requested/requestBody/properties/check_suite/properties/conclusion")
 public enum GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion {
     SUCCESS("success"),
     FAILURE("failure"),
@@ -21,41 +13,33 @@ public enum GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion {
     ACTION_REQUIRED("action_required"),
     STALE("stale"),
     SKIPPED("skipped"),
-    /** A value this library version does not know. */
     UNRECOGNIZED("unrecognized");
 
-    private static final EnumUtils.WireIndex<GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion> WIRE_INDEX =
+    private static final EnumUtils.ValueIndex<GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion> VALUE_INDEX =
             EnumUtils.index(
                     GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion.class,
-                    GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion::wireValue);
+                    GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion::value);
 
-    private final String wireValue;
+    private final String value;
 
-    GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion(final String wireValue) {
-        this.wireValue = wireValue;
+    GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion(final String value) {
+        this.value = value;
     }
 
-    /**
-     * Value GitHub sends in JSON.
-     *
-     * @return wire string
-     */
     @JsonValue
-    public String wireValue() {
-        return wireValue;
+    public String value() {
+        return value;
     }
 
     /**
-     * The check suite requested check suite conclusion from a wire value.
+     * Resolves the constant that has {@code value}.
      *
-     * @param value JSON value
-     * @return matching value, or {@code UNRECOGNIZED} when this library version does not know it
+     * @param value the value of a constant
+     * @return the matching constant, or {@link #UNRECOGNIZED} if no constant has {@code value}
      * @throws NullPointerException if {@code value} is {@code null}
      */
     @JsonCreator
-    public static GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion fromWire(final String value) {
-        requireNonNull(value, "value");
-
-        return WIRE_INDEX.fromWire(value, UNRECOGNIZED);
+    public static GitHubWebhookCheckSuiteRequestedCheckSuiteConclusion of(final String value) {
+        return VALUE_INDEX.of(value, UNRECOGNIZED);
     }
 }

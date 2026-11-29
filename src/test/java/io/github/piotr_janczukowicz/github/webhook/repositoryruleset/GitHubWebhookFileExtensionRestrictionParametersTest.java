@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookFileExtensionRestrictionParametersTest {
 
     @Test
-    void constructor_shouldThrow_whenRestrictedFileExtensionsNull() {
+    void constructor_shouldRefuseNull_whenRestrictedFileExtensionsIsNull() {
         final GitHubWebhookFileExtensionRestrictionParametersBuilder builder =
                 GitHubWebhookFileExtensionRestrictionParametersBuilder.builder(
                                 RepositoryRulesetCatalogFixtures.webhookFileExtensionRestrictionParameters())

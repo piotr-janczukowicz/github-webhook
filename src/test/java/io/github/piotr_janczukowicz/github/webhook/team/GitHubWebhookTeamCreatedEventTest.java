@@ -4,41 +4,31 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookTeamCreatedEventTest {
 
-    @Test
-    void constructor_shouldThrow_whenOrganizationNull() {
-        final GitHubWebhookTeamCreatedEventBuilder builder = GitHubWebhookTeamCreatedEventBuilder.builder(
-                        TeamCatalogFixtures.webhookTeamCreatedEvent())
-                .organization(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("organization");
+    private static GitHubWebhookTeamCreatedEventBuilder valid() {
+        return GitHubWebhookTeamCreatedEventBuilder.builder(TeamCatalogFixtures.webhookTeamCreatedEvent());
     }
 
-    @Test
-    void constructor_shouldThrow_whenSenderNull() {
-        final GitHubWebhookTeamCreatedEventBuilder builder = GitHubWebhookTeamCreatedEventBuilder.builder(
-                        TeamCatalogFixtures.webhookTeamCreatedEvent())
-                .sender(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("organization", valid().organization(null)),
+                Arguments.of("sender", valid().sender(null)),
+                Arguments.of("team", valid().team(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenTeamNull() {
-        final GitHubWebhookTeamCreatedEventBuilder builder = GitHubWebhookTeamCreatedEventBuilder.builder(
-                        TeamCatalogFixtures.webhookTeamCreatedEvent())
-                .team(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookTeamCreatedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("team");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -4,74 +4,34 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import org.junit.jupiter.api.Test;
+import java.util.stream.Stream;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 @UnitTest
 class GitHubWebhookDiscussionCategoryTest {
 
-    @Test
-    void constructor_shouldThrow_whenCreatedAtNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .createdAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("createdAt");
+    private static GitHubWebhookDiscussionCategoryBuilder valid() {
+        return GitHubWebhookDiscussionCategoryBuilder.builder(CommonCatalogFixtures.webhookDiscussionCategory());
     }
 
-    @Test
-    void constructor_shouldThrow_whenDescriptionNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .description(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("description");
+    private static Stream<Arguments> requiredComponents() {
+        return Stream.of(
+                Arguments.of("createdAt", valid().createdAt(null)),
+                Arguments.of("description", valid().description(null)),
+                Arguments.of("emoji", valid().emoji(null)),
+                Arguments.of("name", valid().name(null)),
+                Arguments.of("slug", valid().slug(null)),
+                Arguments.of("updatedAt", valid().updatedAt(null)));
     }
 
-    @Test
-    void constructor_shouldThrow_whenEmojiNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .emoji(null);
-
+    @MethodSource("requiredComponents")
+    @ParameterizedTest(name = "{0}")
+    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
+            final String component, final GitHubWebhookDiscussionCategoryBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("emoji");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenNameNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .name(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("name");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenSlugNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .slug(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("slug");
-    }
-
-    @Test
-    void constructor_shouldThrow_whenUpdatedAtNull() {
-        final GitHubWebhookDiscussionCategoryBuilder builder = GitHubWebhookDiscussionCategoryBuilder.builder(
-                        CommonCatalogFixtures.webhookDiscussionCategory())
-                .updatedAt(null);
-
-        final Throwable thrown = catchThrowable(builder::build);
-
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("updatedAt");
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
     }
 }

@@ -40,7 +40,7 @@ public final class GitHubWebhookDecoder {
 
     private static final Logger LOG = LoggerFactory.getLogger(GitHubWebhookDecoder.class);
     private static final int MAX_REASON_LENGTH = 300;
-    private static final String ACTION = "action";
+    private static final String FIELD_ACTION = "action";
     private static final String MISSING_PROPERTY = "Missing required creator property";
     private static final String DUPLICATE_KEY = "Duplicate";
     private static final JavaType PAYLOAD =
@@ -105,7 +105,7 @@ public final class GitHubWebhookDecoder {
         if (single != null) {
             return read(single, family, root, eventHeader, null, payload);
         }
-        final String action = JsonNodes.textOrNull(root, ACTION);
+        final String action = JsonNodes.text(root, FIELD_ACTION);
         final Class<? extends GitHubWebhookEvent> type =
                 action == null ? null : family.actions().get(action);
         if (type != null) {
