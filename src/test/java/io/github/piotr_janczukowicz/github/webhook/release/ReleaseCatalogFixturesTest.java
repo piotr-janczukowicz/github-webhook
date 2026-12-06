@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class ReleaseCatalogFixturesTest {
 
     @Test
-    void webhookRelease_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseIsCopied() {
         final GitHubWebhookRelease fixture = ReleaseCatalogFixtures.webhookRelease();
 
         assertThat(GitHubWebhookReleaseBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookReleaseAsset_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseAssetIsCopied() {
         final GitHubWebhookReleaseAsset fixture = ReleaseCatalogFixtures.webhookReleaseAsset();
 
         assertThat(GitHubWebhookReleaseAssetBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookReleaseCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseCreatedEventIsCopied() {
         final GitHubWebhookReleaseCreatedEvent fixture = ReleaseCatalogFixtures.webhookReleaseCreatedEvent();
 
         assertThat(GitHubWebhookReleaseCreatedEventBuilder.builder(fixture).build())
@@ -31,7 +31,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseDeletedEventIsCopied() {
         final GitHubWebhookReleaseDeletedEvent fixture = ReleaseCatalogFixtures.webhookReleaseDeletedEvent();
 
         assertThat(GitHubWebhookReleaseDeletedEventBuilder.builder(fixture).build())
@@ -39,7 +39,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseEditedChangesIsCopied() {
         final GitHubWebhookReleaseEditedChanges fixture = ReleaseCatalogFixtures.webhookReleaseEditedChanges();
 
         assertThat(GitHubWebhookReleaseEditedChangesBuilder.builder(fixture).build())
@@ -47,7 +47,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseEditedChangesMakeLatest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseEditedChangesMakeLatestIsCopied() {
         final GitHubWebhookReleaseEditedChangesMakeLatest fixture =
                 ReleaseCatalogFixtures.webhookReleaseEditedChangesMakeLatest();
 
@@ -57,7 +57,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseEditedEventIsCopied() {
         final GitHubWebhookReleaseEditedEvent fixture = ReleaseCatalogFixtures.webhookReleaseEditedEvent();
 
         assertThat(GitHubWebhookReleaseEditedEventBuilder.builder(fixture).build())
@@ -65,7 +65,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleasePrereleasedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleasePrereleasedEventIsCopied() {
         final GitHubWebhookReleasePrereleasedEvent fixture = ReleaseCatalogFixtures.webhookReleasePrereleasedEvent();
 
         assertThat(GitHubWebhookReleasePrereleasedEventBuilder.builder(fixture).build())
@@ -73,7 +73,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleasePublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleasePublishedEventIsCopied() {
         final GitHubWebhookReleasePublishedEvent fixture = ReleaseCatalogFixtures.webhookReleasePublishedEvent();
 
         assertThat(GitHubWebhookReleasePublishedEventBuilder.builder(fixture).build())
@@ -81,7 +81,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseReleasedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseReleasedEventIsCopied() {
         final GitHubWebhookReleaseReleasedEvent fixture = ReleaseCatalogFixtures.webhookReleaseReleasedEvent();
 
         assertThat(GitHubWebhookReleaseReleasedEventBuilder.builder(fixture).build())
@@ -89,7 +89,7 @@ class ReleaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookReleaseUnpublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReleaseUnpublishedEventIsCopied() {
         final GitHubWebhookReleaseUnpublishedEvent fixture = ReleaseCatalogFixtures.webhookReleaseUnpublishedEvent();
 
         assertThat(GitHubWebhookReleaseUnpublishedEventBuilder.builder(fixture).build())

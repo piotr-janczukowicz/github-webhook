@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CommitCommentCatalogFixturesTest {
 
     @Test
-    void webhookCommitCommentCreatedComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitCommentCreatedCommentIsCopied() {
         final GitHubWebhookCommitCommentCreatedComment fixture =
                 CommitCommentCatalogFixtures.webhookCommitCommentCreatedComment();
 
@@ -19,7 +19,7 @@ class CommitCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookCommitCommentCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitCommentCreatedEventIsCopied() {
         final GitHubWebhookCommitCommentCreatedEvent fixture =
                 CommitCommentCatalogFixtures.webhookCommitCommentCreatedEvent();
 

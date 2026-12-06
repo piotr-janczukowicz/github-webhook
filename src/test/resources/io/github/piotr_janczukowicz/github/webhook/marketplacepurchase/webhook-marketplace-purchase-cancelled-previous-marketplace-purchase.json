@@ -7,7 +7,7 @@
     "type": "type"
   },
   "billing_cycle": "billing_cycle",
-  "next_billing_date": "next_billing_date",
+  "next_billing_date": "2026-01-01T00:00:00Z",
   "on_free_trial": true,
   "plan": {
     "bullets": [

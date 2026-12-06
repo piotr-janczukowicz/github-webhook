@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CommonCatalogFixturesTest {
 
     @Test
-    void webhookAdvisoryVulnerabilityFirstPatchedVersion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAdvisoryVulnerabilityFirstPatchedVersionIsCopied() {
         final GitHubWebhookAdvisoryVulnerabilityFirstPatchedVersion fixture =
                 CommonCatalogFixtures.webhookAdvisoryVulnerabilityFirstPatchedVersion();
 
@@ -19,21 +19,21 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppPermissionsIsCopied() {
         final GitHubWebhookAppPermissions fixture = CommonCatalogFixtures.webhookAppPermissions();
 
         assertThat(GitHubWebhookAppPermissionsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookAutoMerge_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAutoMergeIsCopied() {
         final GitHubWebhookAutoMerge fixture = CommonCatalogFixtures.webhookAutoMerge();
 
         assertThat(GitHubWebhookAutoMergeBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCheckRunPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunPullRequestIsCopied() {
         final GitHubWebhookCheckRunPullRequest fixture = CommonCatalogFixtures.webhookCheckRunPullRequest();
 
         assertThat(GitHubWebhookCheckRunPullRequestBuilder.builder(fixture).build())
@@ -41,7 +41,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunPullRequestBase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunPullRequestBaseIsCopied() {
         final GitHubWebhookCheckRunPullRequestBase fixture = CommonCatalogFixtures.webhookCheckRunPullRequestBase();
 
         assertThat(GitHubWebhookCheckRunPullRequestBaseBuilder.builder(fixture).build())
@@ -49,7 +49,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertDismissalRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertDismissalRequestDataIsCopied() {
         final GitHubWebhookCodeScanningAlertDismissalRequestData fixture =
                 CommonCatalogFixtures.webhookCodeScanningAlertDismissalRequestData();
 
@@ -59,14 +59,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookCommitter_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitterIsCopied() {
         final GitHubWebhookCommitter fixture = CommonCatalogFixtures.webhookCommitter();
 
         assertThat(GitHubWebhookCommitterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCustomPropertyDeletedDefinition_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyDeletedDefinitionIsCopied() {
         final GitHubWebhookCustomPropertyDeletedDefinition fixture =
                 CommonCatalogFixtures.webhookCustomPropertyDeletedDefinition();
 
@@ -76,7 +76,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookCustomPropertyValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyValueIsCopied() {
         final GitHubWebhookCustomPropertyValue fixture = CommonCatalogFixtures.webhookCustomPropertyValue();
 
         assertThat(GitHubWebhookCustomPropertyValueBuilder.builder(fixture).build())
@@ -84,7 +84,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertDismissalRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertDismissalRequestDataIsCopied() {
         final GitHubWebhookDependabotAlertDismissalRequestData fixture =
                 CommonCatalogFixtures.webhookDependabotAlertDismissalRequestData();
 
@@ -94,7 +94,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertDismissalRequestDataItem_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertDismissalRequestDataItemIsCopied() {
         final GitHubWebhookDependabotAlertDismissalRequestDataItem fixture =
                 CommonCatalogFixtures.webhookDependabotAlertDismissalRequestDataItem();
 
@@ -104,7 +104,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertDependencyPackage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertDependencyPackageIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertDependencyPackage fixture =
                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertDependencyPackage();
 
@@ -114,7 +114,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifierIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier fixture =
                 CommonCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryIdentifier();
 
@@ -124,14 +124,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeployment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentIsCopied() {
         final GitHubWebhookDeployment fixture = CommonCatalogFixtures.webhookDeployment();
 
         assertThat(GitHubWebhookDeploymentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDeploymentReviewApprovedApprover_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewApprovedApproverIsCopied() {
         final GitHubWebhookDeploymentReviewApprovedApprover fixture =
                 CommonCatalogFixtures.webhookDeploymentReviewApprovedApprover();
 
@@ -141,7 +141,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentWorkflowRunHeadRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentWorkflowRunHeadRepositoryIsCopied() {
         final GitHubWebhookDeploymentWorkflowRunHeadRepository fixture =
                 CommonCatalogFixtures.webhookDeploymentWorkflowRunHeadRepository();
 
@@ -151,7 +151,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentWorkflowRunReferencedWorkflow_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentWorkflowRunReferencedWorkflowIsCopied() {
         final GitHubWebhookDeploymentWorkflowRunReferencedWorkflow fixture =
                 CommonCatalogFixtures.webhookDeploymentWorkflowRunReferencedWorkflow();
 
@@ -161,14 +161,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionIsCopied() {
         final GitHubWebhookDiscussion fixture = CommonCatalogFixtures.webhookDiscussion();
 
         assertThat(GitHubWebhookDiscussionBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDiscussionCategory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCategoryIsCopied() {
         final GitHubWebhookDiscussionCategory fixture = CommonCatalogFixtures.webhookDiscussionCategory();
 
         assertThat(GitHubWebhookDiscussionCategoryBuilder.builder(fixture).build())
@@ -176,14 +176,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookEnterprise_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookEnterpriseIsCopied() {
         final GitHubWebhookEnterprise fixture = CommonCatalogFixtures.webhookEnterprise();
 
         assertThat(GitHubWebhookEnterpriseBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookExemptionRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestIsCopied() {
         final GitHubWebhookExemptionRequest fixture = CommonCatalogFixtures.webhookExemptionRequest();
 
         assertThat(GitHubWebhookExemptionRequestBuilder.builder(fixture).build())
@@ -191,7 +191,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionRequestMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestMetadataIsCopied() {
         final GitHubWebhookExemptionRequestMetadata fixture = CommonCatalogFixtures.webhookExemptionRequestMetadata();
 
         assertThat(GitHubWebhookExemptionRequestMetadataBuilder.builder(fixture).build())
@@ -199,7 +199,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionResponse_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionResponseIsCopied() {
         final GitHubWebhookExemptionResponse fixture = CommonCatalogFixtures.webhookExemptionResponse();
 
         assertThat(GitHubWebhookExemptionResponseBuilder.builder(fixture).build())
@@ -207,14 +207,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookForkRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookForkRepositoryIsCopied() {
         final GitHubWebhookForkRepository fixture = CommonCatalogFixtures.webhookForkRepository();
 
         assertThat(GitHubWebhookForkRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookFullRepositorySecurityAndAnalysis_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFullRepositorySecurityAndAnalysisIsCopied() {
         final GitHubWebhookFullRepositorySecurityAndAnalysis fixture =
                 CommonCatalogFixtures.webhookFullRepositorySecurityAndAnalysis();
 
@@ -224,7 +224,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookFullRepositorySecurityAndAnalysisAdvancedSecurity_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFullRepositorySecurityAndAnalysisAdvancedSecurityIsCopied() {
         final GitHubWebhookFullRepositorySecurityAndAnalysisAdvancedSecurity fixture =
                 CommonCatalogFixtures.webhookFullRepositorySecurityAndAnalysisAdvancedSecurity();
 
@@ -234,29 +234,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookGitHubApp_shouldEqualItsBuilderCopy() {
-        final GitHubWebhookGitHubApp fixture = CommonCatalogFixtures.webhookGitHubApp();
-
-        assertThat(GitHubWebhookGitHubAppBuilder.builder(fixture).build()).isEqualTo(fixture);
-    }
-
-    @Test
-    void webhookGitHubAppPermissions_shouldEqualItsBuilderCopy() {
-        final GitHubWebhookGitHubAppPermissions fixture = CommonCatalogFixtures.webhookGitHubAppPermissions();
-
-        assertThat(GitHubWebhookGitHubAppPermissionsBuilder.builder(fixture).build())
-                .isEqualTo(fixture);
-    }
-
-    @Test
-    void webhookInstallation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationIsCopied() {
         final GitHubWebhookInstallation fixture = CommonCatalogFixtures.webhookInstallation();
 
         assertThat(GitHubWebhookInstallationBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookInstallationCreatedRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationCreatedRepositoryIsCopied() {
         final GitHubWebhookInstallationCreatedRepository fixture =
                 CommonCatalogFixtures.webhookInstallationCreatedRepository();
 
@@ -266,28 +251,43 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIntegrationIsCopied() {
+        final GitHubWebhookIntegration fixture = CommonCatalogFixtures.webhookIntegration();
+
+        assertThat(GitHubWebhookIntegrationBuilder.builder(fixture).build()).isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenWebhookIntegrationPermissionsIsCopied() {
+        final GitHubWebhookIntegrationPermissions fixture = CommonCatalogFixtures.webhookIntegrationPermissions();
+
+        assertThat(GitHubWebhookIntegrationPermissionsBuilder.builder(fixture).build())
+                .isEqualTo(fixture);
+    }
+
+    @Test
+    void builder_shouldEqualTheFixture_whenWebhookIssueIsCopied() {
         final GitHubWebhookIssue fixture = CommonCatalogFixtures.webhookIssue();
 
         assertThat(GitHubWebhookIssueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueAssignee_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueAssigneeIsCopied() {
         final GitHubWebhookIssueAssignee fixture = CommonCatalogFixtures.webhookIssueAssignee();
 
         assertThat(GitHubWebhookIssueAssigneeBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentIsCopied() {
         final GitHubWebhookIssueComment fixture = CommonCatalogFixtures.webhookIssueComment();
 
         assertThat(GitHubWebhookIssueCommentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueCommentEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentEditedChangesIsCopied() {
         final GitHubWebhookIssueCommentEditedChanges fixture = CommonCatalogFixtures.webhookIssueCommentEditedChanges();
 
         assertThat(GitHubWebhookIssueCommentEditedChangesBuilder.builder(fixture)
@@ -296,7 +296,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentEditedIssuePerformedViaGithubAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentEditedIssuePerformedViaGithubAppPermissionsIsCopied() {
         final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubAppPermissions fixture =
                 CommonCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubAppPermissions();
 
@@ -306,7 +306,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueDependenciesSummary_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueDependenciesSummaryIsCopied() {
         final GitHubWebhookIssueDependenciesSummary fixture = CommonCatalogFixtures.webhookIssueDependenciesSummary();
 
         assertThat(GitHubWebhookIssueDependenciesSummaryBuilder.builder(fixture).build())
@@ -314,14 +314,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueFieldValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueFieldValueIsCopied() {
         final GitHubWebhookIssueFieldValue fixture = CommonCatalogFixtures.webhookIssueFieldValue();
 
         assertThat(GitHubWebhookIssueFieldValueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueFieldValueMultiSelectOption_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueFieldValueMultiSelectOptionIsCopied() {
         final GitHubWebhookIssueFieldValueMultiSelectOption fixture =
                 CommonCatalogFixtures.webhookIssueFieldValueMultiSelectOption();
 
@@ -331,14 +331,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueLabel_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueLabelIsCopied() {
         final GitHubWebhookIssueLabel fixture = CommonCatalogFixtures.webhookIssueLabel();
 
         assertThat(GitHubWebhookIssueLabelBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuePerformedViaGithubApp fixture =
                 CommonCatalogFixtures.webhookIssuePerformedViaGithubApp();
 
@@ -348,7 +348,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuePullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuePullRequestIsCopied() {
         final GitHubWebhookIssuePullRequest fixture = CommonCatalogFixtures.webhookIssuePullRequest();
 
         assertThat(GitHubWebhookIssuePullRequestBuilder.builder(fixture).build())
@@ -356,28 +356,28 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueReactions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueReactionsIsCopied() {
         final GitHubWebhookIssueReactions fixture = CommonCatalogFixtures.webhookIssueReactions();
 
         assertThat(GitHubWebhookIssueReactionsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueStatus_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueStatusIsCopied() {
         final GitHubWebhookIssueStatus fixture = CommonCatalogFixtures.webhookIssueStatus();
 
         assertThat(GitHubWebhookIssueStatusBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueType_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueTypeIsCopied() {
         final GitHubWebhookIssueType fixture = CommonCatalogFixtures.webhookIssueType();
 
         assertThat(GitHubWebhookIssueTypeBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssuesEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedChangesIsCopied() {
         final GitHubWebhookIssuesEditedChanges fixture = CommonCatalogFixtures.webhookIssuesEditedChanges();
 
         assertThat(GitHubWebhookIssuesEditedChangesBuilder.builder(fixture).build())
@@ -385,7 +385,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesEditedChangesBody_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedChangesBodyIsCopied() {
         final GitHubWebhookIssuesEditedChangesBody fixture = CommonCatalogFixtures.webhookIssuesEditedChangesBody();
 
         assertThat(GitHubWebhookIssuesEditedChangesBodyBuilder.builder(fixture).build())
@@ -393,7 +393,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesEditedIssueAssignee_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedIssueAssigneeIsCopied() {
         final GitHubWebhookIssuesEditedIssueAssignee fixture = CommonCatalogFixtures.webhookIssuesEditedIssueAssignee();
 
         assertThat(GitHubWebhookIssuesEditedIssueAssigneeBuilder.builder(fixture)
@@ -402,7 +402,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLockedIssuePerformedViaGithubAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLockedIssuePerformedViaGithubAppPermissionsIsCopied() {
         final GitHubWebhookIssuesLockedIssuePerformedViaGithubAppPermissions fixture =
                 CommonCatalogFixtures.webhookIssuesLockedIssuePerformedViaGithubAppPermissions();
 
@@ -412,7 +412,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesReopenedIssuePerformedViaGithubAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesReopenedIssuePerformedViaGithubAppPermissionsIsCopied() {
         final GitHubWebhookIssuesReopenedIssuePerformedViaGithubAppPermissions fixture =
                 CommonCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubAppPermissions();
 
@@ -422,21 +422,21 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookLabel_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLabelIsCopied() {
         final GitHubWebhookLabel fixture = CommonCatalogFixtures.webhookLabel();
 
         assertThat(GitHubWebhookLabelBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookLicense_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLicenseIsCopied() {
         final GitHubWebhookLicense fixture = CommonCatalogFixtures.webhookLicense();
 
         assertThat(GitHubWebhookLicenseBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookLicenseComplianceAlertClosureRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLicenseComplianceAlertClosureRequestDataIsCopied() {
         final GitHubWebhookLicenseComplianceAlertClosureRequestData fixture =
                 CommonCatalogFixtures.webhookLicenseComplianceAlertClosureRequestData();
 
@@ -446,21 +446,21 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookLicenseSimple_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLicenseSimpleIsCopied() {
         final GitHubWebhookLicenseSimple fixture = CommonCatalogFixtures.webhookLicenseSimple();
 
         assertThat(GitHubWebhookLicenseSimpleBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookLink_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLinkIsCopied() {
         final GitHubWebhookLink fixture = CommonCatalogFixtures.webhookLink();
 
         assertThat(GitHubWebhookLinkBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMemberEditedChangesPermission_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberEditedChangesPermissionIsCopied() {
         final GitHubWebhookMemberEditedChangesPermission fixture =
                 CommonCatalogFixtures.webhookMemberEditedChangesPermission();
 
@@ -470,14 +470,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestone_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneIsCopied() {
         final GitHubWebhookMilestone fixture = CommonCatalogFixtures.webhookMilestone();
 
         assertThat(GitHubWebhookMilestoneBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMinimizedIssueComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMinimizedIssueCommentIsCopied() {
         final GitHubWebhookMinimizedIssueComment fixture = CommonCatalogFixtures.webhookMinimizedIssueComment();
 
         assertThat(GitHubWebhookMinimizedIssueCommentBuilder.builder(fixture).build())
@@ -485,7 +485,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationSimple_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationSimpleIsCopied() {
         final GitHubWebhookOrganizationSimple fixture = CommonCatalogFixtures.webhookOrganizationSimple();
 
         assertThat(GitHubWebhookOrganizationSimpleBuilder.builder(fixture).build())
@@ -493,7 +493,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersionPackageFile_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionPackageFileIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersionPackageFile fixture =
                 CommonCatalogFixtures.webhookPackagePublishedPackagePackageVersionPackageFile();
 
@@ -503,7 +503,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackagePackageVersionDockerMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackagePackageVersionDockerMetadataIsCopied() {
         final GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata fixture =
                 CommonCatalogFixtures.webhookPackageUpdatedPackagePackageVersionDockerMetadata();
 
@@ -513,7 +513,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageVersionContainerMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageVersionContainerMetadataIsCopied() {
         final GitHubWebhookPackageVersionContainerMetadata fixture =
                 CommonCatalogFixtures.webhookPackageVersionContainerMetadata();
 
@@ -523,7 +523,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageVersionContainerMetadataTag_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageVersionContainerMetadataTagIsCopied() {
         final GitHubWebhookPackageVersionContainerMetadataTag fixture =
                 CommonCatalogFixtures.webhookPackageVersionContainerMetadataTag();
 
@@ -533,7 +533,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPinnedIssueComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPinnedIssueCommentIsCopied() {
         final GitHubWebhookPinnedIssueComment fixture = CommonCatalogFixtures.webhookPinnedIssueComment();
 
         assertThat(GitHubWebhookPinnedIssueCommentBuilder.builder(fixture).build())
@@ -541,7 +541,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardEditedChangesNote_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardEditedChangesNoteIsCopied() {
         final GitHubWebhookProjectCardEditedChangesNote fixture =
                 CommonCatalogFixtures.webhookProjectCardEditedChangesNote();
 
@@ -551,7 +551,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdate_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdate fixture = CommonCatalogFixtures.webhookProjectsV2StatusUpdate();
 
         assertThat(GitHubWebhookProjectsV2StatusUpdateBuilder.builder(fixture).build())
@@ -559,7 +559,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestAutoMerge_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestAutoMergeIsCopied() {
         final GitHubWebhookPullRequestAutoMerge fixture = CommonCatalogFixtures.webhookPullRequestAutoMerge();
 
         assertThat(GitHubWebhookPullRequestAutoMergeBuilder.builder(fixture).build())
@@ -567,14 +567,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestBase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestBaseIsCopied() {
         final GitHubWebhookPullRequestBase fixture = CommonCatalogFixtures.webhookPullRequestBase();
 
         assertThat(GitHubWebhookPullRequestBaseBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPullRequestLabel_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestLabelIsCopied() {
         final GitHubWebhookPullRequestLabel fixture = CommonCatalogFixtures.webhookPullRequestLabel();
 
         assertThat(GitHubWebhookPullRequestLabelBuilder.builder(fixture).build())
@@ -582,7 +582,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestLabeledLabel_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestLabeledLabelIsCopied() {
         final GitHubWebhookPullRequestLabeledLabel fixture = CommonCatalogFixtures.webhookPullRequestLabeledLabel();
 
         assertThat(GitHubWebhookPullRequestLabeledLabelBuilder.builder(fixture).build())
@@ -590,7 +590,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestLinks_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestLinksIsCopied() {
         final GitHubWebhookPullRequestLinks fixture = CommonCatalogFixtures.webhookPullRequestLinks();
 
         assertThat(GitHubWebhookPullRequestLinksBuilder.builder(fixture).build())
@@ -598,7 +598,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestLockedPullRequestRequestedReviewersTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestLockedPullRequestRequestedReviewersTeamIsCopied() {
         final GitHubWebhookPullRequestLockedPullRequestRequestedReviewersTeam fixture =
                 CommonCatalogFixtures.webhookPullRequestLockedPullRequestRequestedReviewersTeam();
 
@@ -608,7 +608,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestMilestone_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestMilestoneIsCopied() {
         final GitHubWebhookPullRequestMilestone fixture = CommonCatalogFixtures.webhookPullRequestMilestone();
 
         assertThat(GitHubWebhookPullRequestMilestoneBuilder.builder(fixture).build())
@@ -616,7 +616,8 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewCommentCreatedPullRequestRequestedReviewersTeam_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookPullRequestReviewCommentCreatedPullRequestRequestedReviewersTeamIsCopied() {
         final GitHubWebhookPullRequestReviewCommentCreatedPullRequestRequestedReviewersTeam fixture =
                 CommonCatalogFixtures.webhookPullRequestReviewCommentCreatedPullRequestRequestedReviewersTeam();
 
@@ -626,7 +627,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewCommentLinks_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewCommentLinksIsCopied() {
         final GitHubWebhookPullRequestReviewCommentLinks fixture =
                 CommonCatalogFixtures.webhookPullRequestReviewCommentLinks();
 
@@ -636,7 +637,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestStack_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestStackIsCopied() {
         final GitHubWebhookPullRequestStack fixture = CommonCatalogFixtures.webhookPullRequestStack();
 
         assertThat(GitHubWebhookPullRequestStackBuilder.builder(fixture).build())
@@ -644,7 +645,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestStackBase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestStackBaseIsCopied() {
         final GitHubWebhookPullRequestStackBase fixture = CommonCatalogFixtures.webhookPullRequestStackBase();
 
         assertThat(GitHubWebhookPullRequestStackBaseBuilder.builder(fixture).build())
@@ -652,7 +653,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPushRulesetBypassExemptionRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPushRulesetBypassExemptionRequestDataIsCopied() {
         final GitHubWebhookPushRulesetBypassExemptionRequestData fixture =
                 CommonCatalogFixtures.webhookPushRulesetBypassExemptionRequestData();
 
@@ -662,7 +663,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookPushRulesetBypassExemptionRequestDataItem_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPushRulesetBypassExemptionRequestDataItemIsCopied() {
         final GitHubWebhookPushRulesetBypassExemptionRequestDataItem fixture =
                 CommonCatalogFixtures.webhookPushRulesetBypassExemptionRequestDataItem();
 
@@ -672,28 +673,28 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookReactions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReactionsIsCopied() {
         final GitHubWebhookReactions fixture = CommonCatalogFixtures.webhookReactions();
 
         assertThat(GitHubWebhookReactionsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepoRef_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepoRefIsCopied() {
         final GitHubWebhookRepoRef fixture = CommonCatalogFixtures.webhookRepoRef();
 
         assertThat(GitHubWebhookRepoRefBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryIsCopied() {
         final GitHubWebhookRepository fixture = CommonCatalogFixtures.webhookRepository();
 
         assertThat(GitHubWebhookRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepositoryCodeSearchIndexStatus_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryCodeSearchIndexStatusIsCopied() {
         final GitHubWebhookRepositoryCodeSearchIndexStatus fixture =
                 CommonCatalogFixtures.webhookRepositoryCodeSearchIndexStatus();
 
@@ -703,7 +704,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryEditedChangesTopics_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryEditedChangesTopicsIsCopied() {
         final GitHubWebhookRepositoryEditedChangesTopics fixture =
                 CommonCatalogFixtures.webhookRepositoryEditedChangesTopics();
 
@@ -713,7 +714,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryPermissionsIsCopied() {
         final GitHubWebhookRepositoryPermissions fixture = CommonCatalogFixtures.webhookRepositoryPermissions();
 
         assertThat(GitHubWebhookRepositoryPermissionsBuilder.builder(fixture).build())
@@ -721,7 +722,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTemplateRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTemplateRepositoryIsCopied() {
         final GitHubWebhookRepositoryTemplateRepository fixture =
                 CommonCatalogFixtures.webhookRepositoryTemplateRepository();
 
@@ -731,7 +732,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTemplateRepositoryOwner_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTemplateRepositoryOwnerIsCopied() {
         final GitHubWebhookRepositoryTemplateRepositoryOwner fixture =
                 CommonCatalogFixtures.webhookRepositoryTemplateRepositoryOwner();
 
@@ -741,7 +742,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTemplateRepositoryPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTemplateRepositoryPermissionsIsCopied() {
         final GitHubWebhookRepositoryTemplateRepositoryPermissions fixture =
                 CommonCatalogFixtures.webhookRepositoryTemplateRepositoryPermissions();
 
@@ -751,14 +752,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookReviewComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReviewCommentIsCopied() {
         final GitHubWebhookReviewComment fixture = CommonCatalogFixtures.webhookReviewComment();
 
         assertThat(GitHubWebhookReviewCommentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRubyGemsMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRubyGemsMetadataIsCopied() {
         final GitHubWebhookRubyGemsMetadata fixture = CommonCatalogFixtures.webhookRubyGemsMetadata();
 
         assertThat(GitHubWebhookRubyGemsMetadataBuilder.builder(fixture).build())
@@ -766,7 +767,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookRubyGemsMetadataVersionInfo_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRubyGemsMetadataVersionInfoIsCopied() {
         final GitHubWebhookRubyGemsMetadataVersionInfo fixture =
                 CommonCatalogFixtures.webhookRubyGemsMetadataVersionInfo();
 
@@ -776,7 +777,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertCreatedAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertCreatedAlertIsCopied() {
         final GitHubWebhookSecretScanningAlertCreatedAlert fixture =
                 CommonCatalogFixtures.webhookSecretScanningAlertCreatedAlert();
 
@@ -786,7 +787,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertCreatedAlertMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertCreatedAlertMetadataIsCopied() {
         final GitHubWebhookSecretScanningAlertCreatedAlertMetadata fixture =
                 CommonCatalogFixtures.webhookSecretScanningAlertCreatedAlertMetadata();
 
@@ -796,7 +797,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertDismissalRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertDismissalRequestDataIsCopied() {
         final GitHubWebhookSecretScanningAlertDismissalRequestData fixture =
                 CommonCatalogFixtures.webhookSecretScanningAlertDismissalRequestData();
 
@@ -806,7 +807,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertDismissalRequestDataItem_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertDismissalRequestDataItemIsCopied() {
         final GitHubWebhookSecretScanningAlertDismissalRequestDataItem fixture =
                 CommonCatalogFixtures.webhookSecretScanningAlertDismissalRequestDataItem();
 
@@ -816,7 +817,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPushProtectionExemptionRequestData_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPushProtectionExemptionRequestDataIsCopied() {
         final GitHubWebhookSecretScanningPushProtectionExemptionRequestData fixture =
                 CommonCatalogFixtures.webhookSecretScanningPushProtectionExemptionRequestData();
 
@@ -826,7 +827,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPushProtectionExemptionRequestDataItem_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPushProtectionExemptionRequestDataItemIsCopied() {
         final GitHubWebhookSecretScanningPushProtectionExemptionRequestDataItem fixture =
                 CommonCatalogFixtures.webhookSecretScanningPushProtectionExemptionRequestDataItem();
 
@@ -836,7 +837,8 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPushProtectionExemptionRequestDataItemLocation_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookSecretScanningPushProtectionExemptionRequestDataItemLocationIsCopied() {
         final GitHubWebhookSecretScanningPushProtectionExemptionRequestDataItemLocation fixture =
                 CommonCatalogFixtures.webhookSecretScanningPushProtectionExemptionRequestDataItemLocation();
 
@@ -846,7 +848,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeveritiesIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities fixture =
                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeverities();
 
@@ -856,7 +858,8 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeveritiesCvssV3_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeveritiesCvssV3IsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeveritiesCvssV3 fixture =
                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCvssSeveritiesCvssV3();
 
@@ -866,7 +869,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCweIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe fixture =
                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryCwe();
 
@@ -876,7 +879,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReferenceIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryReference fixture =
                 CommonCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryReference();
 
@@ -886,7 +889,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAndAnalysisSecretScanningDelegatedBypassOptions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsIsCopied() {
         final GitHubWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptions fixture =
                 CommonCatalogFixtures.webhookSecurityAndAnalysisSecretScanningDelegatedBypassOptions();
 
@@ -896,7 +899,8 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewer_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewerIsCopied() {
         final GitHubWebhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewer fixture =
                 CommonCatalogFixtures.webhookSecurityAndAnalysisSecretScanningDelegatedBypassOptionsReviewer();
 
@@ -906,14 +910,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimpleCommit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleCommitIsCopied() {
         final GitHubWebhookSimpleCommit fixture = CommonCatalogFixtures.webhookSimpleCommit();
 
         assertThat(GitHubWebhookSimpleCommitBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookSimpleInstallation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleInstallationIsCopied() {
         final GitHubWebhookSimpleInstallation fixture = CommonCatalogFixtures.webhookSimpleInstallation();
 
         assertThat(GitHubWebhookSimpleInstallationBuilder.builder(fixture).build())
@@ -921,7 +925,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestRequestedReviewersTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestRequestedReviewersTeamIsCopied() {
         final GitHubWebhookSimplePullRequestRequestedReviewersTeam fixture =
                 CommonCatalogFixtures.webhookSimplePullRequestRequestedReviewersTeam();
 
@@ -931,14 +935,14 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimpleUser_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleUserIsCopied() {
         final GitHubWebhookSimpleUser fixture = CommonCatalogFixtures.webhookSimpleUser();
 
         assertThat(GitHubWebhookSimpleUserBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookSubIssuesSummary_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSubIssuesSummaryIsCopied() {
         final GitHubWebhookSubIssuesSummary fixture = CommonCatalogFixtures.webhookSubIssuesSummary();
 
         assertThat(GitHubWebhookSubIssuesSummaryBuilder.builder(fixture).build())
@@ -946,35 +950,35 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamIsCopied() {
         final GitHubWebhookTeam fixture = CommonCatalogFixtures.webhookTeam();
 
         assertThat(GitHubWebhookTeamBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamParent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamParentIsCopied() {
         final GitHubWebhookTeamParent fixture = CommonCatalogFixtures.webhookTeamParent();
 
         assertThat(GitHubWebhookTeamParentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamSimple_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamSimpleIsCopied() {
         final GitHubWebhookTeamSimple fixture = CommonCatalogFixtures.webhookTeamSimple();
 
         assertThat(GitHubWebhookTeamSimpleBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookUser_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUserIsCopied() {
         final GitHubWebhookUser fixture = CommonCatalogFixtures.webhookUser();
 
         assertThat(GitHubWebhookUserBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookUserWithoutViewType_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUserWithoutViewTypeIsCopied() {
         final GitHubWebhookUserWithoutViewType fixture = CommonCatalogFixtures.webhookUserWithoutViewType();
 
         assertThat(GitHubWebhookUserWithoutViewTypeBuilder.builder(fixture).build())
@@ -982,7 +986,7 @@ class CommonCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflow_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowIsCopied() {
         final GitHubWebhookWorkflow fixture = CommonCatalogFixtures.webhookWorkflow();
 
         assertThat(GitHubWebhookWorkflowBuilder.builder(fixture).build()).isEqualTo(fixture);

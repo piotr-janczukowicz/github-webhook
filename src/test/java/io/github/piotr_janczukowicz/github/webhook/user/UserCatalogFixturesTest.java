@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class UserCatalogFixturesTest {
 
     @Test
-    void webhookUserCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUserCreatedEventIsCopied() {
         final GitHubWebhookUserCreatedEvent fixture = UserCatalogFixtures.webhookUserCreatedEvent();
 
         assertThat(GitHubWebhookUserCreatedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class UserCatalogFixturesTest {
     }
 
     @Test
-    void webhookUserDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUserDeletedEventIsCopied() {
         final GitHubWebhookUserDeletedEvent fixture = UserCatalogFixtures.webhookUserDeletedEvent();
 
         assertThat(GitHubWebhookUserDeletedEventBuilder.builder(fixture).build())

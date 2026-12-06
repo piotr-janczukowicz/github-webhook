@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookSecurityAdvisoryEvent extends GitHubWebhook
         permits GitHubWebhookSecurityAdvisoryPublishedEvent,
                 GitHubWebhookSecurityAdvisoryUpdatedEvent,
                 GitHubWebhookSecurityAdvisoryWithdrawnEvent,
-                GitHubWebhookSecurityAdvisoryUnknownActionEvent {}
+                GitHubWebhookSecurityAdvisoryUnknownEvent {}

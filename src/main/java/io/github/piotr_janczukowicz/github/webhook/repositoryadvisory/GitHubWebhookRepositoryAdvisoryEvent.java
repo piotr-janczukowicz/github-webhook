@@ -5,4 +5,4 @@ import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookEvent;
 public sealed interface GitHubWebhookRepositoryAdvisoryEvent extends GitHubWebhookEvent
         permits GitHubWebhookRepositoryAdvisoryPublishedEvent,
                 GitHubWebhookRepositoryAdvisoryReportedEvent,
-                GitHubWebhookRepositoryAdvisoryUnknownActionEvent {}
+                GitHubWebhookRepositoryAdvisoryUnknownEvent {}

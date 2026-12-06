@@ -6,7 +6,7 @@ import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
-@Flavors({GitHubWebhookFlavor.GHEC})
+@Flavors(GitHubWebhookFlavor.GHEC)
 public enum GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod {
     MEMBER_ACTIVITY("member_activity"),
     VERIFIED_DOMAIN("verified_domain"),

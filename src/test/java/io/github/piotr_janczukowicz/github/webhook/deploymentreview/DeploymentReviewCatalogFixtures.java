@@ -271,7 +271,7 @@ final class DeploymentReviewCatalogFixtures {
                 .nodeId("node_id")
                 .notificationsUrl("notifications_url")
                 .owner(CommonCatalogFixtures.webhookDeploymentReviewApprovedApprover())
-                .privateValue(true)
+                .isPrivate(true)
                 .pullsUrl("pulls_url")
                 .releasesUrl("releases_url")
                 .stargazersUrl("stargazers_url")

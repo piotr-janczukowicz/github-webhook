@@ -2,10 +2,9 @@ package io.github.piotr_janczukowicz.github.webhook.deployment;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -41,17 +40,6 @@ class GitHubWebhookDeploymentPayloadTest {
     }
 
     @Test
-    void constructor_shouldCopyFields_whenSourceChanges() {
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("key", null);
-        final GitHubWebhookDeploymentPayload.Fields value = new GitHubWebhookDeploymentPayload.Fields(source);
-
-        source.clear();
-
-        assertThat(value.fields()).containsExactly(entry("key", null));
-    }
-
-    @Test
     void constructor_shouldRefuseNull_whenGitHubWebhookDeploymentPayloadUnknownValueIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubWebhookDeploymentPayloadUnknown(null));
 
@@ -63,5 +51,28 @@ class GitHubWebhookDeploymentPayloadTest {
         final GitHubWebhookDeploymentPayloadUnknown value = new GitHubWebhookDeploymentPayloadUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookDeploymentPayloadUnknownHoldsAMap() {
+        final GitHubWebhookDeploymentPayloadUnknown unknown =
+                new GitHubWebhookDeploymentPayloadUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookDeploymentPayloadUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookDeploymentPayloadUnknownHoldsAList() {
+        final GitHubWebhookDeploymentPayloadUnknown unknown =
+                new GitHubWebhookDeploymentPayloadUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookDeploymentPayloadUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookDeploymentPayloadUnknownHoldsAFlag() {
+        final GitHubWebhookDeploymentPayloadUnknown unknown = new GitHubWebhookDeploymentPayloadUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookDeploymentPayloadUnknown[type=Boolean]");
     }
 }

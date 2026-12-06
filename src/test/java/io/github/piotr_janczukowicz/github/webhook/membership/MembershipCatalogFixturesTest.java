@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class MembershipCatalogFixturesTest {
 
     @Test
-    void webhookMembershipAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMembershipAddedEventIsCopied() {
         final GitHubWebhookMembershipAddedEvent fixture = MembershipCatalogFixtures.webhookMembershipAddedEvent();
 
         assertThat(GitHubWebhookMembershipAddedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class MembershipCatalogFixturesTest {
     }
 
     @Test
-    void webhookMembershipRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMembershipRemovedEventIsCopied() {
         final GitHubWebhookMembershipRemovedEvent fixture = MembershipCatalogFixtures.webhookMembershipRemovedEvent();
 
         assertThat(GitHubWebhookMembershipRemovedEventBuilder.builder(fixture).build())
@@ -25,14 +25,14 @@ class MembershipCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamIsCopied() {
         final GitHubWebhookTeam fixture = MembershipCatalogFixtures.webhookTeam();
 
         assertThat(GitHubWebhookTeamBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamParent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamParentIsCopied() {
         final GitHubWebhookTeamParent fixture = MembershipCatalogFixtures.webhookTeamParent();
 
         assertThat(GitHubWebhookTeamParentBuilder.builder(fixture).build()).isEqualTo(fixture);

@@ -9,4 +9,4 @@ public sealed interface GitHubWebhookSponsorshipEvent extends GitHubWebhookEvent
                 GitHubWebhookSponsorshipPendingCancellationEvent,
                 GitHubWebhookSponsorshipPendingTierChangeEvent,
                 GitHubWebhookSponsorshipTierChangedEvent,
-                GitHubWebhookSponsorshipUnknownActionEvent {}
+                GitHubWebhookSponsorshipUnknownEvent {}

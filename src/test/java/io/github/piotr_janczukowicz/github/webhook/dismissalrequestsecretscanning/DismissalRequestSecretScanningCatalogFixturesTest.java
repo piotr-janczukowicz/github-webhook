@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DismissalRequestSecretScanningCatalogFixturesTest {
 
     @Test
-    void webhookDismissalRequestSecretScanningCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestSecretScanningCancelledEventIsCopied() {
         final GitHubWebhookDismissalRequestSecretScanningCancelledEvent fixture =
                 DismissalRequestSecretScanningCatalogFixtures.webhookDismissalRequestSecretScanningCancelledEvent();
 
@@ -19,7 +19,7 @@ class DismissalRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestSecretScanningCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestSecretScanningCompletedEventIsCopied() {
         final GitHubWebhookDismissalRequestSecretScanningCompletedEvent fixture =
                 DismissalRequestSecretScanningCatalogFixtures.webhookDismissalRequestSecretScanningCompletedEvent();
 
@@ -29,7 +29,7 @@ class DismissalRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestSecretScanningCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestSecretScanningCreatedEventIsCopied() {
         final GitHubWebhookDismissalRequestSecretScanningCreatedEvent fixture =
                 DismissalRequestSecretScanningCatalogFixtures.webhookDismissalRequestSecretScanningCreatedEvent();
 
@@ -39,7 +39,7 @@ class DismissalRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestSecretScanningResponseDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestSecretScanningResponseDismissedEventIsCopied() {
         final GitHubWebhookDismissalRequestSecretScanningResponseDismissedEvent fixture =
                 DismissalRequestSecretScanningCatalogFixtures
                         .webhookDismissalRequestSecretScanningResponseDismissedEvent();
@@ -50,7 +50,7 @@ class DismissalRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestSecretScanningResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestSecretScanningResponseSubmittedEventIsCopied() {
         final GitHubWebhookDismissalRequestSecretScanningResponseSubmittedEvent fixture =
                 DismissalRequestSecretScanningCatalogFixtures
                         .webhookDismissalRequestSecretScanningResponseSubmittedEvent();

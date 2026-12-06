@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class ProjectCardCatalogFixturesTest {
 
     @Test
-    void webhookProjectCard_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardIsCopied() {
         final GitHubWebhookProjectCard fixture = ProjectCardCatalogFixtures.webhookProjectCard();
 
         assertThat(GitHubWebhookProjectCardBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookProjectCardConvertedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardConvertedChangesIsCopied() {
         final GitHubWebhookProjectCardConvertedChanges fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardConvertedChanges();
 
@@ -26,7 +26,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardConvertedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardConvertedEventIsCopied() {
         final GitHubWebhookProjectCardConvertedEvent fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardConvertedEvent();
 
@@ -36,7 +36,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardCreatedEventIsCopied() {
         final GitHubWebhookProjectCardCreatedEvent fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardCreatedEvent();
 
@@ -45,7 +45,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardDeletedEventIsCopied() {
         final GitHubWebhookProjectCardDeletedEvent fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardDeletedEvent();
 
@@ -54,7 +54,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardDeletedProjectCard_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardDeletedProjectCardIsCopied() {
         final GitHubWebhookProjectCardDeletedProjectCard fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardDeletedProjectCard();
 
@@ -64,7 +64,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardEditedChangesIsCopied() {
         final GitHubWebhookProjectCardEditedChanges fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardEditedChanges();
 
@@ -73,7 +73,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardEditedEventIsCopied() {
         final GitHubWebhookProjectCardEditedEvent fixture = ProjectCardCatalogFixtures.webhookProjectCardEditedEvent();
 
         assertThat(GitHubWebhookProjectCardEditedEventBuilder.builder(fixture).build())
@@ -81,7 +81,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardMovedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardMovedChangesIsCopied() {
         final GitHubWebhookProjectCardMovedChanges fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardMovedChanges();
 
@@ -90,7 +90,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardMovedChangesColumnId_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardMovedChangesColumnIdIsCopied() {
         final GitHubWebhookProjectCardMovedChangesColumnId fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardMovedChangesColumnId();
 
@@ -100,7 +100,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardMovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardMovedEventIsCopied() {
         final GitHubWebhookProjectCardMovedEvent fixture = ProjectCardCatalogFixtures.webhookProjectCardMovedEvent();
 
         assertThat(GitHubWebhookProjectCardMovedEventBuilder.builder(fixture).build())
@@ -108,7 +108,7 @@ class ProjectCardCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectCardMovedProjectCard_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectCardMovedProjectCardIsCopied() {
         final GitHubWebhookProjectCardMovedProjectCard fixture =
                 ProjectCardCatalogFixtures.webhookProjectCardMovedProjectCard();
 

@@ -4,7 +4,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookLicense;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositoryPermissions;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositoryPullRequestCreationPolicy;
@@ -16,7 +15,6 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookIssuesOpenedChangesOldRepository(
         @Nullable Boolean allowAutoMerge,
         @Nullable Boolean allowForking,
@@ -87,8 +85,8 @@ public record GitHubWebhookIssuesOpenedChangesOldRepository(
         @Nullable String organization,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser owner,
         @Nullable GitHubWebhookRepositoryPermissions permissions,
-        @JsonProperty("private") boolean privateValue,
-        @JsonProperty("public") @Nullable Boolean publicValue,
+        @JsonProperty("private") boolean isPrivate,
+        @JsonProperty("public") @Nullable Boolean isPublic,
         String pullsUrl,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant pushedAt,
         String releasesUrl,

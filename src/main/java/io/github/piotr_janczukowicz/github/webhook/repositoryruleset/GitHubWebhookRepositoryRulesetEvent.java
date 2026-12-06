@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookRepositoryRulesetEvent extends GitHubWebhoo
         permits GitHubWebhookRepositoryRulesetCreatedEvent,
                 GitHubWebhookRepositoryRulesetDeletedEvent,
                 GitHubWebhookRepositoryRulesetEditedEvent,
-                GitHubWebhookRepositoryRulesetUnknownActionEvent {}
+                GitHubWebhookRepositoryRulesetUnknownEvent {}

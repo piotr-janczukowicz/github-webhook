@@ -114,7 +114,7 @@ final class RegistryPackageCatalogFixtures {
                 .bin(Map.of("key", "value"))
                 .man(Map.of("key", "value"))
                 .directories(GitHubWebhookNpmMetadataDirectories.of("text"))
-                .os(List.of("o"))
+                .os(List.of("os"))
                 .cpu(List.of("cpu"))
                 .readme("readme")
                 .installationCommand("installation_command")

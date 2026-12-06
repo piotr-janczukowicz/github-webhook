@@ -1,7 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.repository;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookEnterprise;
@@ -12,8 +11,7 @@ import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUse
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Flavors({GitHubWebhookFlavor.GHES})
-@RecordBuilder
+@Flavors(GitHubWebhookFlavor.GHES)
 public record GitHubWebhookRepositoryAnonymousAccessEnabledEvent(
         @Nullable GitHubWebhookEnterprise enterprise,
         @Nullable GitHubWebhookSimpleInstallation installation,

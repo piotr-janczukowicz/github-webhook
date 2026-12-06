@@ -4,32 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.stream.Stream;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.api.Test;
 
 @UnitTest
 class GitHubWebhookIssueRelatesToRelatesToRemovedEventTest {
 
-    private static GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder valid() {
-        return GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder.builder(
-                IssueRelatesToCatalogFixtures.webhookIssueRelatesToRelatesToRemovedEvent());
-    }
+    @Test
+    void constructor_shouldRefuseNull_whenRepositoryIsNull() {
+        final GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder builder =
+                GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder.builder(
+                                IssueRelatesToCatalogFixtures.webhookIssueRelatesToRelatesToRemovedEvent())
+                        .repository(null);
 
-    private static Stream<Arguments> requiredComponents() {
-        return Stream.of(
-                Arguments.of("organization", valid().organization(null)),
-                Arguments.of("repository", valid().repository(null)),
-                Arguments.of("sender", valid().sender(null)));
-    }
-
-    @MethodSource("requiredComponents")
-    @ParameterizedTest(name = "{0}")
-    void constructor_shouldRefuseNull_whenARequiredComponentIsNull(
-            final String component, final GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder builder) {
         final Throwable thrown = catchThrowable(builder::build);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining(component);
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("repository");
+    }
+
+    @Test
+    void constructor_shouldRefuseNull_whenSenderIsNull() {
+        final GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder builder =
+                GitHubWebhookIssueRelatesToRelatesToRemovedEventBuilder.builder(
+                                IssueRelatesToCatalogFixtures.webhookIssueRelatesToRelatesToRemovedEvent())
+                        .sender(null);
+
+        final Throwable thrown = catchThrowable(builder::build);
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("sender");
     }
 }

@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -60,5 +62,37 @@ class GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueTest {
                 new GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void
+            toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknownHoldsAMap() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown(
+                        Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown[keys=[key]]");
+    }
+
+    @Test
+    void
+            toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknownHoldsAList() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown(
+                        List.of("secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown[type=List]");
+    }
+
+    @Test
+    void
+            toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknownHoldsAFlag() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown(true);
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueUnknown[type=Boolean]");
     }
 }

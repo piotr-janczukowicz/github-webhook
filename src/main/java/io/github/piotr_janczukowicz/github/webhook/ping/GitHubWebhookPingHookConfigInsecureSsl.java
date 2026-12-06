@@ -16,7 +16,7 @@ public sealed interface GitHubWebhookPingHookConfigInsecureSsl
                 GitHubWebhookPingHookConfigInsecureSsl.DecimalValue,
                 GitHubWebhookPingHookConfigInsecureSslUnknown {
 
-    static GitHubWebhookPingHookConfigInsecureSsl of(final String value) {
+    static GitHubWebhookPingHookConfigInsecureSsl of(final GitHubWebhookPingHookConfigInsecureSslText value) {
         return new Text(value);
     }
 
@@ -24,7 +24,8 @@ public sealed interface GitHubWebhookPingHookConfigInsecureSsl
         return new DecimalValue(value);
     }
 
-    record Text(@JsonValue String value) implements GitHubWebhookPingHookConfigInsecureSsl {
+    record Text(@JsonValue GitHubWebhookPingHookConfigInsecureSslText value)
+            implements GitHubWebhookPingHookConfigInsecureSsl {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public Text {
             requireNonNull(value, "value");

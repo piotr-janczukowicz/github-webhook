@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SecretScanningAlertLocationCatalogFixturesTest {
 
     @Test
-    void webhookSecretScanningAlertLocationCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertLocationCreatedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertLocationCreatedEvent fixture =
                 SecretScanningAlertLocationCatalogFixtures.webhookSecretScanningAlertLocationCreatedEvent();
 
@@ -19,7 +19,7 @@ class SecretScanningAlertLocationCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertLocationCreatedLocation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertLocationCreatedLocationIsCopied() {
         final GitHubWebhookSecretScanningAlertLocationCreatedLocation fixture =
                 SecretScanningAlertLocationCatalogFixtures.webhookSecretScanningAlertLocationCreatedLocation();
 
@@ -29,7 +29,7 @@ class SecretScanningAlertLocationCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertLocationCreatedLocationDetails_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertLocationCreatedLocationDetailsIsCopied() {
         final GitHubWebhookSecretScanningAlertLocationCreatedLocationDetails fixture =
                 SecretScanningAlertLocationCatalogFixtures.webhookSecretScanningAlertLocationCreatedLocationDetails();
 

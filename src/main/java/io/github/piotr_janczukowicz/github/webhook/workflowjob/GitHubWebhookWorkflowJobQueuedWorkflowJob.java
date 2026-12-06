@@ -3,22 +3,18 @@ package io.github.piotr_janczukowicz.github.webhook.workflowjob;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookWorkflowJobQueuedWorkflowJob(
         String checkRunUrl,
 
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant completedAt,
-
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String conclusion,
 
         Instant createdAt,
-
         String headSha,
         String htmlUrl,
         long id,
@@ -28,7 +24,6 @@ public record GitHubWebhookWorkflowJobQueuedWorkflowJob(
         int runAttempt,
 
         long runId,
-
         String runUrl,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Long runnerGroupId,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String runnerGroupName,

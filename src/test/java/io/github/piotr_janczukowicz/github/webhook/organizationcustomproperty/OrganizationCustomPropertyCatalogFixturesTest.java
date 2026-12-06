@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class OrganizationCustomPropertyCatalogFixturesTest {
 
     @Test
-    void webhookCustomPropertyForOrganization_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyForOrganizationIsCopied() {
         final GitHubWebhookCustomPropertyForOrganization fixture =
                 OrganizationCustomPropertyCatalogFixtures.webhookCustomPropertyForOrganization();
 
@@ -19,7 +19,7 @@ class OrganizationCustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationCustomPropertyCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationCustomPropertyCreatedEventIsCopied() {
         final GitHubWebhookOrganizationCustomPropertyCreatedEvent fixture =
                 OrganizationCustomPropertyCatalogFixtures.webhookOrganizationCustomPropertyCreatedEvent();
 
@@ -29,7 +29,7 @@ class OrganizationCustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationCustomPropertyDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationCustomPropertyDeletedEventIsCopied() {
         final GitHubWebhookOrganizationCustomPropertyDeletedEvent fixture =
                 OrganizationCustomPropertyCatalogFixtures.webhookOrganizationCustomPropertyDeletedEvent();
 
@@ -39,7 +39,7 @@ class OrganizationCustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationCustomPropertyUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationCustomPropertyUpdatedEventIsCopied() {
         final GitHubWebhookOrganizationCustomPropertyUpdatedEvent fixture =
                 OrganizationCustomPropertyCatalogFixtures.webhookOrganizationCustomPropertyUpdatedEvent();
 

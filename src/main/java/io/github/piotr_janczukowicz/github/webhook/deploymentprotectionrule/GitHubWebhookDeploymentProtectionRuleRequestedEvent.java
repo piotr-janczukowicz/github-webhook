@@ -1,7 +1,6 @@
 package io.github.piotr_janczukowicz.github.webhook.deploymentprotectionrule;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeployment;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookForkRepository;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookOrganizationSimple;
@@ -11,7 +10,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDeploymentProtectionRuleRequestedEvent(
         @Nullable String environment,
         @Nullable String event,

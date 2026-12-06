@@ -71,7 +71,7 @@ final class ProjectsV2CatalogFixtures {
                 .creator(CommonCatalogFixtures.webhookSimpleUser())
                 .title("title")
                 .description("description")
-                .publicValue(true)
+                .isPublic(true)
                 .closedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))

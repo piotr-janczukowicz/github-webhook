@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class ProjectsV2StatusUpdateCatalogFixturesTest {
 
     @Test
-    void webhookProjectsV2StatusUpdateCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateCreatedEventIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateCreatedEvent fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateCreatedEvent();
 
@@ -19,7 +19,7 @@ class ProjectsV2StatusUpdateCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdateDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateDeletedEventIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateDeletedEvent fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateDeletedEvent();
 
@@ -29,7 +29,7 @@ class ProjectsV2StatusUpdateCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdateEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateEditedChangesIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateEditedChanges fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateEditedChanges();
 
@@ -39,7 +39,7 @@ class ProjectsV2StatusUpdateCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdateEditedChangesStartDate_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateEditedChangesStartDateIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateEditedChangesStartDate fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateEditedChangesStartDate();
 
@@ -49,7 +49,7 @@ class ProjectsV2StatusUpdateCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdateEditedChangesStatus_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateEditedChangesStatusIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateEditedChangesStatus fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateEditedChangesStatus();
 
@@ -59,7 +59,7 @@ class ProjectsV2StatusUpdateCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2StatusUpdateEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2StatusUpdateEditedEventIsCopied() {
         final GitHubWebhookProjectsV2StatusUpdateEditedEvent fixture =
                 ProjectsV2StatusUpdateCatalogFixtures.webhookProjectsV2StatusUpdateEditedEvent();
 

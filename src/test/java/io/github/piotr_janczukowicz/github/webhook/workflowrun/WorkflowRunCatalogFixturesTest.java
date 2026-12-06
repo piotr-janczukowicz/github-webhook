@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class WorkflowRunCatalogFixturesTest {
 
     @Test
-    void webhookRepositoryLite_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryLiteIsCopied() {
         final GitHubWebhookRepositoryLite fixture = WorkflowRunCatalogFixtures.webhookRepositoryLite();
 
         assertThat(GitHubWebhookRepositoryLiteBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunIsCopied() {
         final GitHubWebhookWorkflowRun fixture = WorkflowRunCatalogFixtures.webhookWorkflowRun();
 
         assertThat(GitHubWebhookWorkflowRunBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookWorkflowRunCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunCompletedEventIsCopied() {
         final GitHubWebhookWorkflowRunCompletedEvent fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunCompletedEvent();
 
@@ -33,7 +33,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunInProgressEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunInProgressEventIsCopied() {
         final GitHubWebhookWorkflowRunInProgressEvent fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressEvent();
 
@@ -43,7 +43,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunInProgressWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunInProgressWorkflowRunIsCopied() {
         final GitHubWebhookWorkflowRunInProgressWorkflowRun fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressWorkflowRun();
 
@@ -53,7 +53,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunInProgressWorkflowRunHeadRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunInProgressWorkflowRunHeadRepositoryIsCopied() {
         final GitHubWebhookWorkflowRunInProgressWorkflowRunHeadRepository fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressWorkflowRunHeadRepository();
 
@@ -63,7 +63,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunInProgressWorkflowRunRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunInProgressWorkflowRunRepositoryIsCopied() {
         final GitHubWebhookWorkflowRunInProgressWorkflowRunRepository fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunInProgressWorkflowRunRepository();
 
@@ -73,7 +73,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunPullRequestIsCopied() {
         final GitHubWebhookWorkflowRunPullRequest fixture = WorkflowRunCatalogFixtures.webhookWorkflowRunPullRequest();
 
         assertThat(GitHubWebhookWorkflowRunPullRequestBuilder.builder(fixture).build())
@@ -81,7 +81,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunRequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunRequestedEventIsCopied() {
         final GitHubWebhookWorkflowRunRequestedEvent fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunRequestedEvent();
 
@@ -91,7 +91,7 @@ class WorkflowRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowRunRequestedWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowRunRequestedWorkflowRunIsCopied() {
         final GitHubWebhookWorkflowRunRequestedWorkflowRun fixture =
                 WorkflowRunCatalogFixtures.webhookWorkflowRunRequestedWorkflowRun();
 

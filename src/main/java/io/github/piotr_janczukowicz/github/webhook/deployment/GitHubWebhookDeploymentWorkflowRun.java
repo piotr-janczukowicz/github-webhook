@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.deployment;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckRunPullRequest;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunConclusion;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunHeadRepository;
@@ -15,7 +14,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDeploymentWorkflowRun(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser actor,
         @Nullable String artifactsUrl,

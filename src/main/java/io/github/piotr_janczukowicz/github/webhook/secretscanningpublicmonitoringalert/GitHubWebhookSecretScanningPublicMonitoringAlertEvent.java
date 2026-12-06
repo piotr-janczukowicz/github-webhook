@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookSecretScanningPublicMonitoringAlertEvent ex
                 GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEvent,
                 GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEvent,
                 GitHubWebhookSecretScanningPublicMonitoringAlertValidatedEvent,
-                GitHubWebhookSecretScanningPublicMonitoringAlertUnknownActionEvent {}
+                GitHubWebhookSecretScanningPublicMonitoringAlertUnknownEvent {}

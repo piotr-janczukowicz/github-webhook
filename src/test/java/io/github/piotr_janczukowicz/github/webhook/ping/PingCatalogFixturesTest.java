@@ -9,28 +9,28 @@ import org.junit.jupiter.api.Test;
 class PingCatalogFixturesTest {
 
     @Test
-    void webhookHookResponse_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookHookResponseIsCopied() {
         final GitHubWebhookHookResponse fixture = PingCatalogFixtures.webhookHookResponse();
 
         assertThat(GitHubWebhookHookResponseBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPingEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPingEventIsCopied() {
         final GitHubWebhookPingEvent fixture = PingCatalogFixtures.webhookPingEvent();
 
         assertThat(GitHubWebhookPingEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPingHook_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPingHookIsCopied() {
         final GitHubWebhookPingHook fixture = PingCatalogFixtures.webhookPingHook();
 
         assertThat(GitHubWebhookPingHookBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPingHookConfig_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPingHookConfigIsCopied() {
         final GitHubWebhookPingHookConfig fixture = PingCatalogFixtures.webhookPingHookConfig();
 
         assertThat(GitHubWebhookPingHookConfigBuilder.builder(fixture).build()).isEqualTo(fixture);

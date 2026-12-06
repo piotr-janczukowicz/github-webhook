@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DependabotAlertCatalogFixturesTest {
 
     @Test
-    void webhookDependabotAlertAssigneesChangedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertAssigneesChangedEventIsCopied() {
         final GitHubWebhookDependabotAlertAssigneesChangedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertAssigneesChangedEvent();
 
@@ -19,7 +19,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertAutoDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertAutoDismissedEventIsCopied() {
         final GitHubWebhookDependabotAlertAutoDismissedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertAutoDismissedEvent();
 
@@ -29,7 +29,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertAutoReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertAutoReopenedEventIsCopied() {
         final GitHubWebhookDependabotAlertAutoReopenedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertAutoReopenedEvent();
 
@@ -39,7 +39,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertCreatedEventIsCopied() {
         final GitHubWebhookDependabotAlertCreatedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertCreatedEvent();
 
@@ -49,7 +49,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertDismissalRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertDismissalRequestIsCopied() {
         final GitHubWebhookDependabotAlertDismissalRequest fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertDismissalRequest();
 
@@ -59,7 +59,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertDismissalRequestRequester_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertDismissalRequestRequesterIsCopied() {
         final GitHubWebhookDependabotAlertDismissalRequestRequester fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertDismissalRequestRequester();
 
@@ -69,7 +69,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertDismissedEventIsCopied() {
         final GitHubWebhookDependabotAlertDismissedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertDismissedEvent();
 
@@ -79,7 +79,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlert fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlert();
 
@@ -89,7 +89,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertDependency_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertDependencyIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertDependency fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlertDependency();
 
@@ -99,7 +99,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertReachability_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertReachabilityIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertReachability fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlertReachability();
 
@@ -109,7 +109,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertSecurityAdvisory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertSecurityAdvisoryIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityAdvisory fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisory();
 
@@ -119,7 +119,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertSecurityAdvisoryEpss_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertSecurityAdvisoryEpssIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityAdvisoryEpss fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlertSecurityAdvisoryEpss();
 
@@ -129,7 +129,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedAlertSecurityVulnerability_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedAlertSecurityVulnerabilityIsCopied() {
         final GitHubWebhookDependabotAlertFixedAlertSecurityVulnerability fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedAlertSecurityVulnerability();
 
@@ -139,7 +139,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertFixedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertFixedEventIsCopied() {
         final GitHubWebhookDependabotAlertFixedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertFixedEvent();
 
@@ -149,7 +149,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertReintroducedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertReintroducedEventIsCopied() {
         final GitHubWebhookDependabotAlertReintroducedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertReintroducedEvent();
 
@@ -159,7 +159,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertReopenedEventIsCopied() {
         final GitHubWebhookDependabotAlertReopenedEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertReopenedEvent();
 
@@ -169,7 +169,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertWithdrawnAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertWithdrawnAlertIsCopied() {
         final GitHubWebhookDependabotAlertWithdrawnAlert fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnAlert();
 
@@ -179,7 +179,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertWithdrawnAlertDependency_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertWithdrawnAlertDependencyIsCopied() {
         final GitHubWebhookDependabotAlertWithdrawnAlertDependency fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnAlertDependency();
 
@@ -189,7 +189,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertWithdrawnAlertSecurityAdvisory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertWithdrawnAlertSecurityAdvisoryIsCopied() {
         final GitHubWebhookDependabotAlertWithdrawnAlertSecurityAdvisory fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnAlertSecurityAdvisory();
 
@@ -199,7 +199,7 @@ class DependabotAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookDependabotAlertWithdrawnEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDependabotAlertWithdrawnEventIsCopied() {
         final GitHubWebhookDependabotAlertWithdrawnEvent fixture =
                 DependabotAlertCatalogFixtures.webhookDependabotAlertWithdrawnEvent();
 

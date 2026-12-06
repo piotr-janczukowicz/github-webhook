@@ -4,7 +4,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookMilestoneState;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookProjectsV2StatusUpdate;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
@@ -12,7 +11,6 @@ import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookProjectsV2Project(
         long id,
         String nodeId,
@@ -20,7 +18,7 @@ public record GitHubWebhookProjectsV2Project(
         GitHubWebhookSimpleUser creator,
         String title,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
-        @JsonProperty("public") boolean publicValue,
+        @JsonProperty("public") boolean isPublic,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
         Instant createdAt,
         Instant updatedAt,

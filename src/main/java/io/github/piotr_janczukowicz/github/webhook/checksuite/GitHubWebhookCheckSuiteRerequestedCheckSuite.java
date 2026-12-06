@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.checksuite;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckRunPullRequest;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunConclusion;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleCommit;
@@ -12,7 +11,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookCheckSuiteRerequestedCheckSuite(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String after,
         GitHubWebhookCheckSuiteRerequestedCheckSuiteApp app,

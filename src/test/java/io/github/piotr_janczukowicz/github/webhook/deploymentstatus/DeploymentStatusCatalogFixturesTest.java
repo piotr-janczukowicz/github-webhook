@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class DeploymentStatusCatalogFixturesTest {
 
     @Test
-    void webhookApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppIsCopied() {
         final GitHubWebhookApp fixture = DeploymentStatusCatalogFixtures.webhookApp();
 
         assertThat(GitHubWebhookAppBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDeployment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentIsCopied() {
         final GitHubWebhookDeployment fixture = DeploymentStatusCatalogFixtures.webhookDeployment();
 
         assertThat(GitHubWebhookDeploymentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDeploymentStatusCreatedCheckRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentStatusCreatedCheckRunIsCopied() {
         final GitHubWebhookDeploymentStatusCreatedCheckRun fixture =
                 DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedCheckRun();
 
@@ -33,7 +33,7 @@ class DeploymentStatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentStatusCreatedDeploymentStatus_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentStatusCreatedDeploymentStatusIsCopied() {
         final GitHubWebhookDeploymentStatusCreatedDeploymentStatus fixture =
                 DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatus();
 
@@ -43,7 +43,8 @@ class DeploymentStatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubAppIsCopied() {
         final GitHubWebhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp fixture =
                 DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedDeploymentStatusPerformedViaGithubApp();
 
@@ -53,7 +54,7 @@ class DeploymentStatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentStatusCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentStatusCreatedEventIsCopied() {
         final GitHubWebhookDeploymentStatusCreatedEvent fixture =
                 DeploymentStatusCatalogFixtures.webhookDeploymentStatusCreatedEvent();
 
@@ -63,7 +64,7 @@ class DeploymentStatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentWorkflowRunIsCopied() {
         final GitHubWebhookDeploymentWorkflowRun fixture =
                 DeploymentStatusCatalogFixtures.webhookDeploymentWorkflowRun();
 

@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class MergeGroupCatalogFixturesTest {
 
     @Test
-    void webhookMergeGroup_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMergeGroupIsCopied() {
         final GitHubWebhookMergeGroup fixture = MergeGroupCatalogFixtures.webhookMergeGroup();
 
         assertThat(GitHubWebhookMergeGroupBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMergeGroupChecksRequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMergeGroupChecksRequestedEventIsCopied() {
         final GitHubWebhookMergeGroupChecksRequestedEvent fixture =
                 MergeGroupCatalogFixtures.webhookMergeGroupChecksRequestedEvent();
 
@@ -26,7 +26,7 @@ class MergeGroupCatalogFixturesTest {
     }
 
     @Test
-    void webhookMergeGroupDestroyedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMergeGroupDestroyedEventIsCopied() {
         final GitHubWebhookMergeGroupDestroyedEvent fixture =
                 MergeGroupCatalogFixtures.webhookMergeGroupDestroyedEvent();
 
@@ -35,14 +35,14 @@ class MergeGroupCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimpleCommit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleCommitIsCopied() {
         final GitHubWebhookSimpleCommit fixture = MergeGroupCatalogFixtures.webhookSimpleCommit();
 
         assertThat(GitHubWebhookSimpleCommitBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookSimpleCommitAuthor_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleCommitAuthorIsCopied() {
         final GitHubWebhookSimpleCommitAuthor fixture = MergeGroupCatalogFixtures.webhookSimpleCommitAuthor();
 
         assertThat(GitHubWebhookSimpleCommitAuthorBuilder.builder(fixture).build())

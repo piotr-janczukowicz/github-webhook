@@ -12,7 +12,7 @@ public enum GitHubWebhookExemptionRequestMetadataReason {
     FALSE_POSITIVE("false_positive"),
     TESTS("tests"),
     REVOKED("revoked"),
-    FALSE_POSITIVE_WITH_SPACES("false positive"),
+    FALSE_POSITIVE_SPACED("false positive"),
     WON_T_FIX("won't fix"),
     USED_IN_TESTS("used in tests"),
     FIX_STARTED("fix_started"),

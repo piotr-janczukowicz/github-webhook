@@ -27,7 +27,7 @@ final class MetaCatalogFixtures {
                 .active(true)
                 .config(webhookMetaDeletedHookConfig())
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .events(List.of(GitHubWebhookMetaDeletedHookEvent.EMPTY))
+                .events(List.of(GitHubWebhookMetaDeletedHookEvent.ALL))
                 .id(3_000_000_000L)
                 .name("name")
                 .type("type")

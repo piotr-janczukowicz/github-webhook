@@ -4,7 +4,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueActiveLockReason;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAssignee;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAuthorAssociation;
@@ -20,7 +19,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookSimplePullRequest(
         @JsonProperty("_links") GitHubWebhookPullRequestLinks links,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueActiveLockReason activeLockReason,
@@ -32,12 +30,10 @@ public record GitHubWebhookSimplePullRequest(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String body,
 
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
-
         String commentsUrl,
         String commitsUrl,
 
         Instant createdAt,
-
         String diffUrl,
         boolean draft,
         GitHubWebhookSimplePullRequestHead head,
@@ -48,7 +44,6 @@ public record GitHubWebhookSimplePullRequest(
         boolean locked,
 
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant mergedAt,
-
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookSimplePullRequestMilestone milestone,
         String nodeId,
         int number,
@@ -63,7 +58,6 @@ public record GitHubWebhookSimplePullRequest(
         String title,
 
         Instant updatedAt,
-
         String url,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueAssignee user) {
     public GitHubWebhookSimplePullRequest {

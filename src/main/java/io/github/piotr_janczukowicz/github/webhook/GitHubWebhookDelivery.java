@@ -11,13 +11,18 @@ import org.jspecify.annotations.Nullable;
  * as a property. Keep the delivery, not the event, to queue or forward what was received.
  *
  * @param eventName value of the {@code X-GitHub-Event} header, or {@code null} when there was none
+ * @param deliveryId value of the {@code X-GitHub-Delivery} header, or {@code null} when the delivery carries none or
+ *     was decoded without its headers; GitHub sends the same id when it delivers the event again, but neither the id
+ *     nor the event name is covered by the signature, so it is not proof of a repeat: a captured delivery resent with a
+ *     fresh id is accepted
  * @param event the typed event, or an unknown event
- * @param payload the body as a map, with every field, enum value and the {@code action} untouched
+ * @param payload the body as a map, with every field and enum value untouched
  * @param fallbackReason why a known event was kept as an unknown one (the failing property and why, never the body), or
- *     {@code null} when the event decoded as its own record; a genuinely new event or action has none
+ *     {@code null} when the event decoded as its own record; a genuinely new event or selector value has none
  */
 public record GitHubWebhookDelivery(
         @Nullable String eventName,
+        @Nullable String deliveryId,
         GitHubWebhookEvent event,
         Map<String, Object> payload,
         @Nullable String fallbackReason) {
@@ -28,14 +33,13 @@ public record GitHubWebhookDelivery(
     }
 
     /**
-     * Creates a delivery whose event decoded as its own record.
+     * Describes the delivery by its event name and the keys of its payload, with no value, so that logging it does not
+     * write the body.
      *
-     * @param eventName value of the {@code X-GitHub-Event} header, or {@code null} when there was none
-     * @param event the typed event, or an unknown event
-     * @param payload the body as a map
+     * @return the description
      */
-    public GitHubWebhookDelivery(
-            final @Nullable String eventName, final GitHubWebhookEvent event, final Map<String, Object> payload) {
-        this(eventName, event, payload, null);
+    @Override
+    public String toString() {
+        return "GitHubWebhookDelivery[eventName=" + eventName + ", payloadKeys=" + payload.keySet() + "]";
     }
 }

@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookExemptionRequestPushRulesetEvent extends Gi
                 GitHubWebhookExemptionRequestPushRulesetCreatedEvent,
                 GitHubWebhookExemptionRequestPushRulesetResponseDismissedEvent,
                 GitHubWebhookExemptionRequestPushRulesetResponseSubmittedEvent,
-                GitHubWebhookExemptionRequestPushRulesetUnknownActionEvent {}
+                GitHubWebhookExemptionRequestPushRulesetUnknownEvent {}

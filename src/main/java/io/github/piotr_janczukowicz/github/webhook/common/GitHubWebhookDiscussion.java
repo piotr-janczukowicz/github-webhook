@@ -3,18 +3,15 @@ package io.github.piotr_janczukowicz.github.webhook.common;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDiscussion(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String activeLockReason,
 
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant answerChosenAt,
-
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser answerChosenBy,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String answerHtmlUrl,
         @Nullable GitHubWebhookIssueAuthorAssociation authorAssociation,

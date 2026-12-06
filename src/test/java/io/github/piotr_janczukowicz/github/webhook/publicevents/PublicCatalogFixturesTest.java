@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PublicCatalogFixturesTest {
 
     @Test
-    void webhookPublicEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicEventIsCopied() {
         final GitHubWebhookPublicEvent fixture = PublicCatalogFixtures.webhookPublicEvent();
 
         assertThat(GitHubWebhookPublicEventBuilder.builder(fixture).build()).isEqualTo(fixture);

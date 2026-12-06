@@ -24,4 +24,4 @@ public sealed interface GitHubWebhookIssuesEvent extends GitHubWebhookEvent
                 GitHubWebhookIssuesUnlockedEvent,
                 GitHubWebhookIssuesUnpinnedEvent,
                 GitHubWebhookIssuesUntypedEvent,
-                GitHubWebhookIssuesUnknownActionEvent {}
+                GitHubWebhookIssuesUnknownEvent {}

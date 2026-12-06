@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookProjectCardEvent extends GitHubWebhookEvent
                 GitHubWebhookProjectCardDeletedEvent,
                 GitHubWebhookProjectCardEditedEvent,
                 GitHubWebhookProjectCardMovedEvent,
-                GitHubWebhookProjectCardUnknownActionEvent {}
+                GitHubWebhookProjectCardUnknownEvent {}

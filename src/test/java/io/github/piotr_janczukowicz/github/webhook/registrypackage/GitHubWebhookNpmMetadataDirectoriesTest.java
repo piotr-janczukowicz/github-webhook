@@ -2,10 +2,9 @@ package io.github.piotr_janczukowicz.github.webhook.registrypackage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -42,17 +41,6 @@ class GitHubWebhookNpmMetadataDirectoriesTest {
     }
 
     @Test
-    void constructor_shouldCopyFields_whenSourceChanges() {
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("key", null);
-        final GitHubWebhookNpmMetadataDirectories.Fields value = new GitHubWebhookNpmMetadataDirectories.Fields(source);
-
-        source.clear();
-
-        assertThat(value.fields()).containsExactly(entry("key", null));
-    }
-
-    @Test
     void constructor_shouldRefuseNull_whenGitHubWebhookNpmMetadataDirectoriesUnknownValueIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubWebhookNpmMetadataDirectoriesUnknown(null));
 
@@ -64,5 +52,28 @@ class GitHubWebhookNpmMetadataDirectoriesTest {
         final GitHubWebhookNpmMetadataDirectoriesUnknown value = new GitHubWebhookNpmMetadataDirectoriesUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataDirectoriesUnknownHoldsAMap() {
+        final GitHubWebhookNpmMetadataDirectoriesUnknown unknown =
+                new GitHubWebhookNpmMetadataDirectoriesUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataDirectoriesUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataDirectoriesUnknownHoldsAList() {
+        final GitHubWebhookNpmMetadataDirectoriesUnknown unknown =
+                new GitHubWebhookNpmMetadataDirectoriesUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataDirectoriesUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataDirectoriesUnknownHoldsAFlag() {
+        final GitHubWebhookNpmMetadataDirectoriesUnknown unknown = new GitHubWebhookNpmMetadataDirectoriesUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataDirectoriesUnknown[type=Boolean]");
     }
 }

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CustomPropertyCatalogFixturesTest {
 
     @Test
-    void webhookCustomPropertyCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyCreatedEventIsCopied() {
         final GitHubWebhookCustomPropertyCreatedEvent fixture =
                 CustomPropertyCatalogFixtures.webhookCustomPropertyCreatedEvent();
 
@@ -19,7 +19,7 @@ class CustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookCustomPropertyDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyDeletedEventIsCopied() {
         final GitHubWebhookCustomPropertyDeletedEvent fixture =
                 CustomPropertyCatalogFixtures.webhookCustomPropertyDeletedEvent();
 
@@ -29,7 +29,7 @@ class CustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookCustomPropertyPromoteToEnterpriseEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyPromoteToEnterpriseEventIsCopied() {
         final GitHubWebhookCustomPropertyPromoteToEnterpriseEvent fixture =
                 CustomPropertyCatalogFixtures.webhookCustomPropertyPromoteToEnterpriseEvent();
 
@@ -39,7 +39,7 @@ class CustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookCustomPropertyUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyUpdatedEventIsCopied() {
         final GitHubWebhookCustomPropertyUpdatedEvent fixture =
                 CustomPropertyCatalogFixtures.webhookCustomPropertyUpdatedEvent();
 
@@ -49,7 +49,7 @@ class CustomPropertyCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationCustomProperty_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationCustomPropertyIsCopied() {
         final GitHubWebhookOrganizationCustomProperty fixture =
                 CustomPropertyCatalogFixtures.webhookOrganizationCustomProperty();
 

@@ -6,8 +6,8 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum GitHubWebhookProjectsV2ItemContentType {
     ISSUE("Issue"),
-    PULLREQUEST("PullRequest"),
-    DRAFTISSUE("DraftIssue"),
+    PULL_REQUEST("PullRequest"),
+    DRAFT_ISSUE("DraftIssue"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitHubWebhookProjectsV2ItemContentType> VALUE_INDEX = EnumUtils.index(

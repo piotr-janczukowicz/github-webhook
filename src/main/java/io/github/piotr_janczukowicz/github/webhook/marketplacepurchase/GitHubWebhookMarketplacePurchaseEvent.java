@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookMarketplacePurchaseEvent extends GitHubWebh
                 GitHubWebhookMarketplacePurchasePendingChangeCancelledEvent,
                 GitHubWebhookMarketplacePurchasePendingChangeEvent,
                 GitHubWebhookMarketplacePurchasePurchasedEvent,
-                GitHubWebhookMarketplacePurchaseUnknownActionEvent {}
+                GitHubWebhookMarketplacePurchaseUnknownEvent {}

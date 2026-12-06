@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DismissalRequestCodeScanningCatalogFixturesTest {
 
     @Test
-    void webhookDismissalRequestCodeScanningCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestCodeScanningCreatedEventIsCopied() {
         final GitHubWebhookDismissalRequestCodeScanningCreatedEvent fixture =
                 DismissalRequestCodeScanningCatalogFixtures.webhookDismissalRequestCodeScanningCreatedEvent();
 
@@ -19,7 +19,7 @@ class DismissalRequestCodeScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestCodeScanningResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestCodeScanningResponseSubmittedEventIsCopied() {
         final GitHubWebhookDismissalRequestCodeScanningResponseSubmittedEvent fixture =
                 DismissalRequestCodeScanningCatalogFixtures.webhookDismissalRequestCodeScanningResponseSubmittedEvent();
 

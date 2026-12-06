@@ -2,20 +2,18 @@ package io.github.piotr_janczukowicz.github.webhook.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookRepositoryTemplateRepository(
         @Nullable Long id,
         @Nullable String nodeId,
         @Nullable String name,
         @Nullable String fullName,
         @Nullable GitHubWebhookRepositoryTemplateRepositoryOwner owner,
-        @JsonProperty("private") @Nullable Boolean privateValue,
+        @JsonProperty("private") @Nullable Boolean isPrivate,
         @Nullable String htmlUrl,
         @Nullable String description,
         @Nullable Boolean fork,
@@ -81,11 +79,8 @@ public record GitHubWebhookRepositoryTemplateRepository(
         @Nullable String visibility,
 
         @Nullable Instant pushedAt,
-
         @Nullable Instant createdAt,
-
         @Nullable Instant updatedAt,
-
         @Nullable GitHubWebhookRepositoryTemplateRepositoryPermissions permissions,
         @Nullable Boolean allowRebaseMerge,
         @Nullable String tempCloneToken,
@@ -108,14 +103,14 @@ public record GitHubWebhookRepositoryTemplateRepository(
     @Override
     public String toString() {
         return "GitHubWebhookRepositoryTemplateRepository[id=" + id + ", nodeId=" + nodeId + ", name=" + name
-                + ", fullName=" + fullName + ", owner=" + owner + ", privateValue=" + privateValue + ", htmlUrl="
-                + htmlUrl + ", description=" + description + ", fork=" + fork + ", url=" + url + ", archiveUrl="
-                + archiveUrl + ", assigneesUrl=" + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl="
-                + branchesUrl + ", collaboratorsUrl=" + collaboratorsUrl + ", commentsUrl=" + commentsUrl
-                + ", commitsUrl=" + commitsUrl + ", compareUrl=" + compareUrl + ", contentsUrl=" + contentsUrl
-                + ", contributorsUrl=" + contributorsUrl + ", deploymentsUrl=" + deploymentsUrl + ", downloadsUrl="
-                + downloadsUrl + ", eventsUrl=" + eventsUrl + ", forksUrl=" + forksUrl + ", gitCommitsUrl="
-                + gitCommitsUrl + ", gitRefsUrl=" + gitRefsUrl + ", gitTagsUrl=" + gitTagsUrl + ", gitUrl=" + gitUrl
+                + ", fullName=" + fullName + ", owner=" + owner + ", isPrivate=" + isPrivate + ", htmlUrl=" + htmlUrl
+                + ", description=" + description + ", fork=" + fork + ", url=" + url + ", archiveUrl=" + archiveUrl
+                + ", assigneesUrl=" + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl=" + branchesUrl
+                + ", collaboratorsUrl=" + collaboratorsUrl + ", commentsUrl=" + commentsUrl + ", commitsUrl="
+                + commitsUrl + ", compareUrl=" + compareUrl + ", contentsUrl=" + contentsUrl + ", contributorsUrl="
+                + contributorsUrl + ", deploymentsUrl=" + deploymentsUrl + ", downloadsUrl=" + downloadsUrl
+                + ", eventsUrl=" + eventsUrl + ", forksUrl=" + forksUrl + ", gitCommitsUrl=" + gitCommitsUrl
+                + ", gitRefsUrl=" + gitRefsUrl + ", gitTagsUrl=" + gitTagsUrl + ", gitUrl=" + gitUrl
                 + ", issueCommentUrl=" + issueCommentUrl + ", issueEventsUrl=" + issueEventsUrl + ", issuesUrl="
                 + issuesUrl + ", keysUrl=" + keysUrl + ", labelsUrl=" + labelsUrl + ", languagesUrl=" + languagesUrl
                 + ", mergesUrl=" + mergesUrl + ", milestonesUrl=" + milestonesUrl + ", notificationsUrl="

@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookPersonalAccessTokenRequestEvent extends Git
                 GitHubWebhookPersonalAccessTokenRequestCancelledEvent,
                 GitHubWebhookPersonalAccessTokenRequestCreatedEvent,
                 GitHubWebhookPersonalAccessTokenRequestDeniedEvent,
-                GitHubWebhookPersonalAccessTokenRequestUnknownActionEvent {}
+                GitHubWebhookPersonalAccessTokenRequestUnknownEvent {}

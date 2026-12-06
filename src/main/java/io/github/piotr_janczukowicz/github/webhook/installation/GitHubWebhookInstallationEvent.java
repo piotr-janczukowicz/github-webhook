@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookInstallationEvent extends GitHubWebhookEven
                 GitHubWebhookInstallationNewPermissionsAcceptedEvent,
                 GitHubWebhookInstallationSuspendEvent,
                 GitHubWebhookInstallationUnsuspendEvent,
-                GitHubWebhookInstallationUnknownActionEvent {}
+                GitHubWebhookInstallationUnknownEvent {}

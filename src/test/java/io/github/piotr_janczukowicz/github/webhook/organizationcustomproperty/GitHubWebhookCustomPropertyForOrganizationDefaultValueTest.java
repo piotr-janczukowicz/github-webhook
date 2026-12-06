@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -107,5 +108,32 @@ class GitHubWebhookCustomPropertyForOrganizationDefaultValueTest {
                 new GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyForOrganizationDefaultValueUnknownHoldsAMap() {
+        final GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown unknown =
+                new GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyForOrganizationDefaultValueUnknownHoldsAList() {
+        final GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown unknown =
+                new GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyForOrganizationDefaultValueUnknownHoldsAFlag() {
+        final GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown unknown =
+                new GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown(true);
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookCustomPropertyForOrganizationDefaultValueUnknown[type=Boolean]");
     }
 }

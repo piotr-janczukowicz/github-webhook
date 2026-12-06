@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class RepositoryRulesetCatalogFixturesTest {
 
     @Test
-    void webhookActor_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookActorIsCopied() {
         final GitHubWebhookActor fixture = RepositoryRulesetCatalogFixtures.webhookActor();
 
         assertThat(GitHubWebhookActorBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookBranchNamePattern_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchNamePatternIsCopied() {
         final GitHubWebhookBranchNamePattern fixture = RepositoryRulesetCatalogFixtures.webhookBranchNamePattern();
 
         assertThat(GitHubWebhookBranchNamePatternBuilder.builder(fixture).build())
@@ -24,14 +24,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeCoverage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeCoverageIsCopied() {
         final GitHubWebhookCodeCoverage fixture = RepositoryRulesetCatalogFixtures.webhookCodeCoverage();
 
         assertThat(GitHubWebhookCodeCoverageBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCodeCoverageParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeCoverageParametersIsCopied() {
         final GitHubWebhookCodeCoverageParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookCodeCoverageParameters();
 
@@ -40,14 +40,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeQuality_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeQualityIsCopied() {
         final GitHubWebhookCodeQuality fixture = RepositoryRulesetCatalogFixtures.webhookCodeQuality();
 
         assertThat(GitHubWebhookCodeQualityBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCodeQualityParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeQualityParametersIsCopied() {
         final GitHubWebhookCodeQualityParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookCodeQualityParameters();
 
@@ -56,14 +56,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanning_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningIsCopied() {
         final GitHubWebhookCodeScanning fixture = RepositoryRulesetCatalogFixtures.webhookCodeScanning();
 
         assertThat(GitHubWebhookCodeScanningBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCodeScanningParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningParametersIsCopied() {
         final GitHubWebhookCodeScanningParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookCodeScanningParameters();
 
@@ -72,7 +72,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningTool_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningToolIsCopied() {
         final GitHubWebhookCodeScanningTool fixture = RepositoryRulesetCatalogFixtures.webhookCodeScanningTool();
 
         assertThat(GitHubWebhookCodeScanningToolBuilder.builder(fixture).build())
@@ -80,7 +80,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCommitAuthorEmailPattern_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitAuthorEmailPatternIsCopied() {
         final GitHubWebhookCommitAuthorEmailPattern fixture =
                 RepositoryRulesetCatalogFixtures.webhookCommitAuthorEmailPattern();
 
@@ -89,7 +89,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCommitMessagePattern_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitMessagePatternIsCopied() {
         final GitHubWebhookCommitMessagePattern fixture =
                 RepositoryRulesetCatalogFixtures.webhookCommitMessagePattern();
 
@@ -98,7 +98,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCommitterEmailPattern_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitterEmailPatternIsCopied() {
         final GitHubWebhookCommitterEmailPattern fixture =
                 RepositoryRulesetCatalogFixtures.webhookCommitterEmailPattern();
 
@@ -107,7 +107,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCopilotCodeReview_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCopilotCodeReviewIsCopied() {
         final GitHubWebhookCopilotCodeReview fixture = RepositoryRulesetCatalogFixtures.webhookCopilotCodeReview();
 
         assertThat(GitHubWebhookCopilotCodeReviewBuilder.builder(fixture).build())
@@ -115,7 +115,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCopilotCodeReviewParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCopilotCodeReviewParametersIsCopied() {
         final GitHubWebhookCopilotCodeReviewParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookCopilotCodeReviewParameters();
 
@@ -125,21 +125,21 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookCreation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCreationIsCopied() {
         final GitHubWebhookCreation fixture = RepositoryRulesetCatalogFixtures.webhookCreation();
 
         assertThat(GitHubWebhookCreationBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDeletion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeletionIsCopied() {
         final GitHubWebhookDeletion fixture = RepositoryRulesetCatalogFixtures.webhookDeletion();
 
         assertThat(GitHubWebhookDeletionBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDismissalRestriction_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRestrictionIsCopied() {
         final GitHubWebhookDismissalRestriction fixture =
                 RepositoryRulesetCatalogFixtures.webhookDismissalRestriction();
 
@@ -148,7 +148,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookFileExtensionRestriction_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFileExtensionRestrictionIsCopied() {
         final GitHubWebhookFileExtensionRestriction fixture =
                 RepositoryRulesetCatalogFixtures.webhookFileExtensionRestriction();
 
@@ -157,7 +157,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookFileExtensionRestrictionParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFileExtensionRestrictionParametersIsCopied() {
         final GitHubWebhookFileExtensionRestrictionParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookFileExtensionRestrictionParameters();
 
@@ -167,7 +167,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookFilePathRestriction_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFilePathRestrictionIsCopied() {
         final GitHubWebhookFilePathRestriction fixture = RepositoryRulesetCatalogFixtures.webhookFilePathRestriction();
 
         assertThat(GitHubWebhookFilePathRestrictionBuilder.builder(fixture).build())
@@ -175,7 +175,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookFilePathRestrictionParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFilePathRestrictionParametersIsCopied() {
         final GitHubWebhookFilePathRestrictionParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookFilePathRestrictionParameters();
 
@@ -185,7 +185,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookLicenseComplianceScanning_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookLicenseComplianceScanningIsCopied() {
         final GitHubWebhookLicenseComplianceScanning fixture =
                 RepositoryRulesetCatalogFixtures.webhookLicenseComplianceScanning();
 
@@ -195,7 +195,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookMaxFilePathLength_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMaxFilePathLengthIsCopied() {
         final GitHubWebhookMaxFilePathLength fixture = RepositoryRulesetCatalogFixtures.webhookMaxFilePathLength();
 
         assertThat(GitHubWebhookMaxFilePathLengthBuilder.builder(fixture).build())
@@ -203,7 +203,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookMaxFilePathLengthParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMaxFilePathLengthParametersIsCopied() {
         final GitHubWebhookMaxFilePathLengthParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookMaxFilePathLengthParameters();
 
@@ -213,14 +213,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookMaxFileSize_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMaxFileSizeIsCopied() {
         final GitHubWebhookMaxFileSize fixture = RepositoryRulesetCatalogFixtures.webhookMaxFileSize();
 
         assertThat(GitHubWebhookMaxFileSizeBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMaxFileSizeParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMaxFileSizeParametersIsCopied() {
         final GitHubWebhookMaxFileSizeParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookMaxFileSizeParameters();
 
@@ -229,14 +229,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookMergeQueue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMergeQueueIsCopied() {
         final GitHubWebhookMergeQueue fixture = RepositoryRulesetCatalogFixtures.webhookMergeQueue();
 
         assertThat(GitHubWebhookMergeQueueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMergeQueueParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMergeQueueParametersIsCopied() {
         final GitHubWebhookMergeQueueParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookMergeQueueParameters();
 
@@ -245,14 +245,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookNonFastForward_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookNonFastForwardIsCopied() {
         final GitHubWebhookNonFastForward fixture = RepositoryRulesetCatalogFixtures.webhookNonFastForward();
 
         assertThat(GitHubWebhookNonFastForwardBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookOrganizationRulesetConditions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRulesetConditionsIsCopied() {
         final GitHubWebhookOrganizationRulesetConditions fixture =
                 RepositoryRulesetCatalogFixtures.webhookOrganizationRulesetConditions();
 
@@ -262,7 +262,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRulesetConditionsRefName_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRulesetConditionsRefNameIsCopied() {
         final GitHubWebhookOrganizationRulesetConditionsRefName fixture =
                 RepositoryRulesetCatalogFixtures.webhookOrganizationRulesetConditionsRefName();
 
@@ -272,7 +272,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRulesetConditionsRepositoryId_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRulesetConditionsRepositoryIdIsCopied() {
         final GitHubWebhookOrganizationRulesetConditionsRepositoryId fixture =
                 RepositoryRulesetCatalogFixtures.webhookOrganizationRulesetConditionsRepositoryId();
 
@@ -282,7 +282,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRulesetConditionsRepositoryName_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRulesetConditionsRepositoryNameIsCopied() {
         final GitHubWebhookOrganizationRulesetConditionsRepositoryName fixture =
                 RepositoryRulesetCatalogFixtures.webhookOrganizationRulesetConditionsRepositoryName();
 
@@ -292,7 +292,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRulesetConditionsRepositoryProperty_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRulesetConditionsRepositoryPropertyIsCopied() {
         final GitHubWebhookOrganizationRulesetConditionsRepositoryProperty fixture =
                 RepositoryRulesetCatalogFixtures.webhookOrganizationRulesetConditionsRepositoryProperty();
 
@@ -302,14 +302,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestIsCopied() {
         final GitHubWebhookPullRequest fixture = RepositoryRulesetCatalogFixtures.webhookPullRequest();
 
         assertThat(GitHubWebhookPullRequestBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPullRequestParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestParametersIsCopied() {
         final GitHubWebhookPullRequestParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookPullRequestParameters();
 
@@ -318,7 +318,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRuleset_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetIsCopied() {
         final GitHubWebhookRepositoryRuleset fixture = RepositoryRulesetCatalogFixtures.webhookRepositoryRuleset();
 
         assertThat(GitHubWebhookRepositoryRulesetBuilder.builder(fixture).build())
@@ -326,7 +326,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetBypassActor_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetBypassActorIsCopied() {
         final GitHubWebhookRepositoryRulesetBypassActor fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetBypassActor();
 
@@ -336,7 +336,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetConditionsForRefNames_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetConditionsForRefNamesIsCopied() {
         final GitHubWebhookRepositoryRulesetConditionsForRefNames fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetConditionsForRefNames();
 
@@ -346,7 +346,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetCreatedEventIsCopied() {
         final GitHubWebhookRepositoryRulesetCreatedEvent fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetCreatedEvent();
 
@@ -356,7 +356,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetDeletedEventIsCopied() {
         final GitHubWebhookRepositoryRulesetDeletedEvent fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetDeletedEvent();
 
@@ -366,7 +366,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChanges fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChanges();
 
@@ -376,7 +376,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesConditions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesConditionsIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesConditions fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesConditions();
 
@@ -386,7 +386,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesConditionsUpdated_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesConditionsUpdatedIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdated fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesConditionsUpdated();
 
@@ -396,7 +396,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesConditionsUpdatedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesConditionsUpdatedChangesIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesConditionsUpdatedChanges fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesConditionsUpdatedChanges();
 
@@ -406,7 +406,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesRules_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesRulesIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesRules fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesRules();
 
@@ -416,7 +416,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesRulesUpdated_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesRulesUpdatedIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesRulesUpdated fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesRulesUpdated();
 
@@ -426,7 +426,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedChangesRulesUpdatedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedChangesRulesUpdatedChangesIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedChangesRulesUpdatedChanges fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedChangesRulesUpdatedChanges();
 
@@ -436,7 +436,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetEditedEventIsCopied() {
         final GitHubWebhookRepositoryRulesetEditedEvent fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetEditedEvent();
 
@@ -446,7 +446,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetLinks_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetLinksIsCopied() {
         final GitHubWebhookRepositoryRulesetLinks fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetLinks();
 
@@ -455,7 +455,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetLinksHtml_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetLinksHtmlIsCopied() {
         final GitHubWebhookRepositoryRulesetLinksHtml fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetLinksHtml();
 
@@ -465,7 +465,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRulesetPropertyTargetingDefinition_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRulesetPropertyTargetingDefinitionIsCopied() {
         final GitHubWebhookRepositoryRulesetPropertyTargetingDefinition fixture =
                 RepositoryRulesetCatalogFixtures.webhookRepositoryRulesetPropertyTargetingDefinition();
 
@@ -475,7 +475,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredDeployments_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredDeploymentsIsCopied() {
         final GitHubWebhookRequiredDeployments fixture = RepositoryRulesetCatalogFixtures.webhookRequiredDeployments();
 
         assertThat(GitHubWebhookRequiredDeploymentsBuilder.builder(fixture).build())
@@ -483,7 +483,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredDeploymentsParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredDeploymentsParametersIsCopied() {
         final GitHubWebhookRequiredDeploymentsParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookRequiredDeploymentsParameters();
 
@@ -493,7 +493,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredLinearHistory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredLinearHistoryIsCopied() {
         final GitHubWebhookRequiredLinearHistory fixture =
                 RepositoryRulesetCatalogFixtures.webhookRequiredLinearHistory();
 
@@ -502,7 +502,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredReviewerConfiguration_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredReviewerConfigurationIsCopied() {
         final GitHubWebhookRequiredReviewerConfiguration fixture =
                 RepositoryRulesetCatalogFixtures.webhookRequiredReviewerConfiguration();
 
@@ -512,7 +512,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredSignatures_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredSignaturesIsCopied() {
         final GitHubWebhookRequiredSignatures fixture = RepositoryRulesetCatalogFixtures.webhookRequiredSignatures();
 
         assertThat(GitHubWebhookRequiredSignaturesBuilder.builder(fixture).build())
@@ -520,7 +520,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredStatusChecks_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredStatusChecksIsCopied() {
         final GitHubWebhookRequiredStatusChecks fixture =
                 RepositoryRulesetCatalogFixtures.webhookRequiredStatusChecks();
 
@@ -529,7 +529,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookRequiredStatusChecksParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRequiredStatusChecksParametersIsCopied() {
         final GitHubWebhookRequiredStatusChecksParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookRequiredStatusChecksParameters();
 
@@ -539,14 +539,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookReviewer_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookReviewerIsCopied() {
         final GitHubWebhookReviewer fixture = RepositoryRulesetCatalogFixtures.webhookReviewer();
 
         assertThat(GitHubWebhookReviewerBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookStatusCheckConfiguration_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCheckConfigurationIsCopied() {
         final GitHubWebhookStatusCheckConfiguration fixture =
                 RepositoryRulesetCatalogFixtures.webhookStatusCheckConfiguration();
 
@@ -555,14 +555,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookTagNamePattern_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTagNamePatternIsCopied() {
         final GitHubWebhookTagNamePattern fixture = RepositoryRulesetCatalogFixtures.webhookTagNamePattern();
 
         assertThat(GitHubWebhookTagNamePatternBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTagNamePatternParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTagNamePatternParametersIsCopied() {
         final GitHubWebhookTagNamePatternParameters fixture =
                 RepositoryRulesetCatalogFixtures.webhookTagNamePatternParameters();
 
@@ -571,14 +571,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookUpdate_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUpdateIsCopied() {
         final GitHubWebhookUpdate fixture = RepositoryRulesetCatalogFixtures.webhookUpdate();
 
         assertThat(GitHubWebhookUpdateBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookUpdateParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUpdateParametersIsCopied() {
         final GitHubWebhookUpdateParameters fixture = RepositoryRulesetCatalogFixtures.webhookUpdateParameters();
 
         assertThat(GitHubWebhookUpdateParametersBuilder.builder(fixture).build())
@@ -586,7 +586,7 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowFileReference_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowFileReferenceIsCopied() {
         final GitHubWebhookWorkflowFileReference fixture =
                 RepositoryRulesetCatalogFixtures.webhookWorkflowFileReference();
 
@@ -595,14 +595,14 @@ class RepositoryRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflows_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowsIsCopied() {
         final GitHubWebhookWorkflows fixture = RepositoryRulesetCatalogFixtures.webhookWorkflows();
 
         assertThat(GitHubWebhookWorkflowsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookWorkflowsParameters_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowsParametersIsCopied() {
         final GitHubWebhookWorkflowsParameters fixture = RepositoryRulesetCatalogFixtures.webhookWorkflowsParameters();
 
         assertThat(GitHubWebhookWorkflowsParametersBuilder.builder(fixture).build())

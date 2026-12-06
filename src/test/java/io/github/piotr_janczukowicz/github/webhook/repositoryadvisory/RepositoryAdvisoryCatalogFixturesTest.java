@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class RepositoryAdvisoryCatalogFixturesTest {
 
     @Test
-    void webhookRepositoryAdvisoryPublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryPublishedEventIsCopied() {
         final GitHubWebhookRepositoryAdvisoryPublishedEvent fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryPublishedEvent();
 
@@ -19,7 +19,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedEventIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedEvent fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedEvent();
 
@@ -29,7 +29,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisoryIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisory fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisory();
 
@@ -39,7 +39,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisoryCredit();
 
@@ -49,7 +49,8 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailedIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisoryCreditsDetailed();
 
@@ -59,7 +60,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisorySubmissionIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisorySubmission();
 
@@ -69,7 +70,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability fixture =
                 RepositoryAdvisoryCatalogFixtures.webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerability();
 
@@ -79,7 +80,8 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityPackage_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityPackageIsCopied() {
         final GitHubWebhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityPackage fixture =
                 RepositoryAdvisoryCatalogFixtures
                         .webhookRepositoryAdvisoryReportedRepositoryAdvisoryVulnerabilityPackage();
@@ -90,7 +92,7 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimpleRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimpleRepositoryIsCopied() {
         final GitHubWebhookSimpleRepository fixture = RepositoryAdvisoryCatalogFixtures.webhookSimpleRepository();
 
         assertThat(GitHubWebhookSimpleRepositoryBuilder.builder(fixture).build())
@@ -98,14 +100,14 @@ class RepositoryAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamIsCopied() {
         final GitHubWebhookTeam fixture = RepositoryAdvisoryCatalogFixtures.webhookTeam();
 
         assertThat(GitHubWebhookTeamBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamPermissionsIsCopied() {
         final GitHubWebhookTeamPermissions fixture = RepositoryAdvisoryCatalogFixtures.webhookTeamPermissions();
 
         assertThat(GitHubWebhookTeamPermissionsBuilder.builder(fixture).build()).isEqualTo(fixture);

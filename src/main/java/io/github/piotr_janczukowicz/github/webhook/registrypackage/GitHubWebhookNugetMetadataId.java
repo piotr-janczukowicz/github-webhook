@@ -5,7 +5,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 import io.github.piotr_janczukowicz.json.ValueUnion;
-import io.github.piotr_janczukowicz.util.MapUtils;
 import java.util.Map;
 
 @ValueUnion(
@@ -41,7 +40,7 @@ public sealed interface GitHubWebhookNugetMetadataId
     record Fields(@JsonValue Map<String, Object> fields) implements GitHubWebhookNugetMetadataId {
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
         public Fields {
-            fields = MapUtils.copyWithNullValues(requireNonNull(fields, "fields"));
+            requireNonNull(fields, "fields");
         }
     }
 

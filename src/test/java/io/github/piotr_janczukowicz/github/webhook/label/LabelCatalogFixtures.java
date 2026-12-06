@@ -12,7 +12,7 @@ final class LabelCatalogFixtures {
     static GitHubWebhookArchivedLabel webhookArchivedLabel() {
         return GitHubWebhookArchivedLabelBuilder.builder()
                 .color("color")
-                .defaultValue(true)
+                .isDefault(true)
                 .description("description")
                 .archivedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .archivedBy(CommonCatalogFixtures.webhookSimpleUser())

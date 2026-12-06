@@ -3,14 +3,10 @@ module io.github.piotr_janczukowicz.githubwebhook {
     requires transitive tools.jackson.databind;
     requires org.slf4j;
     requires org.jspecify;
-    requires static io.soabase.recordbuilder.core;
     requires static java.compiler;
     requires static jdk.httpserver; // the example endpoint is the only user
 
     exports io.github.piotr_janczukowicz.github.webhook;
-
-    opens io.github.piotr_janczukowicz.github.webhook.json to
-            tools.jackson.databind;
 
     // generated:exports begin
     exports io.github.piotr_janczukowicz.github.webhook.branchprotectionconfiguration;

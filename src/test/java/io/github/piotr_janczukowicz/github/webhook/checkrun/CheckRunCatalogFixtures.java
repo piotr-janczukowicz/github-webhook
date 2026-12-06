@@ -14,7 +14,7 @@ final class CheckRunCatalogFixtures {
 
     static GitHubWebhookCheckRun webhookCheckRun() {
         return GitHubWebhookCheckRunBuilder.builder()
-                .app(CommonCatalogFixtures.webhookGitHubApp())
+                .app(CommonCatalogFixtures.webhookIntegration())
                 .checkSuite(webhookCheckRunCheckSuite())
                 .completedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .conclusion(GitHubWebhookCheckRunConclusion.WAITING)
@@ -37,7 +37,7 @@ final class CheckRunCatalogFixtures {
     static GitHubWebhookCheckRunCheckSuite webhookCheckRunCheckSuite() {
         return GitHubWebhookCheckRunCheckSuiteBuilder.builder()
                 .after("d6fde92930d4715a2b49857d24b940956b26d2d3")
-                .app(CommonCatalogFixtures.webhookGitHubApp())
+                .app(CommonCatalogFixtures.webhookIntegration())
                 .before("146e867f55c26428e5f9fade55a9bbf5e95a7912")
                 .conclusion(GitHubWebhookCheckRunCheckSuiteConclusion.SUCCESS)
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
@@ -140,7 +140,7 @@ final class CheckRunCatalogFixtures {
                 .repositoryUrl("https://api.github.com/repos/octocat/example")
                 .transientEnvironment(true)
                 .productionEnvironment(true)
-                .performedViaGithubApp(CommonCatalogFixtures.webhookGitHubApp())
+                .performedViaGithubApp(CommonCatalogFixtures.webhookIntegration())
                 .build();
     }
 
@@ -151,7 +151,7 @@ final class CheckRunCatalogFixtures {
                 .name("Hello-World")
                 .fullName("octocat/Hello-World")
                 .owner(CommonCatalogFixtures.webhookSimpleUser())
-                .privateValue(true)
+                .isPrivate(true)
                 .htmlUrl("https://github.com/octocat/Hello-World")
                 .description("This your first repo!")
                 .fork(true)

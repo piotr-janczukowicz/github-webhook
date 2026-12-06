@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookIssueCommentEvent extends GitHubWebhookEven
                 GitHubWebhookIssueCommentEditedEvent,
                 GitHubWebhookIssueCommentPinnedEvent,
                 GitHubWebhookIssueCommentUnpinnedEvent,
-                GitHubWebhookIssueCommentUnknownActionEvent {}
+                GitHubWebhookIssueCommentUnknownEvent {}

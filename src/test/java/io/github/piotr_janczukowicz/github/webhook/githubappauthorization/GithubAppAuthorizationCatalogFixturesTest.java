@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class GithubAppAuthorizationCatalogFixturesTest {
 
     @Test
-    void webhookGithubAppAuthorizationRevokedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookGithubAppAuthorizationRevokedEventIsCopied() {
         final GitHubWebhookGithubAppAuthorizationRevokedEvent fixture =
                 GithubAppAuthorizationCatalogFixtures.webhookGithubAppAuthorizationRevokedEvent();
 

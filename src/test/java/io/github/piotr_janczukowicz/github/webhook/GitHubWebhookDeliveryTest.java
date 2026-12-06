@@ -4,32 +4,40 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
 class GitHubWebhookDeliveryTest {
 
-    private static final GitHubWebhookEvent EVENT = new GitHubWebhookUnknownEvent("x", Map.of());
-
     @Test
-    void constructor_shouldThrowNullPointerException_whenEventNull() {
-        final Throwable thrown = catchThrowable(() -> new GitHubWebhookDelivery("x", null, Map.of()));
+    void constructor_shouldRefuseNull_whenEventIsNull() {
+        final Throwable thrown = catchThrowable(() -> new GitHubWebhookDelivery("push", null, null, Map.of(), null));
 
         assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("event");
     }
 
     @Test
-    void constructor_shouldHaveNoFallbackReason_whenCreatedWithoutOne() {
-        final GitHubWebhookDelivery delivery = new GitHubWebhookDelivery("x", EVENT, Map.of());
+    void constructor_shouldRefuseNull_whenPayloadIsNull() {
+        final GitHubWebhookEvent event = new GitHubWebhookUnknownEvent(null, Map.of());
 
-        assertThat(delivery.fallbackReason()).isNull();
+        final Throwable thrown = catchThrowable(() -> new GitHubWebhookDelivery("push", null, event, null, null));
+
+        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("payload");
     }
 
     @Test
-    void constructor_shouldThrowNullPointerException_whenPayloadNull() {
-        final Throwable thrown = catchThrowable(() -> new GitHubWebhookDelivery("x", EVENT, null));
+    void toString_shouldNameTheEventAndThePayloadKeysWithoutValues_whenThePayloadHoldsASecret() {
+        final Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("zen", "ghp_SECRETVALUE1234567890");
+        payload.put("hook", Map.of("secret", "ghp_NESTEDSECRET1234567890"));
+        final GitHubWebhookEvent event = new GitHubWebhookUnknownEvent("ping", payload);
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class).hasMessageContaining("payload");
+        final String text = new GitHubWebhookDelivery("ping", "id-1", event, payload, null).toString();
+
+        assertThat(text)
+                .isEqualTo("GitHubWebhookDelivery[eventName=ping, payloadKeys=[zen, hook]]")
+                .doesNotContain("SECRET");
     }
 }

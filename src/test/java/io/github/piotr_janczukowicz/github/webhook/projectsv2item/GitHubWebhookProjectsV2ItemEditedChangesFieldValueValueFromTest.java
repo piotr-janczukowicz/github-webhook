@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -49,5 +51,32 @@ class GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromTest {
                 new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknownHoldsAMap() {
+        final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown unknown =
+                new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknownHoldsAList() {
+        final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown unknown =
+                new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknownHoldsAFlag() {
+        final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown unknown =
+                new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown(true);
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromUnknown[type=Boolean]");
     }
 }

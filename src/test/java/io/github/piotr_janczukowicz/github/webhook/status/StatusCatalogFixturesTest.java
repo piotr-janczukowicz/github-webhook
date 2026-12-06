@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class StatusCatalogFixturesTest {
 
     @Test
-    void webhookCommitter_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitterIsCopied() {
         final GitHubWebhookCommitter fixture = StatusCatalogFixtures.webhookCommitter();
 
         assertThat(GitHubWebhookCommitterBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookStatusBranch_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusBranchIsCopied() {
         final GitHubWebhookStatusBranch fixture = StatusCatalogFixtures.webhookStatusBranch();
 
         assertThat(GitHubWebhookStatusBranchBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookStatusBranchCommit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusBranchCommitIsCopied() {
         final GitHubWebhookStatusBranchCommit fixture = StatusCatalogFixtures.webhookStatusBranchCommit();
 
         assertThat(GitHubWebhookStatusBranchCommitBuilder.builder(fixture).build())
@@ -31,14 +31,14 @@ class StatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookStatusCommit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCommitIsCopied() {
         final GitHubWebhookStatusCommit fixture = StatusCatalogFixtures.webhookStatusCommit();
 
         assertThat(GitHubWebhookStatusCommitBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookStatusCommitParent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCommitParentIsCopied() {
         final GitHubWebhookStatusCommitParent fixture = StatusCatalogFixtures.webhookStatusCommitParent();
 
         assertThat(GitHubWebhookStatusCommitParentBuilder.builder(fixture).build())
@@ -46,7 +46,7 @@ class StatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookStatusCommitValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCommitValueIsCopied() {
         final GitHubWebhookStatusCommitValue fixture = StatusCatalogFixtures.webhookStatusCommitValue();
 
         assertThat(GitHubWebhookStatusCommitValueBuilder.builder(fixture).build())
@@ -54,7 +54,7 @@ class StatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookStatusCommitValueTree_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCommitValueTreeIsCopied() {
         final GitHubWebhookStatusCommitValueTree fixture = StatusCatalogFixtures.webhookStatusCommitValueTree();
 
         assertThat(GitHubWebhookStatusCommitValueTreeBuilder.builder(fixture).build())
@@ -62,7 +62,7 @@ class StatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookStatusCommitValueVerification_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusCommitValueVerificationIsCopied() {
         final GitHubWebhookStatusCommitValueVerification fixture =
                 StatusCatalogFixtures.webhookStatusCommitValueVerification();
 
@@ -72,14 +72,14 @@ class StatusCatalogFixturesTest {
     }
 
     @Test
-    void webhookStatusEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStatusEventIsCopied() {
         final GitHubWebhookStatusEvent fixture = StatusCatalogFixtures.webhookStatusEvent();
 
         assertThat(GitHubWebhookStatusEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookUser_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookUserIsCopied() {
         final GitHubWebhookUser fixture = StatusCatalogFixtures.webhookUser();
 
         assertThat(GitHubWebhookUserBuilder.builder(fixture).build()).isEqualTo(fixture);

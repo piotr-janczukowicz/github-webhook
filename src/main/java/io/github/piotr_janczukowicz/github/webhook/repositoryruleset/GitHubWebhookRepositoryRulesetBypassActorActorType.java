@@ -6,13 +6,13 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum GitHubWebhookRepositoryRulesetBypassActorActorType {
     INTEGRATION("Integration"),
-    ORGANIZATIONADMIN("OrganizationAdmin"),
-    REPOSITORYROLE("RepositoryRole"),
+    ORGANIZATION_ADMIN("OrganizationAdmin"),
+    REPOSITORY_ROLE("RepositoryRole"),
     TEAM("Team"),
-    DEPLOYKEY("DeployKey"),
+    DEPLOY_KEY("DeployKey"),
     USER("User"),
-    ENTERPRISEOWNER("EnterpriseOwner"),
-    ENTERPRISEROLE("EnterpriseRole"),
+    ENTERPRISE_OWNER("EnterpriseOwner"),
+    ENTERPRISE_ROLE("EnterpriseRole"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitHubWebhookRepositoryRulesetBypassActorActorType> VALUE_INDEX =

@@ -5,4 +5,4 @@ import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookEvent;
 public sealed interface GitHubWebhookMergeGroupEvent extends GitHubWebhookEvent
         permits GitHubWebhookMergeGroupChecksRequestedEvent,
                 GitHubWebhookMergeGroupDestroyedEvent,
-                GitHubWebhookMergeGroupUnknownActionEvent {}
+                GitHubWebhookMergeGroupUnknownEvent {}

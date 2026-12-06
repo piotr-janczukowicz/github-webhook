@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookTeamEvent extends GitHubWebhookEvent
                 GitHubWebhookTeamDeletedEvent,
                 GitHubWebhookTeamEditedEvent,
                 GitHubWebhookTeamRemovedFromRepositoryEvent,
-                GitHubWebhookTeamUnknownActionEvent {}
+                GitHubWebhookTeamUnknownEvent {}

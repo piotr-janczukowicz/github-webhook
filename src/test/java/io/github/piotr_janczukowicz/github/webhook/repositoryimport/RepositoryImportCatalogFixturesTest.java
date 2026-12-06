@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class RepositoryImportCatalogFixturesTest {
 
     @Test
-    void webhookRepositoryImportEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryImportEventIsCopied() {
         final GitHubWebhookRepositoryImportEvent fixture =
                 RepositoryImportCatalogFixtures.webhookRepositoryImportEvent();
 

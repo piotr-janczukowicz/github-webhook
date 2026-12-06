@@ -2,6 +2,7 @@ package io.github.piotr_janczukowicz.github.webhook.projectsv2item;
 
 import io.github.piotr_janczukowicz.github.webhook.common.CommonCatalogFixtures;
 import java.time.Instant;
+import java.time.LocalDate;
 
 final class ProjectsV2ItemCatalogFixtures {
 
@@ -145,7 +146,7 @@ final class ProjectsV2ItemCatalogFixtures {
                 .title("title")
                 .titleHtml("title_html")
                 .duration(1.5)
-                .startDate("start_date")
+                .startDate(LocalDate.parse("2026-01-01"))
                 .completed(true)
                 .build();
     }

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SecretScanningAlertCatalogFixturesTest {
 
     @Test
-    void webhookSecretScanningAlertAssignedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertAssignedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertAssignedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertAssignedEvent();
 
@@ -19,7 +19,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertCreatedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertCreatedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertCreatedEvent();
 
@@ -29,7 +29,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertMetadataCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertMetadataCreatedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertMetadataCreatedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertMetadataCreatedEvent();
 
@@ -39,7 +39,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertMetadataRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertMetadataRemovedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertMetadataRemovedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertMetadataRemovedEvent();
 
@@ -49,7 +49,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertPubliclyLeakedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertPubliclyLeakedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertPubliclyLeakedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertPubliclyLeakedEvent();
 
@@ -59,7 +59,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertReopenedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertReopenedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertReopenedEvent();
 
@@ -69,7 +69,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertResolvedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertResolvedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertResolvedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertResolvedEvent();
 
@@ -79,7 +79,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertUnassignedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertUnassignedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertUnassignedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertUnassignedEvent();
 
@@ -89,7 +89,7 @@ class SecretScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningAlertValidatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningAlertValidatedEventIsCopied() {
         final GitHubWebhookSecretScanningAlertValidatedEvent fixture =
                 SecretScanningAlertCatalogFixtures.webhookSecretScanningAlertValidatedEvent();
 

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DeployKeyCatalogFixturesTest {
 
     @Test
-    void webhookDeployKeyCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeployKeyCreatedEventIsCopied() {
         final GitHubWebhookDeployKeyCreatedEvent fixture = DeployKeyCatalogFixtures.webhookDeployKeyCreatedEvent();
 
         assertThat(GitHubWebhookDeployKeyCreatedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class DeployKeyCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeployKeyCreatedKey_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeployKeyCreatedKeyIsCopied() {
         final GitHubWebhookDeployKeyCreatedKey fixture = DeployKeyCatalogFixtures.webhookDeployKeyCreatedKey();
 
         assertThat(GitHubWebhookDeployKeyCreatedKeyBuilder.builder(fixture).build())
@@ -25,7 +25,7 @@ class DeployKeyCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeployKeyDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeployKeyDeletedEventIsCopied() {
         final GitHubWebhookDeployKeyDeletedEvent fixture = DeployKeyCatalogFixtures.webhookDeployKeyDeletedEvent();
 
         assertThat(GitHubWebhookDeployKeyDeletedEventBuilder.builder(fixture).build())

@@ -1,15 +1,13 @@
 package io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Flavors({GitHubWebhookFlavor.GHEC})
-@RecordBuilder
+@Flavors(GitHubWebhookFlavor.GHEC)
 public record GitHubWebhookPublicMonitoringAlertWebhookAttributionSecretAuthor(
         @Nullable String name,
         @Nullable String email,
@@ -33,5 +31,4 @@ public record GitHubWebhookPublicMonitoringAlertWebhookAttributionSecretAuthor(
         @Nullable Boolean siteAdmin,
 
         @Nullable Instant starredAt,
-
         @Nullable String userViewType) {}

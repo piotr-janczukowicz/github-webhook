@@ -331,7 +331,7 @@
     "requester_comment": "requester_comment",
     "metadata": {
       "label": "label",
-      "reason": "fixed_later"
+      "reason": "amendment"
     },
     "expires_at": "2026-01-01T00:00:00Z",
     "created_at": "2026-01-01T00:00:00Z",

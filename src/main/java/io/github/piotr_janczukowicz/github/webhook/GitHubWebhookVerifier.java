@@ -2,12 +2,10 @@ package io.github.piotr_janczukowicz.github.webhook;
 
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
+import io.github.piotr_janczukowicz.webhook.internal.HexSignature;
+import io.github.piotr_janczukowicz.webhook.internal.Verdict;
 import java.nio.charset.StandardCharsets;
-import java.security.GeneralSecurityException;
-import java.security.MessageDigest;
-import java.util.HexFormat;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,18 +19,11 @@ import org.slf4j.LoggerFactory;
  * was right.
  *
  * <p>A verifier holds one webhook secret: the key is prepared once, and each call only runs the HMAC. Build it once,
- * for example at start-up, and share it between threads; it is thread-safe and keeps no per-thread state.
- *
- * <p>Thread safety: the verifier keeps one keyed {@link Mac} as a prototype that is never used to compute anything.
- * After {@code init} it is not mutated, and each call only {@code clone()}s it, which reads it, and runs the HMAC on
- * the private copy. A provider whose {@code Mac} cannot be cloned is detected once, when the verifier is built; every
- * call then gets a fresh, freshly keyed {@code Mac} instead.
+ * for example at start-up, and share it between threads; it is thread-safe.
  *
  * <pre>{@code
  * GitHubWebhookVerifier verifier = GitHubWebhookVerifier.of(secret);
- * byte[] body = request.readBody();
- * String header = request.header("X-Hub-Signature-256");
- * if (!verifier.isValid(body, header)) {
+ * if (!verifier.isValid(request::header, request.readBody())) {
  *     // answer 401 and do not process the delivery
  * }
  * }</pre>
@@ -42,141 +33,57 @@ import org.slf4j.LoggerFactory;
  */
 public final class GitHubWebhookVerifier {
 
+    static final String SIGNATURE_HEADER = "X-Hub-Signature-256";
+
     private static final Logger LOG = LoggerFactory.getLogger(GitHubWebhookVerifier.class);
-    private static final String PARAM_SECRET = "secret";
     private static final String PREFIX = "sha256=";
-    private static final String HMAC_ALGORITHM = "HmacSHA256";
-    private static final HexFormat HEX = HexFormat.of();
 
-    private final SecretKeySpec key;
-    private final String algorithm;
-    // Keyed once and never used for update/doFinal, so it is never mutated after init and clone() only reads it.
-    // Null when the provider's Mac cannot be cloned.
-    private final @Nullable Mac prototype;
+    private final HexSignature signature;
 
-    private GitHubWebhookVerifier(final SecretKeySpec key, final String algorithm, final @Nullable Mac prototype) {
-        this.key = key;
-        this.algorithm = algorithm;
-        this.prototype = prototype;
+    private GitHubWebhookVerifier(final HexSignature signature) {
+        this.signature = signature;
     }
 
     /**
      * Verifier for deliveries signed with {@code secret}.
      *
      * @param secret the webhook secret
-     * @return verifier, safe to share between threads
+     * @return the verifier
      * @throws NullPointerException if {@code secret} is {@code null}
      * @throws IllegalArgumentException if {@code secret} is empty
-     * @throws IllegalStateException if this JVM cannot compute HMAC-SHA256
      */
     public static GitHubWebhookVerifier of(final String secret) {
-        requireNonNull(secret, PARAM_SECRET);
-        return withAlgorithm(secret.getBytes(StandardCharsets.UTF_8), HMAC_ALGORITHM);
+        return new GitHubWebhookVerifier(
+                HexSignature.of(PREFIX, requireNonNull(secret, "secret").getBytes(StandardCharsets.UTF_8)));
     }
 
     /**
-     * Verifier for deliveries signed with {@code secret}, for a secret that is held as bytes. The array is copied.
+     * Whether the delivery passes this check.
      *
-     * @param secret the webhook secret
-     * @return verifier, safe to share between threads
-     * @throws NullPointerException if {@code secret} is {@code null}
-     * @throws IllegalArgumentException if {@code secret} is empty
-     * @throws IllegalStateException if this JVM cannot compute HMAC-SHA256
+     * @param header the value of a request header by its name, as GitHub documents it, or {@code null} when absent; the
+     *     lookup decides whether names compare without regard to case
+     * @param body the raw request body, exactly as received
+     * @return {@code true} only for a well-formed {@code sha256=<hex>} header that is the signature of the body
+     * @throws NullPointerException if an argument is {@code null}
      */
-    public static GitHubWebhookVerifier of(final byte[] secret) {
-        return withAlgorithm(requireNonNull(secret, PARAM_SECRET), HMAC_ALGORITHM);
+    public boolean isValid(final Function<String, @Nullable String> header, final byte[] body) {
+        return verdict(header, body).isAccepted(LOG);
     }
 
     /**
-     * Whether {@code signatureHeader} is the signature of {@code payload}.
+     * The {@code X-Hub-Signature-256} header GitHub would send for a delivery: {@code sha256=<lowercase hex>}. Useful
+     * to test a webhook receiver.
      *
-     * @param payload raw request body, exactly as received
-     * @param signatureHeader value of the {@code X-Hub-Signature-256} header, or {@code null} when it is missing
-     * @return {@code true} only for a well-formed {@code sha256=<hex>} header that matches; {@code false} for a
-     *     missing, malformed or wrong signature
-     * @throws NullPointerException if {@code payload} is {@code null}
+     * @param body the request body
+     * @return the signature header
+     * @throws NullPointerException if {@code body} is {@code null}
      */
-    public boolean isValid(final byte[] payload, final @Nullable String signatureHeader) {
-        requireNonNull(payload, "payload");
-        if (signatureHeader == null || !signatureHeader.startsWith(PREFIX)) {
-            logRejected(signatureHeader == null ? "the header is missing" : "the header does not start with sha256=");
-            return false;
-        }
-        final byte[] provided;
-        try {
-            provided = HEX.parseHex(signatureHeader.substring(PREFIX.length()));
-        } catch (final IllegalArgumentException malformed) {
-            logRejected("the signature is not valid hex");
-            return false;
-        }
-        final boolean isValid = MessageDigest.isEqual(hmac(payload), provided);
-        if (!isValid) {
-            logRejected("the signature does not match the " + payload.length
-                    + " byte payload (wrong secret, or the body" + " was changed before it was verified)");
-        }
-        return isValid;
+    public String sign(final byte[] body) {
+        return signature.sign(body);
     }
 
-    /**
-     * The header value GitHub would send for {@code payload}: {@code sha256=<lowercase hex>}. Useful to test a webhook
-     * receiver.
-     *
-     * @param payload request body
-     * @return signature header value
-     * @throws NullPointerException if {@code payload} is {@code null}
-     */
-    public String sign(final byte[] payload) {
-        requireNonNull(payload, "payload");
-        return PREFIX + HEX.formatHex(hmac(payload));
-    }
-
-    // The algorithm is a parameter only so that the failure path, which no real JVM takes, can be tested.
-    static GitHubWebhookVerifier withAlgorithm(final byte[] secret, final String algorithm) {
-        if (secret.length == 0) {
-            throw new IllegalArgumentException("secret must not be empty");
-        }
-        final SecretKeySpec key = new SecretKeySpec(secret, algorithm);
-        // Fails here, not on the first delivery, when the algorithm is missing.
-        final Mac mac = newMac(key, algorithm);
-        return new GitHubWebhookVerifier(key, algorithm, isCloneable(mac) ? mac : null);
-    }
-
-    private static void logRejected(final String reason) {
-        LOG.atDebug()
-                .setMessage("Webhook signature rejected: {}")
-                .addArgument(reason)
-                .log();
-    }
-
-    // Decided once: a clone of a keyed Mac is a ready, independent Mac, so a call skips provider lookup and init.
-    private static boolean isCloneable(final Mac mac) {
-        try {
-            mac.clone();
-            return true;
-        } catch (final CloneNotSupportedException notCloneable) {
-            return false;
-        }
-    }
-
-    private byte[] hmac(final byte[] payload) {
-        if (prototype == null) {
-            // A Mac is not thread-safe, so each call gets its own.
-            return newMac(key, algorithm).doFinal(payload);
-        }
-        try {
-            return ((Mac) prototype.clone()).doFinal(payload);
-        } catch (final CloneNotSupportedException unexpected) {
-            throw new IllegalStateException("the Mac for " + algorithm + " was cloneable when probed", unexpected);
-        }
-    }
-
-    private static Mac newMac(final SecretKeySpec key, final String algorithm) {
-        try {
-            final Mac mac = Mac.getInstance(algorithm);
-            mac.init(key);
-            return mac;
-        } catch (final GeneralSecurityException failure) {
-            throw new IllegalStateException("this JVM cannot compute " + algorithm, failure);
-        }
+    Verdict verdict(final Function<String, @Nullable String> header, final byte[] body) {
+        requireNonNull(header, "header");
+        return signature.verify(header.apply(SIGNATURE_HEADER), body);
     }
 }

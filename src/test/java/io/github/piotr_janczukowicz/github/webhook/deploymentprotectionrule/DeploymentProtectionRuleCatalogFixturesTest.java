@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DeploymentProtectionRuleCatalogFixturesTest {
 
     @Test
-    void webhookDeploymentProtectionRuleRequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentProtectionRuleRequestedEventIsCopied() {
         final GitHubWebhookDeploymentProtectionRuleRequestedEvent fixture =
                 DeploymentProtectionRuleCatalogFixtures.webhookDeploymentProtectionRuleRequestedEvent();
 
@@ -19,7 +19,7 @@ class DeploymentProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestIsCopied() {
         final GitHubWebhookPullRequest fixture = DeploymentProtectionRuleCatalogFixtures.webhookPullRequest();
 
         assertThat(GitHubWebhookPullRequestBuilder.builder(fixture).build()).isEqualTo(fixture);

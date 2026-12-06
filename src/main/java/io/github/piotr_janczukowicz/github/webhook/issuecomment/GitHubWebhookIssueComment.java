@@ -3,8 +3,7 @@ package io.github.piotr_janczukowicz.github.webhook.issuecomment;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
-import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookGitHubApp;
+import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIntegration;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAssignee;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAuthorAssociation;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookMinimizedIssueComment;
@@ -14,7 +13,6 @@ import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookIssueComment(
         GitHubWebhookIssueAuthorAssociation authorAssociation,
         String body,
@@ -23,7 +21,7 @@ public record GitHubWebhookIssueComment(
         long id,
         String issueUrl,
         String nodeId,
-        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookGitHubApp performedViaGithubApp,
+        @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIntegration performedViaGithubApp,
         GitHubWebhookReactions reactions,
         Instant updatedAt,
         String url,

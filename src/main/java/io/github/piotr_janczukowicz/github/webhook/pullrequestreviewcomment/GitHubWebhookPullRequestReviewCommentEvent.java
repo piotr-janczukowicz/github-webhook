@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookPullRequestReviewCommentEvent extends GitHu
         permits GitHubWebhookPullRequestReviewCommentCreatedEvent,
                 GitHubWebhookPullRequestReviewCommentDeletedEvent,
                 GitHubWebhookPullRequestReviewCommentEditedEvent,
-                GitHubWebhookPullRequestReviewCommentUnknownActionEvent {}
+                GitHubWebhookPullRequestReviewCommentUnknownEvent {}

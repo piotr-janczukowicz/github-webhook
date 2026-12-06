@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -12,9 +14,12 @@ class GitHubWebhookPingHookConfigInsecureSslTest {
 
     @Test
     void of_shouldGiveText() {
-        final GitHubWebhookPingHookConfigInsecureSsl value = GitHubWebhookPingHookConfigInsecureSsl.of("text");
+        final GitHubWebhookPingHookConfigInsecureSsl value =
+                GitHubWebhookPingHookConfigInsecureSsl.of(GitHubWebhookPingHookConfigInsecureSslText.VERIFIED);
 
-        assertThat(value).isEqualTo(new GitHubWebhookPingHookConfigInsecureSsl.Text("text"));
+        assertThat(value)
+                .isEqualTo(new GitHubWebhookPingHookConfigInsecureSsl.Text(
+                        GitHubWebhookPingHookConfigInsecureSslText.VERIFIED));
     }
 
     @Test
@@ -52,5 +57,29 @@ class GitHubWebhookPingHookConfigInsecureSslTest {
                 new GitHubWebhookPingHookConfigInsecureSslUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPingHookConfigInsecureSslUnknownHoldsAMap() {
+        final GitHubWebhookPingHookConfigInsecureSslUnknown unknown =
+                new GitHubWebhookPingHookConfigInsecureSslUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookPingHookConfigInsecureSslUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPingHookConfigInsecureSslUnknownHoldsAList() {
+        final GitHubWebhookPingHookConfigInsecureSslUnknown unknown =
+                new GitHubWebhookPingHookConfigInsecureSslUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookPingHookConfigInsecureSslUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPingHookConfigInsecureSslUnknownHoldsAFlag() {
+        final GitHubWebhookPingHookConfigInsecureSslUnknown unknown =
+                new GitHubWebhookPingHookConfigInsecureSslUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookPingHookConfigInsecureSslUnknown[type=Boolean]");
     }
 }

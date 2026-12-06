@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookMilestoneEvent extends GitHubWebhookEvent
                 GitHubWebhookMilestoneDeletedEvent,
                 GitHubWebhookMilestoneEditedEvent,
                 GitHubWebhookMilestoneOpenedEvent,
-                GitHubWebhookMilestoneUnknownActionEvent {}
+                GitHubWebhookMilestoneUnknownEvent {}

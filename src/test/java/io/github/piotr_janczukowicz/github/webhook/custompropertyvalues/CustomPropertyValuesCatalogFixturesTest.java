@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CustomPropertyValuesCatalogFixturesTest {
 
     @Test
-    void webhookCustomPropertyValuesUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCustomPropertyValuesUpdatedEventIsCopied() {
         final GitHubWebhookCustomPropertyValuesUpdatedEvent fixture =
                 CustomPropertyValuesCatalogFixtures.webhookCustomPropertyValuesUpdatedEvent();
 

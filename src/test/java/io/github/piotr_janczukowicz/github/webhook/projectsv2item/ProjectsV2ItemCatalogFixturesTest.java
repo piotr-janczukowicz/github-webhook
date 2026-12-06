@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class ProjectsV2ItemCatalogFixturesTest {
 
     @Test
-    void webhookProjectsV2Item_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemIsCopied() {
         final GitHubWebhookProjectsV2Item fixture = ProjectsV2ItemCatalogFixtures.webhookProjectsV2Item();
 
         assertThat(GitHubWebhookProjectsV2ItemBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookProjectsV2ItemArchivedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemArchivedChangesIsCopied() {
         final GitHubWebhookProjectsV2ItemArchivedChanges fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemArchivedChanges();
 
@@ -26,7 +26,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemArchivedChangesArchivedAt_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemArchivedChangesArchivedAtIsCopied() {
         final GitHubWebhookProjectsV2ItemArchivedChangesArchivedAt fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemArchivedChangesArchivedAt();
 
@@ -36,7 +36,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemArchivedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemArchivedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemArchivedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemArchivedEvent();
 
@@ -46,7 +46,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemConvertedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemConvertedChangesIsCopied() {
         final GitHubWebhookProjectsV2ItemConvertedChanges fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemConvertedChanges();
 
@@ -56,7 +56,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemConvertedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemConvertedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemConvertedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemConvertedEvent();
 
@@ -66,7 +66,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemCreatedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemCreatedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemCreatedEvent();
 
@@ -76,7 +76,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemDeletedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemDeletedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemDeletedEvent();
 
@@ -86,7 +86,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemEditedChangesBody_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemEditedChangesBodyIsCopied() {
         final GitHubWebhookProjectsV2ItemEditedChangesBody fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedChangesBody();
 
@@ -96,7 +96,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemEditedChangesFieldValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemEditedChangesFieldValueIsCopied() {
         final GitHubWebhookProjectsV2ItemEditedChangesFieldValue fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedChangesFieldValue();
 
@@ -106,7 +106,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemEditedChangesFieldValueValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemEditedChangesFieldValueValueIsCopied() {
         final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValue fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedChangesFieldValueValue();
 
@@ -116,7 +116,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemEditedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemEditedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemEditedEvent();
 
@@ -126,7 +126,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemReorderedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemReorderedChangesIsCopied() {
         final GitHubWebhookProjectsV2ItemReorderedChanges fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemReorderedChanges();
 
@@ -136,7 +136,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemReorderedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemReorderedEventIsCopied() {
         final GitHubWebhookProjectsV2ItemReorderedEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemReorderedEvent();
 
@@ -146,7 +146,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2ItemRestoredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2ItemRestoredEventIsCopied() {
         final GitHubWebhookProjectsV2ItemRestoredEvent fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2ItemRestoredEvent();
 
@@ -156,7 +156,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2IterationSetting_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2IterationSettingIsCopied() {
         final GitHubWebhookProjectsV2IterationSetting fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2IterationSetting();
 
@@ -166,7 +166,7 @@ class ProjectsV2ItemCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectsV2SingleSelectOption_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectsV2SingleSelectOptionIsCopied() {
         final GitHubWebhookProjectsV2SingleSelectOption fixture =
                 ProjectsV2ItemCatalogFixtures.webhookProjectsV2SingleSelectOption();
 

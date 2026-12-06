@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookProjectColumnEvent extends GitHubWebhookEve
                 GitHubWebhookProjectColumnDeletedEvent,
                 GitHubWebhookProjectColumnEditedEvent,
                 GitHubWebhookProjectColumnMovedEvent,
-                GitHubWebhookProjectColumnUnknownActionEvent {}
+                GitHubWebhookProjectColumnUnknownEvent {}

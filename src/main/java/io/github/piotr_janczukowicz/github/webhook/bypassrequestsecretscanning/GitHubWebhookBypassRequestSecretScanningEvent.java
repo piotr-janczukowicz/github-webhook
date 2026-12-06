@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookBypassRequestSecretScanningEvent extends Gi
                 GitHubWebhookBypassRequestSecretScanningCreatedEvent,
                 GitHubWebhookBypassRequestSecretScanningResponseDismissedEvent,
                 GitHubWebhookBypassRequestSecretScanningResponseSubmittedEvent,
-                GitHubWebhookBypassRequestSecretScanningUnknownActionEvent {}
+                GitHubWebhookBypassRequestSecretScanningUnknownEvent {}

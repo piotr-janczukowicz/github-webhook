@@ -10,4 +10,4 @@ public sealed interface GitHubWebhookCodeScanningAlertEvent extends GitHubWebhoo
                 GitHubWebhookCodeScanningAlertReopenedByUserEvent,
                 GitHubWebhookCodeScanningAlertReopenedEvent,
                 GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent,
-                GitHubWebhookCodeScanningAlertUnknownActionEvent {}
+                GitHubWebhookCodeScanningAlertUnknownEvent {}

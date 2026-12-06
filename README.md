@@ -20,7 +20,8 @@ before it parses anything.
 - **Stable when GitHub changes.** A new event, action, enum value, field or union variant never fails decoding. A known
   event that does not fit its record (a required property is missing or `null`, or a value has another JSON type) is kept
   as an unknown event with its body and logged at `WARN`; `fallbackReason()` says why (`decodeDelivery` and
-  `receiveDelivery` carry it, `decode` and `receive` return the unknown event without the reason).
+  `receiveDelivery` carry it, `decode` and `receive` return the unknown event without the reason). An unknown event and
+  a delivery print their keys, never their values.
 - **Light.** Synchronous, no HTTP client, no dependency on the REST client. Jackson 3 and a few small modules.
 
 ## Install
@@ -43,14 +44,14 @@ production; see the [Disclaimer](#disclaimer) before relying on it.
 
 ## Quick start
 
-Build the receiver once with the webhook secret (it is thread-safe) and hand it the two headers and the raw body of every
-delivery:
+Build the receiver once with the webhook secret (it is thread-safe) and hand it a lookup of the request headers by name
+and the raw body of every delivery. It reads `X-GitHub-Event` and `X-Hub-Signature-256` through the lookup, so the lookup
+should ignore the case of header names:
 
 ```java
-GitHubWebhookReceiver receiver = GitHubWebhookReceiver.of(secret); // the webhook secret, as text or bytes
+GitHubWebhookReceiver receiver = GitHubWebhookReceiver.of(secret); // the webhook secret
 
-GitHubWebhookEvent event = receiver.receive(
-        request.header("X-GitHub-Event"), request.header("X-Hub-Signature-256"), request.readBody());
+GitHubWebhookEvent event = receiver.receive(request::header, request.readBody()); // header lookup by name
 
 switch (event) {
     case GitHubWebhookIssuesOpenedEvent opened -> handle(opened.issue());
@@ -61,13 +62,15 @@ switch (event) {
 }
 ```
 
-`receive` throws `GitHubWebhookSignatureException` for a missing or wrong signature (answer with 401) and
-`GitHubWebhookDecodeException` for a body that is empty, above 25 MiB, not a JSON object or over a JSON limit (answer with
-400). A body above 25 MiB is refused before the signature is computed. The body must be the bytes exactly as received: a
-single changed byte changes the signature.
+`receive` throws `GitHubWebhookAuthenticationException` for a missing or wrong signature (answer with 401) and
+`GitHubWebhookDecodeException` for a body that is empty, above 25 MiB (`GitHubWebhookReceiver.MAX_BODY_BYTES`), not a JSON
+object or over a JSON limit (answer with 400). A body above the limit is refused before the signature is computed, so read
+at most `MAX_BODY_BYTES + 1` bytes of a request. The body must be the bytes exactly as received: a single changed byte
+changes the signature.
 
-To rotate a secret, `GitHubWebhookReceiver.ofSecrets(List.of(newSecret, oldSecret))` accepts either one. To keep the body
-next to the typed event (to queue or forward it), use `receiveDelivery`, which returns a `GitHubWebhookDelivery`.
+To rotate a secret, `GitHubWebhookReceiver.of(List.of(GitHubWebhookVerifier.of(newSecret),
+GitHubWebhookVerifier.of(oldSecret)))` accepts either one. To keep the body next to the typed event (to queue or forward
+it), use `receiveDelivery`, which returns a `GitHubWebhookDelivery`.
 
 The library is generated from GitHub's OpenAPI descriptions and is not source-stable: a sync can change a component type,
 rename a record or add a record to a sealed interface, so end a `switch` over events with a `default`.
@@ -81,12 +84,12 @@ The decoder has no product check: it decodes whatever it receives. A record or e
 |---|---|
 | GitHub.com | Every event of the description |
 | GitHub Enterprise Cloud | Every event; one that only it sends is marked `@Flavors(GitHubWebhookFlavor.GHEC)` |
-| GitHub Enterprise Server | Version 3.22; an event that only it sends is marked `@Flavors(GitHubWebhookFlavor.GHES)` |
+| GitHub Enterprise Server | Version 3.23; an event that only it sends is marked `@Flavors(GitHubWebhookFlavor.GHES)` |
 
 ## Try it
 
 [`WebhookServerExample`](src/test/java/io/github/piotr_janczukowicz/github/webhook/WebhookServerExample.java) is a complete
-endpoint on the JDK's own `HttpServer` (about fifty lines): it takes `POST /github/webhook`, lets the receiver verify and
+endpoint on the JDK's own `HttpServer` (under a hundred lines): it takes `POST /github/webhook`, lets the receiver verify and
 decode the delivery, and prints one line per event. Run its `main` with the environment variable `WEBHOOK_SECRET` set to the
 webhook's secret (the port is the first argument, default 8080), expose it with a tunnel such as `ngrok http 8080`, and add a
 webhook in a repository's Settings with the tunnel URL plus `/github/webhook`, content type `application/json` and the same
@@ -107,9 +110,9 @@ This library is built on the OpenAPI descriptions that GitHub publishes in
 The caveats of that project apply here too: the descriptions of the webhooks are not always exact, and a payload GitHub
 sends can differ from its description.
 
-**The library is new and not yet proven in production. It is checked against the descriptions and a few real deliveries, not against every event
-on a live GitHub instance. Verify the behavior of any event you depend on before using it in production.**
+**github-webhook is tested with unit tests against recorded and example deliveries that follow the API description GitHub publishes. Verify the behavior of any event you depend on before using it in production. This library is new and not yet proven in production.**
 
 ## License
 
-See [LICENSE](LICENSE).
+[MIT](LICENSE). The notice of the GitHub API descriptions this library is built on is in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

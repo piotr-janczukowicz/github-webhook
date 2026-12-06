@@ -10,4 +10,4 @@ public sealed interface GitHubWebhookProjectsV2ItemEvent extends GitHubWebhookEv
                 GitHubWebhookProjectsV2ItemEditedEvent,
                 GitHubWebhookProjectsV2ItemReorderedEvent,
                 GitHubWebhookProjectsV2ItemRestoredEvent,
-                GitHubWebhookProjectsV2ItemUnknownActionEvent {}
+                GitHubWebhookProjectsV2ItemUnknownEvent {}

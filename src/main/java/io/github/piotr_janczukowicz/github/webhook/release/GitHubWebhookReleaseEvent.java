@@ -10,4 +10,4 @@ public sealed interface GitHubWebhookReleaseEvent extends GitHubWebhookEvent
                 GitHubWebhookReleasePublishedEvent,
                 GitHubWebhookReleaseReleasedEvent,
                 GitHubWebhookReleaseUnpublishedEvent,
-                GitHubWebhookReleaseUnknownActionEvent {}
+                GitHubWebhookReleaseUnknownEvent {}

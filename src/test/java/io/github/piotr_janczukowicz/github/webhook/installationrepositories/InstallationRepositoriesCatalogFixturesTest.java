@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class InstallationRepositoriesCatalogFixturesTest {
 
     @Test
-    void webhookInstallationRepositoriesAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationRepositoriesAddedEventIsCopied() {
         final GitHubWebhookInstallationRepositoriesAddedEvent fixture =
                 InstallationRepositoriesCatalogFixtures.webhookInstallationRepositoriesAddedEvent();
 
@@ -19,7 +19,7 @@ class InstallationRepositoriesCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationRepositoriesAddedRepositoriesRemoved_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationRepositoriesAddedRepositoriesRemovedIsCopied() {
         final GitHubWebhookInstallationRepositoriesAddedRepositoriesRemoved fixture =
                 InstallationRepositoriesCatalogFixtures.webhookInstallationRepositoriesAddedRepositoriesRemoved();
 
@@ -29,7 +29,7 @@ class InstallationRepositoriesCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationRepositoriesRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationRepositoriesRemovedEventIsCopied() {
         final GitHubWebhookInstallationRepositoriesRemovedEvent fixture =
                 InstallationRepositoriesCatalogFixtures.webhookInstallationRepositoriesRemovedEvent();
 
