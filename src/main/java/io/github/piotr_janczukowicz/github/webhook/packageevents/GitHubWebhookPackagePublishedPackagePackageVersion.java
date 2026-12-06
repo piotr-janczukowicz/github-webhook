@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.packageevents;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPackagePublishedPackagePackageVersionPackageFile;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPackageVersionContainerMetadata;
@@ -15,7 +14,6 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookPackagePublishedPackagePackageVersion(
         @Nullable GitHubWebhookUser author,
         @Nullable GitHubWebhookPackagePublishedPackagePackageVersionBody body,
@@ -23,7 +21,6 @@ public record GitHubWebhookPackagePublishedPackagePackageVersion(
         @Nullable GitHubWebhookPackageVersionContainerMetadata containerMetadata,
 
         @Nullable Instant createdAt,
-
         String description,
         @Nullable List<GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata> dockerMetadata,
         @Nullable Boolean draft,
@@ -47,7 +44,6 @@ public record GitHubWebhookPackagePublishedPackagePackageVersion(
         @Nullable String targetOid,
 
         @Nullable Instant updatedAt,
-
         String version) {
     public GitHubWebhookPackagePublishedPackagePackageVersion {
         requireNonNull(description, "description");

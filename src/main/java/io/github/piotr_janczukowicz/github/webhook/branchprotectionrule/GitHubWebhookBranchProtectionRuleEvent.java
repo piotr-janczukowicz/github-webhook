@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookBranchProtectionRuleEvent extends GitHubWeb
         permits GitHubWebhookBranchProtectionRuleCreatedEvent,
                 GitHubWebhookBranchProtectionRuleDeletedEvent,
                 GitHubWebhookBranchProtectionRuleEditedEvent,
-                GitHubWebhookBranchProtectionRuleUnknownActionEvent {}
+                GitHubWebhookBranchProtectionRuleUnknownEvent {}

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class IssueDependenciesCatalogFixturesTest {
 
     @Test
-    void webhookIssueDependenciesBlockedByAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueDependenciesBlockedByAddedEventIsCopied() {
         final GitHubWebhookIssueDependenciesBlockedByAddedEvent fixture =
                 IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByAddedEvent();
 
@@ -19,7 +19,7 @@ class IssueDependenciesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueDependenciesBlockedByRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueDependenciesBlockedByRemovedEventIsCopied() {
         final GitHubWebhookIssueDependenciesBlockedByRemovedEvent fixture =
                 IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockedByRemovedEvent();
 
@@ -29,7 +29,7 @@ class IssueDependenciesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueDependenciesBlockingAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueDependenciesBlockingAddedEventIsCopied() {
         final GitHubWebhookIssueDependenciesBlockingAddedEvent fixture =
                 IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockingAddedEvent();
 
@@ -39,7 +39,7 @@ class IssueDependenciesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueDependenciesBlockingRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueDependenciesBlockingRemovedEventIsCopied() {
         final GitHubWebhookIssueDependenciesBlockingRemovedEvent fixture =
                 IssueDependenciesCatalogFixtures.webhookIssueDependenciesBlockingRemovedEvent();
 

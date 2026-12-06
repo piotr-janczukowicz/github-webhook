@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DiscussionCatalogFixturesTest {
 
     @Test
-    void webhookDiscussionAnsweredAnswer_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionAnsweredAnswerIsCopied() {
         final GitHubWebhookDiscussionAnsweredAnswer fixture =
                 DiscussionCatalogFixtures.webhookDiscussionAnsweredAnswer();
 
@@ -18,7 +18,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionAnsweredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionAnsweredEventIsCopied() {
         final GitHubWebhookDiscussionAnsweredEvent fixture = DiscussionCatalogFixtures.webhookDiscussionAnsweredEvent();
 
         assertThat(GitHubWebhookDiscussionAnsweredEventBuilder.builder(fixture).build())
@@ -26,7 +26,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCategoryChangedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCategoryChangedChangesIsCopied() {
         final GitHubWebhookDiscussionCategoryChangedChanges fixture =
                 DiscussionCatalogFixtures.webhookDiscussionCategoryChangedChanges();
 
@@ -36,7 +36,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCategoryChangedChangesCategory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCategoryChangedChangesCategoryIsCopied() {
         final GitHubWebhookDiscussionCategoryChangedChangesCategory fixture =
                 DiscussionCatalogFixtures.webhookDiscussionCategoryChangedChangesCategory();
 
@@ -46,7 +46,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCategoryChangedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCategoryChangedEventIsCopied() {
         final GitHubWebhookDiscussionCategoryChangedEvent fixture =
                 DiscussionCatalogFixtures.webhookDiscussionCategoryChangedEvent();
 
@@ -56,7 +56,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionClosedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionClosedEventIsCopied() {
         final GitHubWebhookDiscussionClosedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionClosedEvent();
 
         assertThat(GitHubWebhookDiscussionClosedEventBuilder.builder(fixture).build())
@@ -64,7 +64,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCreatedEventIsCopied() {
         final GitHubWebhookDiscussionCreatedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionCreatedEvent();
 
         assertThat(GitHubWebhookDiscussionCreatedEventBuilder.builder(fixture).build())
@@ -72,7 +72,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionDeletedEventIsCopied() {
         final GitHubWebhookDiscussionDeletedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionDeletedEvent();
 
         assertThat(GitHubWebhookDiscussionDeletedEventBuilder.builder(fixture).build())
@@ -80,7 +80,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionEditedEventIsCopied() {
         final GitHubWebhookDiscussionEditedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionEditedEvent();
 
         assertThat(GitHubWebhookDiscussionEditedEventBuilder.builder(fixture).build())
@@ -88,7 +88,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionLabeledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionLabeledEventIsCopied() {
         final GitHubWebhookDiscussionLabeledEvent fixture = DiscussionCatalogFixtures.webhookDiscussionLabeledEvent();
 
         assertThat(GitHubWebhookDiscussionLabeledEventBuilder.builder(fixture).build())
@@ -96,7 +96,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionLockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionLockedEventIsCopied() {
         final GitHubWebhookDiscussionLockedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionLockedEvent();
 
         assertThat(GitHubWebhookDiscussionLockedEventBuilder.builder(fixture).build())
@@ -104,7 +104,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionPinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionPinnedEventIsCopied() {
         final GitHubWebhookDiscussionPinnedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionPinnedEvent();
 
         assertThat(GitHubWebhookDiscussionPinnedEventBuilder.builder(fixture).build())
@@ -112,7 +112,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionReopenedEventIsCopied() {
         final GitHubWebhookDiscussionReopenedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionReopenedEvent();
 
         assertThat(GitHubWebhookDiscussionReopenedEventBuilder.builder(fixture).build())
@@ -120,7 +120,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionTransferredChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionTransferredChangesIsCopied() {
         final GitHubWebhookDiscussionTransferredChanges fixture =
                 DiscussionCatalogFixtures.webhookDiscussionTransferredChanges();
 
@@ -130,7 +130,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionTransferredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionTransferredEventIsCopied() {
         final GitHubWebhookDiscussionTransferredEvent fixture =
                 DiscussionCatalogFixtures.webhookDiscussionTransferredEvent();
 
@@ -140,7 +140,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionUnansweredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionUnansweredEventIsCopied() {
         final GitHubWebhookDiscussionUnansweredEvent fixture =
                 DiscussionCatalogFixtures.webhookDiscussionUnansweredEvent();
 
@@ -150,7 +150,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionUnlabeledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionUnlabeledEventIsCopied() {
         final GitHubWebhookDiscussionUnlabeledEvent fixture =
                 DiscussionCatalogFixtures.webhookDiscussionUnlabeledEvent();
 
@@ -159,7 +159,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionUnlockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionUnlockedEventIsCopied() {
         final GitHubWebhookDiscussionUnlockedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionUnlockedEvent();
 
         assertThat(GitHubWebhookDiscussionUnlockedEventBuilder.builder(fixture).build())
@@ -167,7 +167,7 @@ class DiscussionCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionUnpinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionUnpinnedEventIsCopied() {
         final GitHubWebhookDiscussionUnpinnedEvent fixture = DiscussionCatalogFixtures.webhookDiscussionUnpinnedEvent();
 
         assertThat(GitHubWebhookDiscussionUnpinnedEventBuilder.builder(fixture).build())

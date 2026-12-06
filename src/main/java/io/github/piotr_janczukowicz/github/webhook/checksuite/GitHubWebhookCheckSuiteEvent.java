@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookCheckSuiteEvent extends GitHubWebhookEvent
         permits GitHubWebhookCheckSuiteCompletedEvent,
                 GitHubWebhookCheckSuiteRequestedEvent,
                 GitHubWebhookCheckSuiteRerequestedEvent,
-                GitHubWebhookCheckSuiteUnknownActionEvent {}
+                GitHubWebhookCheckSuiteUnknownEvent {}

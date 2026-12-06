@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SponsorshipCatalogFixturesTest {
 
     @Test
-    void webhookSponsorshipCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipCancelledEventIsCopied() {
         final GitHubWebhookSponsorshipCancelledEvent fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipCancelledEvent();
 
@@ -19,7 +19,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipCreatedEventIsCopied() {
         final GitHubWebhookSponsorshipCreatedEvent fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipCreatedEvent();
 
@@ -28,7 +28,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipEditedChangesIsCopied() {
         final GitHubWebhookSponsorshipEditedChanges fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipEditedChanges();
 
@@ -37,7 +37,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipEditedEventIsCopied() {
         final GitHubWebhookSponsorshipEditedEvent fixture = SponsorshipCatalogFixtures.webhookSponsorshipEditedEvent();
 
         assertThat(GitHubWebhookSponsorshipEditedEventBuilder.builder(fixture).build())
@@ -45,7 +45,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipEditedSponsorship_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipEditedSponsorshipIsCopied() {
         final GitHubWebhookSponsorshipEditedSponsorship fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipEditedSponsorship();
 
@@ -55,7 +55,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipPendingCancellationEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipPendingCancellationEventIsCopied() {
         final GitHubWebhookSponsorshipPendingCancellationEvent fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipPendingCancellationEvent();
 
@@ -65,7 +65,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipPendingTierChangeEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipPendingTierChangeEventIsCopied() {
         final GitHubWebhookSponsorshipPendingTierChangeEvent fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipPendingTierChangeEvent();
 
@@ -75,14 +75,14 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipTier_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipTierIsCopied() {
         final GitHubWebhookSponsorshipTier fixture = SponsorshipCatalogFixtures.webhookSponsorshipTier();
 
         assertThat(GitHubWebhookSponsorshipTierBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookSponsorshipTierChangedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipTierChangedChangesIsCopied() {
         final GitHubWebhookSponsorshipTierChangedChanges fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipTierChangedChanges();
 
@@ -92,7 +92,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipTierChangedChangesTier_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipTierChangedChangesTierIsCopied() {
         final GitHubWebhookSponsorshipTierChangedChangesTier fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipTierChangedChangesTier();
 
@@ -102,7 +102,7 @@ class SponsorshipCatalogFixturesTest {
     }
 
     @Test
-    void webhookSponsorshipTierChangedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSponsorshipTierChangedEventIsCopied() {
         final GitHubWebhookSponsorshipTierChangedEvent fixture =
                 SponsorshipCatalogFixtures.webhookSponsorshipTierChangedEvent();
 

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class InstallationCatalogFixturesTest {
 
     @Test
-    void webhookInstallationCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationCreatedEventIsCopied() {
         final GitHubWebhookInstallationCreatedEvent fixture =
                 InstallationCatalogFixtures.webhookInstallationCreatedEvent();
 
@@ -18,7 +18,7 @@ class InstallationCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationDeletedEventIsCopied() {
         final GitHubWebhookInstallationDeletedEvent fixture =
                 InstallationCatalogFixtures.webhookInstallationDeletedEvent();
 
@@ -27,7 +27,7 @@ class InstallationCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationNewPermissionsAcceptedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationNewPermissionsAcceptedEventIsCopied() {
         final GitHubWebhookInstallationNewPermissionsAcceptedEvent fixture =
                 InstallationCatalogFixtures.webhookInstallationNewPermissionsAcceptedEvent();
 
@@ -37,7 +37,7 @@ class InstallationCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationSuspendEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationSuspendEventIsCopied() {
         final GitHubWebhookInstallationSuspendEvent fixture =
                 InstallationCatalogFixtures.webhookInstallationSuspendEvent();
 
@@ -46,7 +46,7 @@ class InstallationCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationUnsuspendEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationUnsuspendEventIsCopied() {
         final GitHubWebhookInstallationUnsuspendEvent fixture =
                 InstallationCatalogFixtures.webhookInstallationUnsuspendEvent();
 

@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookDiscussionCommentEvent extends GitHubWebhoo
         permits GitHubWebhookDiscussionCommentCreatedEvent,
                 GitHubWebhookDiscussionCommentDeletedEvent,
                 GitHubWebhookDiscussionCommentEditedEvent,
-                GitHubWebhookDiscussionCommentUnknownActionEvent {}
+                GitHubWebhookDiscussionCommentUnknownEvent {}

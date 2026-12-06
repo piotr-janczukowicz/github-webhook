@@ -3,13 +3,11 @@ package io.github.piotr_janczukowicz.github.webhook.workflowjob;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookWorkflowJobInProgressWorkflowJob(
         String checkRunUrl,
 
@@ -18,7 +16,6 @@ public record GitHubWebhookWorkflowJobInProgressWorkflowJob(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookWorkflowJobInProgressWorkflowJobConclusion conclusion,
 
         Instant createdAt,
-
         String headSha,
         String htmlUrl,
         long id,
@@ -34,7 +31,6 @@ public record GitHubWebhookWorkflowJobInProgressWorkflowJob(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String runnerName,
 
         Instant startedAt,
-
         GitHubWebhookWorkflowJobInProgressWorkflowJobStatus status,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String headBranch,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String workflowName,

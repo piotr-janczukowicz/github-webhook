@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SecurityAndAnalysisCatalogFixturesTest {
 
     @Test
-    void webhookCodeOfConductSimple_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeOfConductSimpleIsCopied() {
         final GitHubWebhookCodeOfConductSimple fixture =
                 SecurityAndAnalysisCatalogFixtures.webhookCodeOfConductSimple();
 
@@ -18,14 +18,14 @@ class SecurityAndAnalysisCatalogFixturesTest {
     }
 
     @Test
-    void webhookFullRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookFullRepositoryIsCopied() {
         final GitHubWebhookFullRepository fixture = SecurityAndAnalysisCatalogFixtures.webhookFullRepository();
 
         assertThat(GitHubWebhookFullRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookSecurityAndAnalysisChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAndAnalysisChangesIsCopied() {
         final GitHubWebhookSecurityAndAnalysisChanges fixture =
                 SecurityAndAnalysisCatalogFixtures.webhookSecurityAndAnalysisChanges();
 
@@ -35,7 +35,7 @@ class SecurityAndAnalysisCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAndAnalysisChangesFrom_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAndAnalysisChangesFromIsCopied() {
         final GitHubWebhookSecurityAndAnalysisChangesFrom fixture =
                 SecurityAndAnalysisCatalogFixtures.webhookSecurityAndAnalysisChangesFrom();
 
@@ -45,7 +45,7 @@ class SecurityAndAnalysisCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAndAnalysisEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAndAnalysisEventIsCopied() {
         final GitHubWebhookSecurityAndAnalysisEvent fixture =
                 SecurityAndAnalysisCatalogFixtures.webhookSecurityAndAnalysisEvent();
 

@@ -13,7 +13,7 @@ final class StatusCatalogFixtures {
 
     static GitHubWebhookCommitter webhookCommitter() {
         return GitHubWebhookCommitterBuilder.builder()
-                .date("date")
+                .date(Instant.parse("2026-01-01T00:00:00Z"))
                 .email("email")
                 .name("name")
                 .username("username")
@@ -24,7 +24,7 @@ final class StatusCatalogFixtures {
         return GitHubWebhookStatusBranchBuilder.builder()
                 .commit(webhookStatusBranchCommit())
                 .name("name")
-                .protectedValue(true)
+                .isProtected(true)
                 .build();
     }
 

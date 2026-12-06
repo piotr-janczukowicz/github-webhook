@@ -12,4 +12,4 @@ public sealed interface GitHubWebhookSecretScanningAlertEvent extends GitHubWebh
                 GitHubWebhookSecretScanningAlertResolvedEvent,
                 GitHubWebhookSecretScanningAlertUnassignedEvent,
                 GitHubWebhookSecretScanningAlertValidatedEvent,
-                GitHubWebhookSecretScanningAlertUnknownActionEvent {}
+                GitHubWebhookSecretScanningAlertUnknownEvent {}

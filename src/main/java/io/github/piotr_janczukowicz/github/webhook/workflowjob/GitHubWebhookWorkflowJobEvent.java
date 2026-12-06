@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookWorkflowJobEvent extends GitHubWebhookEvent
                 GitHubWebhookWorkflowJobInProgressEvent,
                 GitHubWebhookWorkflowJobQueuedEvent,
                 GitHubWebhookWorkflowJobWaitingEvent,
-                GitHubWebhookWorkflowJobUnknownActionEvent {}
+                GitHubWebhookWorkflowJobUnknownEvent {}

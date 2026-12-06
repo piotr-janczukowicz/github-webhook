@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookOrganizationCustomPropertyEvent extends Git
         permits GitHubWebhookOrganizationCustomPropertyCreatedEvent,
                 GitHubWebhookOrganizationCustomPropertyDeletedEvent,
                 GitHubWebhookOrganizationCustomPropertyUpdatedEvent,
-                GitHubWebhookOrganizationCustomPropertyUnknownActionEvent {}
+                GitHubWebhookOrganizationCustomPropertyUnknownEvent {}

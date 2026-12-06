@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookPullRequestReviewEvent extends GitHubWebhoo
         permits GitHubWebhookPullRequestReviewDismissedEvent,
                 GitHubWebhookPullRequestReviewEditedEvent,
                 GitHubWebhookPullRequestReviewSubmittedEvent,
-                GitHubWebhookPullRequestReviewUnknownActionEvent {}
+                GitHubWebhookPullRequestReviewUnknownEvent {}

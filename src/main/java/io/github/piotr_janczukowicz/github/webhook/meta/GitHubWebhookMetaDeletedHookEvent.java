@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import io.github.piotr_janczukowicz.util.EnumUtils;
 
 public enum GitHubWebhookMetaDeletedHookEvent {
-    EMPTY("*"),
+    ALL("*"),
     BRANCH_PROTECTION_RULE("branch_protection_rule"),
     CHECK_RUN("check_run"),
     CHECK_SUITE("check_suite"),

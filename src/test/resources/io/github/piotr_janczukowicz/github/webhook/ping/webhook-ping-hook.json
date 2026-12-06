@@ -2,8 +2,8 @@
   "active": true,
   "app_id": 3000000000,
   "config": {
-    "content_type": "\"json\"",
-    "insecure_ssl": "text",
+    "content_type": "json",
+    "insecure_ssl": "0",
     "secret": "\"********\"",
     "url": "https://example.com/webhook"
   },

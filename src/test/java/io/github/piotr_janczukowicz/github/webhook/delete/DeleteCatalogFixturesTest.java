@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DeleteCatalogFixturesTest {
 
     @Test
-    void webhookDeleteEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeleteEventIsCopied() {
         final GitHubWebhookDeleteEvent fixture = DeleteCatalogFixtures.webhookDeleteEvent();
 
         assertThat(GitHubWebhookDeleteEventBuilder.builder(fixture).build()).isEqualTo(fixture);

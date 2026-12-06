@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class IssuesCatalogFixturesTest {
 
     @Test
-    void webhookApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppIsCopied() {
         final GitHubWebhookApp fixture = IssuesCatalogFixtures.webhookApp();
 
         assertThat(GitHubWebhookAppBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueIsCopied() {
         final GitHubWebhookIssue fixture = IssuesCatalogFixtures.webhookIssue();
 
         assertThat(GitHubWebhookIssueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssuesAssignedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesAssignedEventIsCopied() {
         final GitHubWebhookIssuesAssignedEvent fixture = IssuesCatalogFixtures.webhookIssuesAssignedEvent();
 
         assertThat(GitHubWebhookIssuesAssignedEventBuilder.builder(fixture).build())
@@ -31,7 +31,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesClosedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesClosedEventIsCopied() {
         final GitHubWebhookIssuesClosedEvent fixture = IssuesCatalogFixtures.webhookIssuesClosedEvent();
 
         assertThat(GitHubWebhookIssuesClosedEventBuilder.builder(fixture).build())
@@ -39,7 +39,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesClosedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesClosedIssueIsCopied() {
         final GitHubWebhookIssuesClosedIssue fixture = IssuesCatalogFixtures.webhookIssuesClosedIssue();
 
         assertThat(GitHubWebhookIssuesClosedIssueBuilder.builder(fixture).build())
@@ -47,7 +47,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesClosedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesClosedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesClosedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesClosedIssuePerformedViaGithubApp();
 
@@ -57,7 +57,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDeletedEventIsCopied() {
         final GitHubWebhookIssuesDeletedEvent fixture = IssuesCatalogFixtures.webhookIssuesDeletedEvent();
 
         assertThat(GitHubWebhookIssuesDeletedEventBuilder.builder(fixture).build())
@@ -65,7 +65,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDeletedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDeletedIssueIsCopied() {
         final GitHubWebhookIssuesDeletedIssue fixture = IssuesCatalogFixtures.webhookIssuesDeletedIssue();
 
         assertThat(GitHubWebhookIssuesDeletedIssueBuilder.builder(fixture).build())
@@ -73,7 +73,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDeletedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDeletedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesDeletedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesDeletedIssuePerformedViaGithubApp();
 
@@ -83,7 +83,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDemilestonedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDemilestonedEventIsCopied() {
         final GitHubWebhookIssuesDemilestonedEvent fixture = IssuesCatalogFixtures.webhookIssuesDemilestonedEvent();
 
         assertThat(GitHubWebhookIssuesDemilestonedEventBuilder.builder(fixture).build())
@@ -91,7 +91,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDemilestonedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDemilestonedIssueIsCopied() {
         final GitHubWebhookIssuesDemilestonedIssue fixture = IssuesCatalogFixtures.webhookIssuesDemilestonedIssue();
 
         assertThat(GitHubWebhookIssuesDemilestonedIssueBuilder.builder(fixture).build())
@@ -99,7 +99,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesDemilestonedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesDemilestonedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesDemilestonedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesDemilestonedIssuePerformedViaGithubApp();
 
@@ -109,7 +109,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedEventIsCopied() {
         final GitHubWebhookIssuesEditedEvent fixture = IssuesCatalogFixtures.webhookIssuesEditedEvent();
 
         assertThat(GitHubWebhookIssuesEditedEventBuilder.builder(fixture).build())
@@ -117,7 +117,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesEditedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedIssueIsCopied() {
         final GitHubWebhookIssuesEditedIssue fixture = IssuesCatalogFixtures.webhookIssuesEditedIssue();
 
         assertThat(GitHubWebhookIssuesEditedIssueBuilder.builder(fixture).build())
@@ -125,7 +125,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesEditedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesEditedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesEditedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesEditedIssuePerformedViaGithubApp();
 
@@ -135,7 +135,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedChangesIsCopied() {
         final GitHubWebhookIssuesFieldAddedChanges fixture = IssuesCatalogFixtures.webhookIssuesFieldAddedChanges();
 
         assertThat(GitHubWebhookIssuesFieldAddedChangesBuilder.builder(fixture).build())
@@ -143,7 +143,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedChangesIssueFieldValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedChangesIssueFieldValueIsCopied() {
         final GitHubWebhookIssuesFieldAddedChangesIssueFieldValue fixture =
                 IssuesCatalogFixtures.webhookIssuesFieldAddedChangesIssueFieldValue();
 
@@ -153,7 +153,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedEventIsCopied() {
         final GitHubWebhookIssuesFieldAddedEvent fixture = IssuesCatalogFixtures.webhookIssuesFieldAddedEvent();
 
         assertThat(GitHubWebhookIssuesFieldAddedEventBuilder.builder(fixture).build())
@@ -161,7 +161,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedIssueField_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedIssueFieldIsCopied() {
         final GitHubWebhookIssuesFieldAddedIssueField fixture =
                 IssuesCatalogFixtures.webhookIssuesFieldAddedIssueField();
 
@@ -171,7 +171,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedIssueFieldValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedIssueFieldValueIsCopied() {
         final GitHubWebhookIssuesFieldAddedIssueFieldValue fixture =
                 IssuesCatalogFixtures.webhookIssuesFieldAddedIssueFieldValue();
 
@@ -181,7 +181,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldAddedIssueFieldValueOption_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldAddedIssueFieldValueOptionIsCopied() {
         final GitHubWebhookIssuesFieldAddedIssueFieldValueOption fixture =
                 IssuesCatalogFixtures.webhookIssuesFieldAddedIssueFieldValueOption();
 
@@ -191,7 +191,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesFieldRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesFieldRemovedEventIsCopied() {
         final GitHubWebhookIssuesFieldRemovedEvent fixture = IssuesCatalogFixtures.webhookIssuesFieldRemovedEvent();
 
         assertThat(GitHubWebhookIssuesFieldRemovedEventBuilder.builder(fixture).build())
@@ -199,7 +199,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLabeledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLabeledEventIsCopied() {
         final GitHubWebhookIssuesLabeledEvent fixture = IssuesCatalogFixtures.webhookIssuesLabeledEvent();
 
         assertThat(GitHubWebhookIssuesLabeledEventBuilder.builder(fixture).build())
@@ -207,7 +207,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLabeledIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLabeledIssueIsCopied() {
         final GitHubWebhookIssuesLabeledIssue fixture = IssuesCatalogFixtures.webhookIssuesLabeledIssue();
 
         assertThat(GitHubWebhookIssuesLabeledIssueBuilder.builder(fixture).build())
@@ -215,7 +215,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLabeledIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLabeledIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesLabeledIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesLabeledIssuePerformedViaGithubApp();
 
@@ -225,7 +225,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLockedEventIsCopied() {
         final GitHubWebhookIssuesLockedEvent fixture = IssuesCatalogFixtures.webhookIssuesLockedEvent();
 
         assertThat(GitHubWebhookIssuesLockedEventBuilder.builder(fixture).build())
@@ -233,7 +233,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLockedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLockedIssueIsCopied() {
         final GitHubWebhookIssuesLockedIssue fixture = IssuesCatalogFixtures.webhookIssuesLockedIssue();
 
         assertThat(GitHubWebhookIssuesLockedIssueBuilder.builder(fixture).build())
@@ -241,7 +241,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLockedIssueMilestone_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLockedIssueMilestoneIsCopied() {
         final GitHubWebhookIssuesLockedIssueMilestone fixture =
                 IssuesCatalogFixtures.webhookIssuesLockedIssueMilestone();
 
@@ -251,7 +251,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesLockedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesLockedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesLockedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesLockedIssuePerformedViaGithubApp();
 
@@ -261,7 +261,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesMilestonedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesMilestonedEventIsCopied() {
         final GitHubWebhookIssuesMilestonedEvent fixture = IssuesCatalogFixtures.webhookIssuesMilestonedEvent();
 
         assertThat(GitHubWebhookIssuesMilestonedEventBuilder.builder(fixture).build())
@@ -269,7 +269,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesMilestonedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesMilestonedIssueIsCopied() {
         final GitHubWebhookIssuesMilestonedIssue fixture = IssuesCatalogFixtures.webhookIssuesMilestonedIssue();
 
         assertThat(GitHubWebhookIssuesMilestonedIssueBuilder.builder(fixture).build())
@@ -277,7 +277,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesMilestonedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesMilestonedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesMilestonedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesMilestonedIssuePerformedViaGithubApp();
 
@@ -287,7 +287,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesOpenedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesOpenedChangesIsCopied() {
         final GitHubWebhookIssuesOpenedChanges fixture = IssuesCatalogFixtures.webhookIssuesOpenedChanges();
 
         assertThat(GitHubWebhookIssuesOpenedChangesBuilder.builder(fixture).build())
@@ -295,7 +295,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesOpenedChangesOldIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesOpenedChangesOldIssueIsCopied() {
         final GitHubWebhookIssuesOpenedChangesOldIssue fixture =
                 IssuesCatalogFixtures.webhookIssuesOpenedChangesOldIssue();
 
@@ -305,7 +305,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesOpenedChangesOldRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesOpenedChangesOldRepositoryIsCopied() {
         final GitHubWebhookIssuesOpenedChangesOldRepository fixture =
                 IssuesCatalogFixtures.webhookIssuesOpenedChangesOldRepository();
 
@@ -315,7 +315,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesOpenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesOpenedEventIsCopied() {
         final GitHubWebhookIssuesOpenedEvent fixture = IssuesCatalogFixtures.webhookIssuesOpenedEvent();
 
         assertThat(GitHubWebhookIssuesOpenedEventBuilder.builder(fixture).build())
@@ -323,7 +323,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesOpenedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesOpenedIssueIsCopied() {
         final GitHubWebhookIssuesOpenedIssue fixture = IssuesCatalogFixtures.webhookIssuesOpenedIssue();
 
         assertThat(GitHubWebhookIssuesOpenedIssueBuilder.builder(fixture).build())
@@ -331,7 +331,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesPinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesPinnedEventIsCopied() {
         final GitHubWebhookIssuesPinnedEvent fixture = IssuesCatalogFixtures.webhookIssuesPinnedEvent();
 
         assertThat(GitHubWebhookIssuesPinnedEventBuilder.builder(fixture).build())
@@ -339,7 +339,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesPinnedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesPinnedIssueIsCopied() {
         final GitHubWebhookIssuesPinnedIssue fixture = IssuesCatalogFixtures.webhookIssuesPinnedIssue();
 
         assertThat(GitHubWebhookIssuesPinnedIssueBuilder.builder(fixture).build())
@@ -347,7 +347,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesReopenedEventIsCopied() {
         final GitHubWebhookIssuesReopenedEvent fixture = IssuesCatalogFixtures.webhookIssuesReopenedEvent();
 
         assertThat(GitHubWebhookIssuesReopenedEventBuilder.builder(fixture).build())
@@ -355,7 +355,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesReopenedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesReopenedIssueIsCopied() {
         final GitHubWebhookIssuesReopenedIssue fixture = IssuesCatalogFixtures.webhookIssuesReopenedIssue();
 
         assertThat(GitHubWebhookIssuesReopenedIssueBuilder.builder(fixture).build())
@@ -363,7 +363,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesReopenedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesReopenedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssuesReopenedIssuePerformedViaGithubApp fixture =
                 IssuesCatalogFixtures.webhookIssuesReopenedIssuePerformedViaGithubApp();
 
@@ -373,7 +373,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesStatusChangedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesStatusChangedChangesIsCopied() {
         final GitHubWebhookIssuesStatusChangedChanges fixture =
                 IssuesCatalogFixtures.webhookIssuesStatusChangedChanges();
 
@@ -383,7 +383,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesStatusChangedChangesState_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesStatusChangedChangesStateIsCopied() {
         final GitHubWebhookIssuesStatusChangedChangesState fixture =
                 IssuesCatalogFixtures.webhookIssuesStatusChangedChangesState();
 
@@ -393,7 +393,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesStatusChangedChangesStatus_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesStatusChangedChangesStatusIsCopied() {
         final GitHubWebhookIssuesStatusChangedChangesStatus fixture =
                 IssuesCatalogFixtures.webhookIssuesStatusChangedChangesStatus();
 
@@ -403,7 +403,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesStatusChangedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesStatusChangedEventIsCopied() {
         final GitHubWebhookIssuesStatusChangedEvent fixture = IssuesCatalogFixtures.webhookIssuesStatusChangedEvent();
 
         assertThat(GitHubWebhookIssuesStatusChangedEventBuilder.builder(fixture).build())
@@ -411,7 +411,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesTransferredChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesTransferredChangesIsCopied() {
         final GitHubWebhookIssuesTransferredChanges fixture = IssuesCatalogFixtures.webhookIssuesTransferredChanges();
 
         assertThat(GitHubWebhookIssuesTransferredChangesBuilder.builder(fixture).build())
@@ -419,7 +419,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesTransferredChangesNewIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesTransferredChangesNewIssueIsCopied() {
         final GitHubWebhookIssuesTransferredChangesNewIssue fixture =
                 IssuesCatalogFixtures.webhookIssuesTransferredChangesNewIssue();
 
@@ -429,7 +429,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesTransferredChangesNewRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesTransferredChangesNewRepositoryIsCopied() {
         final GitHubWebhookIssuesTransferredChangesNewRepository fixture =
                 IssuesCatalogFixtures.webhookIssuesTransferredChangesNewRepository();
 
@@ -439,7 +439,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesTransferredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesTransferredEventIsCopied() {
         final GitHubWebhookIssuesTransferredEvent fixture = IssuesCatalogFixtures.webhookIssuesTransferredEvent();
 
         assertThat(GitHubWebhookIssuesTransferredEventBuilder.builder(fixture).build())
@@ -447,7 +447,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesTypedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesTypedEventIsCopied() {
         final GitHubWebhookIssuesTypedEvent fixture = IssuesCatalogFixtures.webhookIssuesTypedEvent();
 
         assertThat(GitHubWebhookIssuesTypedEventBuilder.builder(fixture).build())
@@ -455,7 +455,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUnassignedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUnassignedEventIsCopied() {
         final GitHubWebhookIssuesUnassignedEvent fixture = IssuesCatalogFixtures.webhookIssuesUnassignedEvent();
 
         assertThat(GitHubWebhookIssuesUnassignedEventBuilder.builder(fixture).build())
@@ -463,7 +463,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUnlabeledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUnlabeledEventIsCopied() {
         final GitHubWebhookIssuesUnlabeledEvent fixture = IssuesCatalogFixtures.webhookIssuesUnlabeledEvent();
 
         assertThat(GitHubWebhookIssuesUnlabeledEventBuilder.builder(fixture).build())
@@ -471,7 +471,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUnlockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUnlockedEventIsCopied() {
         final GitHubWebhookIssuesUnlockedEvent fixture = IssuesCatalogFixtures.webhookIssuesUnlockedEvent();
 
         assertThat(GitHubWebhookIssuesUnlockedEventBuilder.builder(fixture).build())
@@ -479,7 +479,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUnlockedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUnlockedIssueIsCopied() {
         final GitHubWebhookIssuesUnlockedIssue fixture = IssuesCatalogFixtures.webhookIssuesUnlockedIssue();
 
         assertThat(GitHubWebhookIssuesUnlockedIssueBuilder.builder(fixture).build())
@@ -487,7 +487,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUnpinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUnpinnedEventIsCopied() {
         final GitHubWebhookIssuesUnpinnedEvent fixture = IssuesCatalogFixtures.webhookIssuesUnpinnedEvent();
 
         assertThat(GitHubWebhookIssuesUnpinnedEventBuilder.builder(fixture).build())
@@ -495,7 +495,7 @@ class IssuesCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssuesUntypedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssuesUntypedEventIsCopied() {
         final GitHubWebhookIssuesUntypedEvent fixture = IssuesCatalogFixtures.webhookIssuesUntypedEvent();
 
         assertThat(GitHubWebhookIssuesUntypedEventBuilder.builder(fixture).build())

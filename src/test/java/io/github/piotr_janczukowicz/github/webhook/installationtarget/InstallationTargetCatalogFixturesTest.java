@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class InstallationTargetCatalogFixturesTest {
 
     @Test
-    void webhookInstallationTargetRenamedAccount_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationTargetRenamedAccountIsCopied() {
         final GitHubWebhookInstallationTargetRenamedAccount fixture =
                 InstallationTargetCatalogFixtures.webhookInstallationTargetRenamedAccount();
 
@@ -19,7 +19,7 @@ class InstallationTargetCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationTargetRenamedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationTargetRenamedChangesIsCopied() {
         final GitHubWebhookInstallationTargetRenamedChanges fixture =
                 InstallationTargetCatalogFixtures.webhookInstallationTargetRenamedChanges();
 
@@ -29,7 +29,7 @@ class InstallationTargetCatalogFixturesTest {
     }
 
     @Test
-    void webhookInstallationTargetRenamedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookInstallationTargetRenamedEventIsCopied() {
         final GitHubWebhookInstallationTargetRenamedEvent fixture =
                 InstallationTargetCatalogFixtures.webhookInstallationTargetRenamedEvent();
 

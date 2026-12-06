@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookLabelEvent extends GitHubWebhookEvent
                 GitHubWebhookLabelDeletedEvent,
                 GitHubWebhookLabelEditedEvent,
                 GitHubWebhookLabelUnarchivedEvent,
-                GitHubWebhookLabelUnknownActionEvent {}
+                GitHubWebhookLabelUnknownEvent {}

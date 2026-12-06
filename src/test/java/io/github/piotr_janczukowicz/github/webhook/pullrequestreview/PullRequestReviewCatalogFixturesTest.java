@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PullRequestReviewCatalogFixturesTest {
 
     @Test
-    void webhookPullRequestReviewDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewDismissedEventIsCopied() {
         final GitHubWebhookPullRequestReviewDismissedEvent fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewDismissedEvent();
 
@@ -19,7 +19,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewDismissedReview_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewDismissedReviewIsCopied() {
         final GitHubWebhookPullRequestReviewDismissedReview fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewDismissedReview();
 
@@ -29,7 +29,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedEventIsCopied() {
         final GitHubWebhookPullRequestReviewEditedEvent fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedEvent();
 
@@ -39,7 +39,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedPullRequestIsCopied() {
         final GitHubWebhookPullRequestReviewEditedPullRequest fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedPullRequest();
 
@@ -49,7 +49,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedPullRequestBase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedPullRequestBaseIsCopied() {
         final GitHubWebhookPullRequestReviewEditedPullRequestBase fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedPullRequestBase();
 
@@ -59,7 +59,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedPullRequestBaseRepo_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedPullRequestBaseRepoIsCopied() {
         final GitHubWebhookPullRequestReviewEditedPullRequestBaseRepo fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedPullRequestBaseRepo();
 
@@ -69,7 +69,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedPullRequestHead_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedPullRequestHeadIsCopied() {
         final GitHubWebhookPullRequestReviewEditedPullRequestHead fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedPullRequestHead();
 
@@ -79,7 +79,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedReview_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedReviewIsCopied() {
         final GitHubWebhookPullRequestReviewEditedReview fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReview();
 
@@ -89,7 +89,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewEditedReviewLinks_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewEditedReviewLinksIsCopied() {
         final GitHubWebhookPullRequestReviewEditedReviewLinks fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewEditedReviewLinks();
 
@@ -99,7 +99,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewSubmittedEventIsCopied() {
         final GitHubWebhookPullRequestReviewSubmittedEvent fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedEvent();
 
@@ -109,7 +109,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewSubmittedPullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewSubmittedPullRequestIsCopied() {
         final GitHubWebhookPullRequestReviewSubmittedPullRequest fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedPullRequest();
 
@@ -119,7 +119,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookPullRequestReviewSubmittedPullRequestHead_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPullRequestReviewSubmittedPullRequestHeadIsCopied() {
         final GitHubWebhookPullRequestReviewSubmittedPullRequestHead fixture =
                 PullRequestReviewCatalogFixtures.webhookPullRequestReviewSubmittedPullRequestHead();
 
@@ -129,7 +129,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestIsCopied() {
         final GitHubWebhookSimplePullRequest fixture = PullRequestReviewCatalogFixtures.webhookSimplePullRequest();
 
         assertThat(GitHubWebhookSimplePullRequestBuilder.builder(fixture).build())
@@ -137,7 +137,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestBase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestBaseIsCopied() {
         final GitHubWebhookSimplePullRequestBase fixture =
                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestBase();
 
@@ -146,7 +146,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestBaseRepo_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestBaseRepoIsCopied() {
         final GitHubWebhookSimplePullRequestBaseRepo fixture =
                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestBaseRepo();
 
@@ -156,7 +156,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestHead_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestHeadIsCopied() {
         final GitHubWebhookSimplePullRequestHead fixture =
                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestHead();
 
@@ -165,7 +165,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestMilestone_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestMilestoneIsCopied() {
         final GitHubWebhookSimplePullRequestMilestone fixture =
                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestMilestone();
 
@@ -175,7 +175,7 @@ class PullRequestReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookSimplePullRequestRequestedTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSimplePullRequestRequestedTeamIsCopied() {
         final GitHubWebhookSimplePullRequestRequestedTeam fixture =
                 PullRequestReviewCatalogFixtures.webhookSimplePullRequestRequestedTeam();
 

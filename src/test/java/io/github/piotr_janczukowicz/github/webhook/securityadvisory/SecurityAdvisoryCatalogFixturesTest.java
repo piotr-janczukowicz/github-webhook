@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SecurityAdvisoryCatalogFixturesTest {
 
     @Test
-    void webhookSecurityAdvisoryPublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryPublishedEventIsCopied() {
         final GitHubWebhookSecurityAdvisoryPublishedEvent fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryPublishedEvent();
 
@@ -19,7 +19,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedEventIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedEvent fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryUpdatedEvent();
 
@@ -29,7 +29,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisory fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisory();
 
@@ -39,7 +39,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifier_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifierIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifier fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryIdentifier();
 
@@ -49,7 +49,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerability_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerabilityIsCopied() {
         final GitHubWebhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerability fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryUpdatedSecurityAdvisoryVulnerability();
 
@@ -59,7 +59,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryWithdrawnEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryWithdrawnEventIsCopied() {
         final GitHubWebhookSecurityAdvisoryWithdrawnEvent fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnEvent();
 
@@ -69,7 +69,7 @@ class SecurityAdvisoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecurityAdvisoryWithdrawnSecurityAdvisory_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecurityAdvisoryWithdrawnSecurityAdvisoryIsCopied() {
         final GitHubWebhookSecurityAdvisoryWithdrawnSecurityAdvisory fixture =
                 SecurityAdvisoryCatalogFixtures.webhookSecurityAdvisoryWithdrawnSecurityAdvisory();
 

@@ -4,13 +4,11 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-@RecordBuilder
 public record GitHubWebhookEnterprise(
         @Nullable String description,
         String htmlUrl,
@@ -22,7 +20,7 @@ public record GitHubWebhookEnterprise(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant createdAt,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant updatedAt,
         String avatarUrl)
-        implements GitHubWebhookGitHubAppOwner {
+        implements GitHubWebhookIntegrationOwner {
     public GitHubWebhookEnterprise {
         requireNonNull(htmlUrl, "htmlUrl");
         requireNonNull(nodeId, "nodeId");

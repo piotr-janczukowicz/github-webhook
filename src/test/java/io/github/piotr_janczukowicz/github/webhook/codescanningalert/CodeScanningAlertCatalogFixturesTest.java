@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class CodeScanningAlertCatalogFixturesTest {
 
     @Test
-    void webhookAlertInstance_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAlertInstanceIsCopied() {
         final GitHubWebhookAlertInstance fixture = CodeScanningAlertCatalogFixtures.webhookAlertInstance();
 
         assertThat(GitHubWebhookAlertInstanceBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookAlertInstanceLocation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAlertInstanceLocationIsCopied() {
         final GitHubWebhookAlertInstanceLocation fixture =
                 CodeScanningAlertCatalogFixtures.webhookAlertInstanceLocation();
 
@@ -25,7 +25,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookAlertInstanceMessage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAlertInstanceMessageIsCopied() {
         final GitHubWebhookAlertInstanceMessage fixture =
                 CodeScanningAlertCatalogFixtures.webhookAlertInstanceMessage();
 
@@ -34,7 +34,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertAppearedInBranchAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertAppearedInBranchAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertAppearedInBranchAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchAlert();
 
@@ -44,7 +44,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertAppearedInBranchEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertAppearedInBranchEventIsCopied() {
         final GitHubWebhookCodeScanningAlertAppearedInBranchEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertAppearedInBranchEvent();
 
@@ -54,7 +54,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertClosedByUserAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertClosedByUserAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertClosedByUserAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertClosedByUserAlert();
 
@@ -64,7 +64,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertClosedByUserEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertClosedByUserEventIsCopied() {
         final GitHubWebhookCodeScanningAlertClosedByUserEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertClosedByUserEvent();
 
@@ -74,7 +74,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertCreatedAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertCreatedAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertCreatedAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertCreatedAlert();
 
@@ -84,7 +84,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertCreatedEventIsCopied() {
         final GitHubWebhookCodeScanningAlertCreatedEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertCreatedEvent();
 
@@ -94,7 +94,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertFixedAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertFixedAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertFixedAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlert();
 
@@ -104,7 +104,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertFixedAlertRule_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertFixedAlertRuleIsCopied() {
         final GitHubWebhookCodeScanningAlertFixedAlertRule fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlertRule();
 
@@ -114,7 +114,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertFixedAlertTool_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertFixedAlertToolIsCopied() {
         final GitHubWebhookCodeScanningAlertFixedAlertTool fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedAlertTool();
 
@@ -124,7 +124,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertFixedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertFixedEventIsCopied() {
         final GitHubWebhookCodeScanningAlertFixedEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertFixedEvent();
 
@@ -134,7 +134,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedAlert();
 
@@ -144,7 +144,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedByUserAlert_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedByUserAlertIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedByUserAlert fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserAlert();
 
@@ -154,7 +154,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedByUserAlertRule_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedByUserAlertRuleIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedByUserAlertRule fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserAlertRule();
 
@@ -164,7 +164,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedByUserAlertTool_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedByUserAlertToolIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedByUserAlertTool fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserAlertTool();
 
@@ -174,7 +174,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedByUserEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedByUserEventIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedByUserEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedByUserEvent();
 
@@ -184,7 +184,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertReopenedEventIsCopied() {
         final GitHubWebhookCodeScanningAlertReopenedEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertReopenedEvent();
 
@@ -194,7 +194,7 @@ class CodeScanningAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeScanningAlertUpdatedAssignmentEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeScanningAlertUpdatedAssignmentEventIsCopied() {
         final GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent fixture =
                 CodeScanningAlertCatalogFixtures.webhookCodeScanningAlertUpdatedAssignmentEvent();
 

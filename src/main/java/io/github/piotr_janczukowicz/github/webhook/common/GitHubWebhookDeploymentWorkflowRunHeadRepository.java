@@ -2,11 +2,9 @@ package io.github.piotr_janczukowicz.github.webhook.common;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDeploymentWorkflowRunHeadRepository(
         @Nullable String archiveUrl,
         @Nullable String assigneesUrl,
@@ -42,7 +40,7 @@ public record GitHubWebhookDeploymentWorkflowRunHeadRepository(
         @Nullable String nodeId,
         @Nullable String notificationsUrl,
         @Nullable GitHubWebhookRepositoryTemplateRepositoryOwner owner,
-        @JsonProperty("private") @Nullable Boolean privateValue,
+        @JsonProperty("private") @Nullable Boolean isPrivate,
         @Nullable String pullsUrl,
         @Nullable String releasesUrl,
         @Nullable String stargazersUrl,

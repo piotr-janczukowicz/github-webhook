@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class WorkflowDispatchCatalogFixturesTest {
 
     @Test
-    void webhookWorkflowDispatchEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowDispatchEventIsCopied() {
         final GitHubWebhookWorkflowDispatchEvent fixture =
                 WorkflowDispatchCatalogFixtures.webhookWorkflowDispatchEvent();
 

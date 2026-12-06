@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.deploymentreview;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookCheckRunPullRequest;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunConclusion;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookDeploymentWorkflowRunReferencedWorkflow;
@@ -15,7 +14,6 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDeploymentWorkflowRun(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser actor,
         @Nullable String artifactsUrl,
@@ -30,7 +28,6 @@ public record GitHubWebhookDeploymentWorkflowRun(
         String headBranch,
 
         @Nullable Map<String, Object> headCommit,
-
         @Nullable GitHubWebhookDeploymentWorkflowRunHeadRepository headRepository,
         String headSha,
         String htmlUrl,

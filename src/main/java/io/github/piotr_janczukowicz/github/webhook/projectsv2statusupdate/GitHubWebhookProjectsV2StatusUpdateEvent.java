@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookProjectsV2StatusUpdateEvent extends GitHubW
         permits GitHubWebhookProjectsV2StatusUpdateCreatedEvent,
                 GitHubWebhookProjectsV2StatusUpdateDeletedEvent,
                 GitHubWebhookProjectsV2StatusUpdateEditedEvent,
-                GitHubWebhookProjectsV2StatusUpdateUnknownActionEvent {}
+                GitHubWebhookProjectsV2StatusUpdateUnknownEvent {}

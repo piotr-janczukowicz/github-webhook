@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookSubIssuesEvent extends GitHubWebhookEvent
                 GitHubWebhookSubIssuesParentIssueRemovedEvent,
                 GitHubWebhookSubIssuesSubIssueAddedEvent,
                 GitHubWebhookSubIssuesSubIssueRemovedEvent,
-                GitHubWebhookSubIssuesUnknownActionEvent {}
+                GitHubWebhookSubIssuesUnknownEvent {}

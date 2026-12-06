@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DeploymentReviewCatalogFixturesTest {
 
     @Test
-    void webhookDeploymentReviewApprovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewApprovedEventIsCopied() {
         final GitHubWebhookDeploymentReviewApprovedEvent fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedEvent();
 
@@ -19,7 +19,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewApprovedReviewer_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewApprovedReviewerIsCopied() {
         final GitHubWebhookDeploymentReviewApprovedReviewer fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedReviewer();
 
@@ -29,7 +29,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewApprovedWorkflowJobRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewApprovedWorkflowJobRunIsCopied() {
         final GitHubWebhookDeploymentReviewApprovedWorkflowJobRun fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedWorkflowJobRun();
 
@@ -39,7 +39,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewApprovedWorkflowJobRunsItem_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewApprovedWorkflowJobRunsItemIsCopied() {
         final GitHubWebhookDeploymentReviewApprovedWorkflowJobRunsItem fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewApprovedWorkflowJobRunsItem();
 
@@ -49,7 +49,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRejectedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRejectedEventIsCopied() {
         final GitHubWebhookDeploymentReviewRejectedEvent fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedEvent();
 
@@ -59,7 +59,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRejectedWorkflowJobRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRejectedWorkflowJobRunIsCopied() {
         final GitHubWebhookDeploymentReviewRejectedWorkflowJobRun fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowJobRun();
 
@@ -69,7 +69,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRejectedWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRejectedWorkflowRunIsCopied() {
         final GitHubWebhookDeploymentReviewRejectedWorkflowRun fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRejectedWorkflowRun();
 
@@ -79,7 +79,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRequestedEventIsCopied() {
         final GitHubWebhookDeploymentReviewRequestedEvent fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedEvent();
 
@@ -89,7 +89,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRequestedReviewer_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRequestedReviewerIsCopied() {
         final GitHubWebhookDeploymentReviewRequestedReviewer fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedReviewer();
 
@@ -99,7 +99,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRequestedReviewerValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRequestedReviewerValueIsCopied() {
         final GitHubWebhookDeploymentReviewRequestedReviewerValue fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedReviewerValue();
 
@@ -109,7 +109,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentReviewRequestedWorkflowJobRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentReviewRequestedWorkflowJobRunIsCopied() {
         final GitHubWebhookDeploymentReviewRequestedWorkflowJobRun fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentReviewRequestedWorkflowJobRun();
 
@@ -119,7 +119,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentWorkflowRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentWorkflowRunIsCopied() {
         final GitHubWebhookDeploymentWorkflowRun fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentWorkflowRun();
 
@@ -128,7 +128,7 @@ class DeploymentReviewCatalogFixturesTest {
     }
 
     @Test
-    void webhookDeploymentWorkflowRunHeadRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentWorkflowRunHeadRepositoryIsCopied() {
         final GitHubWebhookDeploymentWorkflowRunHeadRepository fixture =
                 DeploymentReviewCatalogFixtures.webhookDeploymentWorkflowRunHeadRepository();
 

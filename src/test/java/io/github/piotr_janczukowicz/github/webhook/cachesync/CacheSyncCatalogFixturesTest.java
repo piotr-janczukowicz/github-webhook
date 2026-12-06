@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class CacheSyncCatalogFixturesTest {
 
     @Test
-    void webhookCacheSyncEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCacheSyncEventIsCopied() {
         final GitHubWebhookCacheSyncEvent fixture = CacheSyncCatalogFixtures.webhookCacheSyncEvent();
 
         assertThat(GitHubWebhookCacheSyncEventBuilder.builder(fixture).build()).isEqualTo(fixture);

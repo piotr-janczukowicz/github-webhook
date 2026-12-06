@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class PushCatalogFixturesTest {
 
     @Test
-    void webhookCommit_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCommitIsCopied() {
         final GitHubWebhookCommit fixture = PushCatalogFixtures.webhookCommit();
 
         assertThat(GitHubWebhookCommitBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPushEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPushEventIsCopied() {
         final GitHubWebhookPushEvent fixture = PushCatalogFixtures.webhookPushEvent();
 
         assertThat(GitHubWebhookPushEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryIsCopied() {
         final GitHubWebhookRepository fixture = PushCatalogFixtures.webhookRepository();
 
         assertThat(GitHubWebhookRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);

@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookWorkflowRunEvent extends GitHubWebhookEvent
         permits GitHubWebhookWorkflowRunCompletedEvent,
                 GitHubWebhookWorkflowRunInProgressEvent,
                 GitHubWebhookWorkflowRunRequestedEvent,
-                GitHubWebhookWorkflowRunUnknownActionEvent {}
+                GitHubWebhookWorkflowRunUnknownEvent {}

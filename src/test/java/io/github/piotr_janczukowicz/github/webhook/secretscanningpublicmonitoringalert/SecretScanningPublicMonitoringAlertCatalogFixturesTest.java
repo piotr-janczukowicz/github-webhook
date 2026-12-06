@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
 
     @Test
-    void webhookBaseGist_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBaseGistIsCopied() {
         final GitHubWebhookBaseGist fixture = SecretScanningPublicMonitoringAlertCatalogFixtures.webhookBaseGist();
 
         assertThat(GitHubWebhookBaseGistBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookBaseGistFiles_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBaseGistFilesIsCopied() {
         final GitHubWebhookBaseGistFiles fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures.webhookBaseGistFiles();
 
@@ -24,7 +24,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhook_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhook fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures.webhookPublicMonitoringAlertWebhook();
 
@@ -34,7 +34,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttribution_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttribution fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures.webhookPublicMonitoringAlertWebhookAttribution();
 
@@ -44,7 +44,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionActionsLog_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionActionsLogIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionActionsLog fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionActionsLog();
@@ -55,7 +55,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionCommitBlobUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionCommitBlobUrlIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionCommitBlobUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionCommitBlobUrl();
@@ -66,7 +66,8 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrl_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrlIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionIssueBodyIssueBodyUrl();
@@ -77,7 +78,8 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrl_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrlIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionIssueCommentIssueCommentUrl();
@@ -89,7 +91,8 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrl_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrlIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionIssueTitleIssueTitleUrl();
@@ -100,7 +103,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionSecretAuthor_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionSecretAuthorIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionSecretAuthor fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionSecretAuthor();
@@ -111,7 +114,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrlIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookPublicMonitoringAlertWebhookAttributionWikiCommitCommitUrl();
@@ -122,7 +125,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookPublicMonitoringAlertWebhookRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPublicMonitoringAlertWebhookRepositoryIsCopied() {
         final GitHubWebhookPublicMonitoringAlertWebhookRepository fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures.webhookPublicMonitoringAlertWebhookRepository();
 
@@ -132,7 +135,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPublicMonitoringAlertCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPublicMonitoringAlertCreatedEventIsCopied() {
         final GitHubWebhookSecretScanningPublicMonitoringAlertCreatedEvent fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookSecretScanningPublicMonitoringAlertCreatedEvent();
@@ -143,7 +146,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPublicMonitoringAlertDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPublicMonitoringAlertDismissedEventIsCopied() {
         final GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEvent fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookSecretScanningPublicMonitoringAlertDismissedEvent();
@@ -154,7 +157,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPublicMonitoringAlertReopenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPublicMonitoringAlertReopenedEventIsCopied() {
         final GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEvent fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookSecretScanningPublicMonitoringAlertReopenedEvent();
@@ -165,7 +168,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookSecretScanningPublicMonitoringAlertValidatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningPublicMonitoringAlertValidatedEventIsCopied() {
         final GitHubWebhookSecretScanningPublicMonitoringAlertValidatedEvent fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookSecretScanningPublicMonitoringAlertValidatedEvent();
@@ -176,7 +179,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionDiscussionBodyDiscussionBodyUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionDiscussionBodyDiscussionBodyUrlIsCopied() {
         final GitHubWebhookWebhookAttributionDiscussionBodyDiscussionBodyUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionDiscussionBodyDiscussionBodyUrl();
@@ -187,7 +190,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionDiscussionCommentDiscussionCommentUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionDiscussionCommentDiscussionCommentUrlIsCopied() {
         final GitHubWebhookWebhookAttributionDiscussionCommentDiscussionCommentUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionDiscussionCommentDiscussionCommentUrl();
@@ -198,7 +201,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionDiscussionTitleDiscussionTitleUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionDiscussionTitleDiscussionTitleUrlIsCopied() {
         final GitHubWebhookWebhookAttributionDiscussionTitleDiscussionTitleUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionDiscussionTitleDiscussionTitleUrl();
@@ -209,7 +212,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionPullRequestBodyPullRequestBodyUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionPullRequestBodyPullRequestBodyUrlIsCopied() {
         final GitHubWebhookWebhookAttributionPullRequestBodyPullRequestBodyUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionPullRequestBodyPullRequestBodyUrl();
@@ -220,7 +223,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionPullRequestCommentPullRequestCommentUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionPullRequestCommentPullRequestCommentUrlIsCopied() {
         final GitHubWebhookWebhookAttributionPullRequestCommentPullRequestCommentUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionPullRequestCommentPullRequestCommentUrl();
@@ -231,7 +234,8 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrl_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrlIsCopied() {
         final GitHubWebhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionPullRequestReviewCommentPullRequestReviewCommentUrl();
@@ -243,7 +247,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionPullRequestReviewPullRequestReviewUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionPullRequestReviewPullRequestReviewUrlIsCopied() {
         final GitHubWebhookWebhookAttributionPullRequestReviewPullRequestReviewUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionPullRequestReviewPullRequestReviewUrl();
@@ -254,7 +258,7 @@ class SecretScanningPublicMonitoringAlertCatalogFixturesTest {
     }
 
     @Test
-    void webhookWebhookAttributionPullRequestTitlePullRequestTitleUrl_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWebhookAttributionPullRequestTitlePullRequestTitleUrlIsCopied() {
         final GitHubWebhookWebhookAttributionPullRequestTitlePullRequestTitleUrl fixture =
                 SecretScanningPublicMonitoringAlertCatalogFixtures
                         .webhookWebhookAttributionPullRequestTitlePullRequestTitleUrl();

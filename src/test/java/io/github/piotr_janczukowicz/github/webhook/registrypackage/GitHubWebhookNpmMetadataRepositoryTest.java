@@ -2,10 +2,9 @@ package io.github.piotr_janczukowicz.github.webhook.registrypackage;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -41,17 +40,6 @@ class GitHubWebhookNpmMetadataRepositoryTest {
     }
 
     @Test
-    void constructor_shouldCopyFields_whenSourceChanges() {
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("key", null);
-        final GitHubWebhookNpmMetadataRepository.Fields value = new GitHubWebhookNpmMetadataRepository.Fields(source);
-
-        source.clear();
-
-        assertThat(value.fields()).containsExactly(entry("key", null));
-    }
-
-    @Test
     void constructor_shouldRefuseNull_whenGitHubWebhookNpmMetadataRepositoryUnknownValueIsNull() {
         final Throwable thrown = catchThrowable(() -> new GitHubWebhookNpmMetadataRepositoryUnknown(null));
 
@@ -63,5 +51,28 @@ class GitHubWebhookNpmMetadataRepositoryTest {
         final GitHubWebhookNpmMetadataRepositoryUnknown value = new GitHubWebhookNpmMetadataRepositoryUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataRepositoryUnknownHoldsAMap() {
+        final GitHubWebhookNpmMetadataRepositoryUnknown unknown =
+                new GitHubWebhookNpmMetadataRepositoryUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataRepositoryUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataRepositoryUnknownHoldsAList() {
+        final GitHubWebhookNpmMetadataRepositoryUnknown unknown =
+                new GitHubWebhookNpmMetadataRepositoryUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataRepositoryUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookNpmMetadataRepositoryUnknownHoldsAFlag() {
+        final GitHubWebhookNpmMetadataRepositoryUnknown unknown = new GitHubWebhookNpmMetadataRepositoryUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookNpmMetadataRepositoryUnknown[type=Boolean]");
     }
 }

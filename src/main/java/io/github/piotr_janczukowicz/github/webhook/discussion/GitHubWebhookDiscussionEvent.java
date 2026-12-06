@@ -18,4 +18,4 @@ public sealed interface GitHubWebhookDiscussionEvent extends GitHubWebhookEvent
                 GitHubWebhookDiscussionUnlabeledEvent,
                 GitHubWebhookDiscussionUnlockedEvent,
                 GitHubWebhookDiscussionUnpinnedEvent,
-                GitHubWebhookDiscussionUnknownActionEvent {}
+                GitHubWebhookDiscussionUnknownEvent {}

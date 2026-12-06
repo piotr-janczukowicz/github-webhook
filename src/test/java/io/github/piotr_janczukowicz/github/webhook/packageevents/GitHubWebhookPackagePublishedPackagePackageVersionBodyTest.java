@@ -2,10 +2,9 @@ package io.github.piotr_janczukowicz.github.webhook.packageevents;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
-import static org.assertj.core.api.Assertions.entry;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -46,18 +45,6 @@ class GitHubWebhookPackagePublishedPackagePackageVersionBodyTest {
     }
 
     @Test
-    void constructor_shouldCopyFields_whenSourceChanges() {
-        final Map<String, Object> source = new LinkedHashMap<>();
-        source.put("key", null);
-        final GitHubWebhookPackagePublishedPackagePackageVersionBody.Fields value =
-                new GitHubWebhookPackagePublishedPackagePackageVersionBody.Fields(source);
-
-        source.clear();
-
-        assertThat(value.fields()).containsExactly(entry("key", null));
-    }
-
-    @Test
     void constructor_shouldRefuseNull_whenGitHubWebhookPackagePublishedPackagePackageVersionBodyUnknownValueIsNull() {
         final Throwable thrown =
                 catchThrowable(() -> new GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown(null));
@@ -71,5 +58,32 @@ class GitHubWebhookPackagePublishedPackagePackageVersionBodyTest {
                 new GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionBodyUnknownHoldsAMap() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionBodyUnknownHoldsAList() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookPackagePublishedPackagePackageVersionBodyUnknownHoldsAFlag() {
+        final GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown unknown =
+                new GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown(true);
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPackagePublishedPackagePackageVersionBodyUnknown[type=Boolean]");
     }
 }

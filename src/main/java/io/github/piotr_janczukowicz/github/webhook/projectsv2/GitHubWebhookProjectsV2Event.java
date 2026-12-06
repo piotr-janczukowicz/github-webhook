@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookProjectsV2Event extends GitHubWebhookEvent
                 GitHubWebhookProjectsV2DeletedEvent,
                 GitHubWebhookProjectsV2EditedEvent,
                 GitHubWebhookProjectsV2ReopenedEvent,
-                GitHubWebhookProjectsV2UnknownActionEvent {}
+                GitHubWebhookProjectsV2UnknownEvent {}

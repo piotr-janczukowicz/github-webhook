@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class RegistryPackageCatalogFixturesTest {
 
     @Test
-    void webhookNugetMetadataValueDetails_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookNugetMetadataValueDetailsIsCopied() {
         final GitHubWebhookNugetMetadataValueDetails fixture =
                 RegistryPackageCatalogFixtures.webhookNugetMetadataValueDetails();
 
@@ -19,7 +19,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedEventIsCopied() {
         final GitHubWebhookRegistryPackagePublishedEvent fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedEvent();
 
@@ -29,7 +29,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackageIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackage fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedRegistryPackage();
 
@@ -39,7 +39,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackagePackageVersion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackagePackageVersionIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersion fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedRegistryPackagePackageVersion();
 
@@ -49,7 +49,8 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadataIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata fixture =
                 RegistryPackageCatalogFixtures
                         .webhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata();
@@ -60,7 +61,8 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadataIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata fixture =
                 RegistryPackageCatalogFixtures
                         .webhookRegistryPackagePublishedRegistryPackagePackageVersionNugetMetadata();
@@ -72,7 +74,8 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackagePackageVersionRelease_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackagePackageVersionReleaseIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionRelease fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedRegistryPackagePackageVersionRelease();
 
@@ -82,7 +85,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackagePublishedRegistryPackageRegistry_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackagePublishedRegistryPackageRegistryIsCopied() {
         final GitHubWebhookRegistryPackagePublishedRegistryPackageRegistry fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackagePublishedRegistryPackageRegistry();
 
@@ -92,7 +95,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedEventIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedEvent fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedEvent();
 
@@ -102,7 +105,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedRegistryPackage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedRegistryPackageIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedRegistryPackage fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedRegistryPackage();
 
@@ -112,7 +115,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedRegistryPackageOwner_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedRegistryPackageOwnerIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedRegistryPackageOwner fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedRegistryPackageOwner();
 
@@ -122,7 +125,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedRegistryPackagePackageVersion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedRegistryPackagePackageVersionIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersion fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedRegistryPackagePackageVersion();
 
@@ -132,7 +135,8 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFile_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFileIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFile fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedRegistryPackagePackageVersionPackageFile();
 
@@ -142,7 +146,7 @@ class RegistryPackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRegistryPackageUpdatedRegistryPackagePackageVersionReleaseIsCopied() {
         final GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease fixture =
                 RegistryPackageCatalogFixtures.webhookRegistryPackageUpdatedRegistryPackagePackageVersionRelease();
 

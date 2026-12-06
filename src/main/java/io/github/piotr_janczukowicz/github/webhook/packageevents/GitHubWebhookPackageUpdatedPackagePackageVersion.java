@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.packageevents;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRubyGemsMetadata;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
@@ -13,14 +12,12 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookPackageUpdatedPackagePackageVersion(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser author,
         String body,
         String bodyHtml,
 
         Instant createdAt,
-
         String description,
         @Nullable List<GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata> dockerMetadata,
         @Nullable Boolean draft,
@@ -42,7 +39,6 @@ public record GitHubWebhookPackageUpdatedPackagePackageVersion(
         String targetOid,
 
         Instant updatedAt,
-
         String version) {
     public GitHubWebhookPackageUpdatedPackagePackageVersion {
         requireNonNull(body, "body");

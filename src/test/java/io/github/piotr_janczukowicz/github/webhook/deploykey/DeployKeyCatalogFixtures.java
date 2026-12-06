@@ -26,7 +26,7 @@ final class DeployKeyCatalogFixtures {
                 .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .id(3_000_000_000L)
                 .key("key")
-                .lastUsed("last_used")
+                .lastUsed(Instant.parse("2026-01-01T00:00:00Z"))
                 .readOnly(true)
                 .title("title")
                 .url("url")

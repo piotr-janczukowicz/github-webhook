@@ -12,4 +12,4 @@ public sealed interface GitHubWebhookDependabotAlertEvent extends GitHubWebhookE
                 GitHubWebhookDependabotAlertReintroducedEvent,
                 GitHubWebhookDependabotAlertReopenedEvent,
                 GitHubWebhookDependabotAlertWithdrawnEvent,
-                GitHubWebhookDependabotAlertUnknownActionEvent {}
+                GitHubWebhookDependabotAlertUnknownEvent {}

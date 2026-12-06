@@ -1,35 +1,61 @@
 package io.github.piotr_janczukowicz.github.webhook;
 
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonEmpty;
-import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
-
+import io.github.piotr_janczukowicz.webhook.internal.DecodedDelivery;
+import io.github.piotr_janczukowicz.webhook.internal.WebhookDecoding;
+import io.github.piotr_janczukowicz.webhook.internal.WebhookReceiving;
 import java.util.List;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
- * Receives a webhook delivery: checks the signature against the raw body, then decodes it. A delivery with a missing or
- * wrong signature is never parsed, and a body above 25 MiB is refused before the signature is computed.
+ * Receives a GitHub webhook delivery: checks the signature against the raw body, then decodes it. A delivery that fails
+ * the check is never parsed, and a body above 25 MiB is refused before any check.
  *
  * <pre>{@code
  * GitHubWebhookReceiver receiver = GitHubWebhookReceiver.of(secret);
- * GitHubWebhookEvent event = receiver.receive(
- *         request.header("X-GitHub-Event"), request.header("X-Hub-Signature-256"), request.readBody());
+ * GitHubWebhookEvent event = receiver.receive(request::header, request.readBody());
  * }</pre>
+ *
+ * <p>The signature covers the body only. The event header and the delivery id are not signed and a delivery carries no
+ * time, so a captured delivery stays valid for as long as its secret does: a delivery resent with another id or event
+ * header passes, and an id that was seen before is no proof that the delivery is a repeat. Rotate the secret if a
+ * delivery leaks.
  *
  * <p>The receiver is thread-safe; build it once and share it.
  */
 public final class GitHubWebhookReceiver {
 
-    private final List<GitHubWebhookVerifier> verifiers;
-    private final GitHubWebhookDecoder decoder;
+    /**
+     * The largest body, in bytes, that the receiver accepts; a larger one fails with a
+     * {@link GitHubWebhookDecodeException} before any check. The methods take the whole body as an array, so the limit
+     * protects memory only when the server stops reading the request at it: read at most {@code MAX_BODY_BYTES + 1}
+     * bytes, and answer 413 or 400 when the body is longer than {@code MAX_BODY_BYTES}.
+     */
+    public static final int MAX_BODY_BYTES = WebhookDecoding.MAX_BODY_BYTES;
 
-    private GitHubWebhookReceiver(final List<GitHubWebhookVerifier> verifiers, final GitHubWebhookDecoder decoder) {
-        this.verifiers = verifiers;
-        this.decoder = decoder;
+    static final String EVENT_HEADER = "X-GitHub-Event";
+    static final String DELIVERY_HEADER = "X-GitHub-Delivery";
+
+    private static final List<String> DELIVERY_ID_HEADERS = List.of(DELIVERY_HEADER);
+    private static final Logger LOG = LoggerFactory.getLogger(GitHubWebhookReceiver.class);
+
+    private final WebhookReceiving<GitHubWebhookVerifier, GitHubWebhookEvent> receiving;
+
+    private GitHubWebhookReceiver(final List<GitHubWebhookVerifier> verifiers) {
+        this.receiving = new WebhookReceiving<>(
+                GitHubWebhookDecoder.decoding(),
+                EVENT_HEADER,
+                DELIVERY_ID_HEADERS,
+                verifiers,
+                GitHubWebhookVerifier::verdict,
+                GitHubWebhookAuthenticationException::new,
+                LOG);
     }
 
     /**
-     * Creates a receiver for one webhook secret.
+     * A receiver that requires the {@code X-Hub-Signature-256} of a secret.
      *
      * @param secret the webhook secret
      * @return the receiver
@@ -37,84 +63,60 @@ public final class GitHubWebhookReceiver {
      * @throws IllegalArgumentException if {@code secret} is empty
      */
     public static GitHubWebhookReceiver of(final String secret) {
-        return new GitHubWebhookReceiver(List.of(GitHubWebhookVerifier.of(secret)), GitHubWebhookDecoder.create());
+        return new GitHubWebhookReceiver(List.of(GitHubWebhookVerifier.of(secret)));
     }
 
     /**
-     * Creates a receiver for one webhook secret that is held as bytes. The array is copied.
+     * A receiver that accepts a delivery any of the verifiers accepts: to rotate a secret, with the verifiers of the
+     * new and the old one until GitHub sends only the new one. List the verifier that most deliveries match first: the
+     * verifiers are asked in order, and the first that accepts ends the check. A verifier that throws counts as a
+     * refusal.
      *
-     * @param secret the webhook secret
+     * @param verifiers the verifiers, at least one; the list is copied
      * @return the receiver
-     * @throws NullPointerException if {@code secret} is {@code null}
-     * @throws IllegalArgumentException if {@code secret} is empty
+     * @throws NullPointerException if {@code verifiers} or one of them is {@code null}
+     * @throws IllegalArgumentException if {@code verifiers} is empty
      */
-    public static GitHubWebhookReceiver of(final byte[] secret) {
-        return new GitHubWebhookReceiver(List.of(GitHubWebhookVerifier.of(secret)), GitHubWebhookDecoder.create());
-    }
-
-    /**
-     * Creates a receiver that accepts a delivery signed with any of several secrets, to rotate a secret: list the new
-     * and the old one until GitHub sends only the new one.
-     *
-     * @param secrets the webhook secrets, at least one
-     * @return the receiver
-     * @throws NullPointerException if {@code secrets} or one of them is {@code null}
-     * @throws IllegalArgumentException if {@code secrets} is empty or one of them is empty
-     */
-    public static GitHubWebhookReceiver ofSecrets(final List<String> secrets) {
-        requireNonEmpty(secrets, "secrets");
-        final List<GitHubWebhookVerifier> verifiers =
-                secrets.stream().map(GitHubWebhookVerifier::of).toList();
-        return new GitHubWebhookReceiver(verifiers, GitHubWebhookDecoder.create());
+    public static GitHubWebhookReceiver of(final List<GitHubWebhookVerifier> verifiers) {
+        return new GitHubWebhookReceiver(verifiers);
     }
 
     /**
      * Verifies and decodes one delivery.
      *
-     * @param eventHeader value of the {@code X-GitHub-Event} header, or {@code null}
-     * @param signatureHeader value of the {@code X-Hub-Signature-256} header, or {@code null}
+     * @param header the value of a request header by its name, as GitHub documents it, or {@code null} when absent; the
+     *     lookup decides whether names compare without regard to case
      * @param body the raw request body, exactly as received
      * @return the typed event, or an unknown event
-     * @throws NullPointerException if {@code body} is {@code null}
-     * @throws GitHubWebhookSignatureException if the signature is missing or does not match
-     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before the signature is
-     *     checked, or cannot be decoded
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws GitHubWebhookAuthenticationException if no verifier accepts the delivery
+     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before any check, or cannot be
+     *     decoded
      */
-    public GitHubWebhookEvent receive(
-            final @Nullable String eventHeader, final @Nullable String signatureHeader, final byte[] body) {
-        verify(eventHeader, signatureHeader, body);
-        return decoder.decode(eventHeader, body);
+    public GitHubWebhookEvent receive(final Function<String, @Nullable String> header, final byte[] body) {
+        return receiving.receive(header, body).event();
     }
 
     /**
-     * Verifies and decodes one delivery, and keeps its body next to the typed event.
+     * Verifies and decodes one delivery, and keeps its body and its id next to the typed event. The id is not covered
+     * by the signature: see {@link GitHubWebhookDelivery#deliveryId()}.
      *
-     * @param eventHeader value of the {@code X-GitHub-Event} header, or {@code null}
-     * @param signatureHeader value of the {@code X-Hub-Signature-256} header, or {@code null}
+     * @param header the value of a request header by its name, as GitHub documents it, or {@code null} when absent; the
+     *     lookup decides whether names compare without regard to case
      * @param body the raw request body, exactly as received
      * @return the typed event with the body as a map
-     * @throws NullPointerException if {@code body} is {@code null}
-     * @throws GitHubWebhookSignatureException if the signature is missing or does not match
-     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before the signature is
-     *     checked, or cannot be decoded
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws GitHubWebhookAuthenticationException if no verifier accepts the delivery
+     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before any check, or cannot be
+     *     decoded
      */
-    public GitHubWebhookDelivery receiveDelivery(
-            final @Nullable String eventHeader, final @Nullable String signatureHeader, final byte[] body) {
-        verify(eventHeader, signatureHeader, body);
-        return decoder.decodeDelivery(eventHeader, body);
-    }
-
-    private void verify(final @Nullable String eventHeader, final @Nullable String signatureHeader, final byte[] body) {
-        requireNonNull(body, "body");
-        if (body.length > GitHubWebhookDecoder.MAX_BODY_BYTES) {
-            throw new GitHubWebhookDecodeException(
-                    eventHeader,
-                    null,
-                    "the body is larger than " + GitHubWebhookDecoder.MAX_BODY_BYTES + " bytes",
-                    null);
-        }
-        if (verifiers.stream().noneMatch(verifier -> verifier.isValid(body, signatureHeader))) {
-            throw new GitHubWebhookSignatureException();
-        }
+    public GitHubWebhookDelivery receiveDelivery(final Function<String, @Nullable String> header, final byte[] body) {
+        final DecodedDelivery<GitHubWebhookEvent> decoded = receiving.receive(header, body);
+        return new GitHubWebhookDelivery(
+                decoded.eventName(),
+                receiving.deliveryId(header),
+                decoded.event(),
+                decoded.payload(),
+                decoded.fallbackReason());
     }
 }

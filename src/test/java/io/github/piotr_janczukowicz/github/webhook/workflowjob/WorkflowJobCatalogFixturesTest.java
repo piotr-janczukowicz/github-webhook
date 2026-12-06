@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class WorkflowJobCatalogFixturesTest {
 
     @Test
-    void webhookWorkflowJob_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobIsCopied() {
         final GitHubWebhookWorkflowJob fixture = WorkflowJobCatalogFixtures.webhookWorkflowJob();
 
         assertThat(GitHubWebhookWorkflowJobBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookWorkflowJobCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobCompletedEventIsCopied() {
         final GitHubWebhookWorkflowJobCompletedEvent fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobCompletedEvent();
 
@@ -26,7 +26,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobInProgressEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobInProgressEventIsCopied() {
         final GitHubWebhookWorkflowJobInProgressEvent fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobInProgressEvent();
 
@@ -36,7 +36,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobInProgressWorkflowJob_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobInProgressWorkflowJobIsCopied() {
         final GitHubWebhookWorkflowJobInProgressWorkflowJob fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobInProgressWorkflowJob();
 
@@ -46,7 +46,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobInProgressWorkflowJobStep_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobInProgressWorkflowJobStepIsCopied() {
         final GitHubWebhookWorkflowJobInProgressWorkflowJobStep fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobInProgressWorkflowJobStep();
 
@@ -56,7 +56,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobQueuedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobQueuedEventIsCopied() {
         final GitHubWebhookWorkflowJobQueuedEvent fixture = WorkflowJobCatalogFixtures.webhookWorkflowJobQueuedEvent();
 
         assertThat(GitHubWebhookWorkflowJobQueuedEventBuilder.builder(fixture).build())
@@ -64,7 +64,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobQueuedWorkflowJob_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobQueuedWorkflowJobIsCopied() {
         final GitHubWebhookWorkflowJobQueuedWorkflowJob fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobQueuedWorkflowJob();
 
@@ -74,7 +74,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobQueuedWorkflowJobStep_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobQueuedWorkflowJobStepIsCopied() {
         final GitHubWebhookWorkflowJobQueuedWorkflowJobStep fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobQueuedWorkflowJobStep();
 
@@ -84,7 +84,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobWaitingEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobWaitingEventIsCopied() {
         final GitHubWebhookWorkflowJobWaitingEvent fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobWaitingEvent();
 
@@ -93,7 +93,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobWaitingWorkflowJob_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobWaitingWorkflowJobIsCopied() {
         final GitHubWebhookWorkflowJobWaitingWorkflowJob fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobWaitingWorkflowJob();
 
@@ -103,7 +103,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowJobWaitingWorkflowJobStep_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowJobWaitingWorkflowJobStepIsCopied() {
         final GitHubWebhookWorkflowJobWaitingWorkflowJobStep fixture =
                 WorkflowJobCatalogFixtures.webhookWorkflowJobWaitingWorkflowJobStep();
 
@@ -113,7 +113,7 @@ class WorkflowJobCatalogFixturesTest {
     }
 
     @Test
-    void webhookWorkflowStep_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookWorkflowStepIsCopied() {
         final GitHubWebhookWorkflowStep fixture = WorkflowJobCatalogFixtures.webhookWorkflowStep();
 
         assertThat(GitHubWebhookWorkflowStepBuilder.builder(fixture).build()).isEqualTo(fixture);

@@ -7,8 +7,8 @@ import io.github.piotr_janczukowicz.util.EnumUtils;
 public enum GitHubWebhookActorType {
     USER("User"),
     TEAM("Team"),
-    INTEGRATIONINSTALLATION("IntegrationInstallation"),
-    REPOSITORYROLE("RepositoryRole"),
+    INTEGRATION_INSTALLATION("IntegrationInstallation"),
+    REPOSITORY_ROLE("RepositoryRole"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitHubWebhookActorType> VALUE_INDEX =

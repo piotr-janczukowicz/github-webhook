@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class OrgBlockCatalogFixturesTest {
 
     @Test
-    void webhookOrgBlockBlockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrgBlockBlockedEventIsCopied() {
         final GitHubWebhookOrgBlockBlockedEvent fixture = OrgBlockCatalogFixtures.webhookOrgBlockBlockedEvent();
 
         assertThat(GitHubWebhookOrgBlockBlockedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class OrgBlockCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrgBlockUnblockedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrgBlockUnblockedEventIsCopied() {
         final GitHubWebhookOrgBlockUnblockedEvent fixture = OrgBlockCatalogFixtures.webhookOrgBlockUnblockedEvent();
 
         assertThat(GitHubWebhookOrgBlockUnblockedEventBuilder.builder(fixture).build())

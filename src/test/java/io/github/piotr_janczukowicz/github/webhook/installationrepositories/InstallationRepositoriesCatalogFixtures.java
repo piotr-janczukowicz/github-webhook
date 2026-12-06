@@ -31,7 +31,7 @@ final class InstallationRepositoriesCatalogFixtures {
                 .id(3_000_000_000L)
                 .name("name")
                 .nodeId("node_id")
-                .privateValue(true)
+                .isPrivate(true)
                 .build();
     }
 

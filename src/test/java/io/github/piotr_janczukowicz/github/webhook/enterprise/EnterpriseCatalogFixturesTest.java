@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class EnterpriseCatalogFixturesTest {
 
     @Test
-    void webhookEnterpriseAnonymousAccessDisabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookEnterpriseAnonymousAccessDisabledEventIsCopied() {
         final GitHubWebhookEnterpriseAnonymousAccessDisabledEvent fixture =
                 EnterpriseCatalogFixtures.webhookEnterpriseAnonymousAccessDisabledEvent();
 
@@ -19,7 +19,7 @@ class EnterpriseCatalogFixturesTest {
     }
 
     @Test
-    void webhookEnterpriseAnonymousAccessEnabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookEnterpriseAnonymousAccessEnabledEventIsCopied() {
         final GitHubWebhookEnterpriseAnonymousAccessEnabledEvent fixture =
                 EnterpriseCatalogFixtures.webhookEnterpriseAnonymousAccessEnabledEvent();
 

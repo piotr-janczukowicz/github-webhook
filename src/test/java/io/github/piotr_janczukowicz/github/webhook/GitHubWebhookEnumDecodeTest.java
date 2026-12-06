@@ -16,6 +16,7 @@ import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertCreatedAlertState;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertFixedAlertRuleSeverity;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertFixedAlertState;
+import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedByUserAlertState;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsActions;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsOrganizationCopilotRequests;
@@ -104,6 +105,8 @@ import io.github.piotr_janczukowicz.github.webhook.meta.GitHubWebhookMetaDeleted
 import io.github.piotr_janczukowicz.github.webhook.meta.GitHubWebhookMetaDeletedHookEvent;
 import io.github.piotr_janczukowicz.github.webhook.organizationcustomproperty.GitHubWebhookCustomPropertyForOrganizationValuesEditableBy;
 import io.github.piotr_janczukowicz.github.webhook.personalaccesstokenrequest.GitHubWebhookPersonalAccessTokenRequestRepositorySelection;
+import io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookConfigContentType;
+import io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookConfigInsecureSslText;
 import io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookName;
 import io.github.piotr_janczukowicz.github.webhook.projectsv2item.GitHubWebhookProjectsV2ItemContentType;
 import io.github.piotr_janczukowicz.github.webhook.pullrequest.GitHubWebhookPullRequestDequeuedReason;
@@ -183,7 +186,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-class GitHubWebhookEnumDecodeTest extends GitHubWebhookMappingTest {
+class GitHubWebhookEnumDecodeTest extends BaseMappingTest {
 
     private static Stream<Arguments> openEnums() {
         return Stream.of(
@@ -262,6 +265,11 @@ class GitHubWebhookEnumDecodeTest extends GitHubWebhookMappingTest {
                         GitHubWebhookCodeScanningAlertFixedAlertState.class,
                         "\"__unknown__\"",
                         GitHubWebhookCodeScanningAlertFixedAlertState.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason",
+                        GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedByUserAlertState",
                         GitHubWebhookCodeScanningAlertReopenedByUserAlertState.class,
@@ -732,6 +740,16 @@ class GitHubWebhookEnumDecodeTest extends GitHubWebhookMappingTest {
                         GitHubWebhookPersonalAccessTokenRequestRepositorySelection.class,
                         "\"__unknown__\"",
                         GitHubWebhookPersonalAccessTokenRequestRepositorySelection.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookConfigContentType",
+                        GitHubWebhookPingHookConfigContentType.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookPingHookConfigContentType.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookConfigInsecureSslText",
+                        GitHubWebhookPingHookConfigInsecureSslText.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookPingHookConfigInsecureSslText.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingHookName",
                         GitHubWebhookPingHookName.class,

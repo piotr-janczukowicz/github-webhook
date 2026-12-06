@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class ForkCatalogFixturesTest {
 
     @Test
-    void webhookForkEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookForkEventIsCopied() {
         final GitHubWebhookForkEvent fixture = ForkCatalogFixtures.webhookForkEvent();
 
         assertThat(GitHubWebhookForkEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryIsCopied() {
         final GitHubWebhookRepository fixture = ForkCatalogFixtures.webhookRepository();
 
         assertThat(GitHubWebhookRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);

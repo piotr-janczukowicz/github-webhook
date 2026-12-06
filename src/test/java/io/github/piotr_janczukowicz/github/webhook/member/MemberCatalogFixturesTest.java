@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class MemberCatalogFixturesTest {
 
     @Test
-    void webhookMemberAddedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberAddedChangesIsCopied() {
         final GitHubWebhookMemberAddedChanges fixture = MemberCatalogFixtures.webhookMemberAddedChanges();
 
         assertThat(GitHubWebhookMemberAddedChangesBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberAddedChangesPermission_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberAddedChangesPermissionIsCopied() {
         final GitHubWebhookMemberAddedChangesPermission fixture =
                 MemberCatalogFixtures.webhookMemberAddedChangesPermission();
 
@@ -27,7 +27,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberAddedChangesRoleName_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberAddedChangesRoleNameIsCopied() {
         final GitHubWebhookMemberAddedChangesRoleName fixture =
                 MemberCatalogFixtures.webhookMemberAddedChangesRoleName();
 
@@ -37,7 +37,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberAddedEventIsCopied() {
         final GitHubWebhookMemberAddedEvent fixture = MemberCatalogFixtures.webhookMemberAddedEvent();
 
         assertThat(GitHubWebhookMemberAddedEventBuilder.builder(fixture).build())
@@ -45,7 +45,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberEditedChangesIsCopied() {
         final GitHubWebhookMemberEditedChanges fixture = MemberCatalogFixtures.webhookMemberEditedChanges();
 
         assertThat(GitHubWebhookMemberEditedChangesBuilder.builder(fixture).build())
@@ -53,7 +53,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberEditedEventIsCopied() {
         final GitHubWebhookMemberEditedEvent fixture = MemberCatalogFixtures.webhookMemberEditedEvent();
 
         assertThat(GitHubWebhookMemberEditedEventBuilder.builder(fixture).build())
@@ -61,7 +61,7 @@ class MemberCatalogFixturesTest {
     }
 
     @Test
-    void webhookMemberRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMemberRemovedEventIsCopied() {
         final GitHubWebhookMemberRemovedEvent fixture = MemberCatalogFixtures.webhookMemberRemovedEvent();
 
         assertThat(GitHubWebhookMemberRemovedEventBuilder.builder(fixture).build())

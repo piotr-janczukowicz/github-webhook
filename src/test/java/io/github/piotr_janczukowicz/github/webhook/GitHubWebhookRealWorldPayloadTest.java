@@ -10,6 +10,8 @@ import io.github.piotr_janczukowicz.github.webhook.workflowrun.GitHubWebhookWork
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import io.github.piotr_janczukowicz.util.FileUtils;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ObjectNode;
 
@@ -82,5 +84,26 @@ class GitHubWebhookRealWorldPayloadTest {
                                     .isEqualTo(GitHubWebhookMilestoneState.UNRECOGNIZED);
                             softly.assertThat(delivery.payload()).containsKey("issue");
                         }));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "issue_dependencies,blocked_by_added,issuedependencies/webhook-issue-dependencies-blocked-by-added-event.json",
+        "issue_dependencies,blocked_by_removed,issuedependencies/webhook-issue-dependencies-blocked-by-removed-event.json",
+        "issue_dependencies,blocking_added,issuedependencies/webhook-issue-dependencies-blocking-added-event.json",
+        "issue_dependencies,blocking_removed,issuedependencies/webhook-issue-dependencies-blocking-removed-event.json",
+        "issue_relates_to,relates_to_added,issuerelatesto/webhook-issue-relates-to-relates-to-added-event.json",
+        "issue_relates_to,relates_to_removed,issuerelatesto/webhook-issue-relates-to-relates-to-removed-event.json"
+    })
+    void decodeDelivery_shouldKeepTheEvent_whenAnIssueLinkComesFromARepositoryOfAUser(
+            final String event, final String action, final String path) {
+        final ObjectNode payload = fixture(path);
+        payload.put("action", action);
+        payload.remove("organization");
+
+        final GitHubWebhookDelivery delivery = decoder.decodeDelivery(event, bytes(payload));
+
+        assertThat(delivery.fallbackReason()).isNull();
+        assertThat(delivery.event().getClass().getSimpleName()).doesNotContain("Unknown");
     }
 }

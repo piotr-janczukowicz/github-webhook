@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookCheckRunEvent extends GitHubWebhookEvent
                 GitHubWebhookCheckRunCreatedEvent,
                 GitHubWebhookCheckRunRequestedActionEvent,
                 GitHubWebhookCheckRunRerequestedEvent,
-                GitHubWebhookCheckRunUnknownActionEvent {}
+                GitHubWebhookCheckRunUnknownEvent {}

@@ -4,7 +4,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
@@ -13,8 +12,7 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Flavors({GitHubWebhookFlavor.GHEC})
-@RecordBuilder
+@Flavors(GitHubWebhookFlavor.GHEC)
 public record GitHubWebhookBaseGist(
         String url,
         String forksUrl,
@@ -25,7 +23,7 @@ public record GitHubWebhookBaseGist(
         String gitPushUrl,
         String htmlUrl,
         Map<String, GitHubWebhookBaseGistFiles> files,
-        @JsonProperty("public") boolean publicValue,
+        @JsonProperty("public") boolean isPublic,
         Instant createdAt,
         Instant updatedAt,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,

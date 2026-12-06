@@ -4,13 +4,11 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookRepository(
         long id,
         String nodeId,
@@ -20,7 +18,7 @@ public record GitHubWebhookRepository(
         int forks,
         @Nullable GitHubWebhookRepositoryPermissions permissions,
         GitHubWebhookSimpleUser owner,
-        @JsonProperty("private") boolean privateValue,
+        @JsonProperty("private") boolean isPrivate,
         String htmlUrl,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         boolean fork,
@@ -106,7 +104,6 @@ public record GitHubWebhookRepository(
         int watchers,
 
         @Nullable Instant starredAt,
-
         @Nullable Boolean anonymousAccessEnabled,
         @Nullable GitHubWebhookRepositoryCodeSearchIndexStatus codeSearchIndexStatus) {
     public GitHubWebhookRepository {
@@ -168,7 +165,7 @@ public record GitHubWebhookRepository(
     public String toString() {
         return "GitHubWebhookRepository[id=" + id + ", nodeId=" + nodeId + ", name=" + name + ", fullName=" + fullName
                 + ", license=" + license + ", forks=" + forks + ", permissions=" + permissions + ", owner=" + owner
-                + ", privateValue=" + privateValue + ", htmlUrl=" + htmlUrl + ", description=" + description + ", fork="
+                + ", isPrivate=" + isPrivate + ", htmlUrl=" + htmlUrl + ", description=" + description + ", fork="
                 + fork + ", url=" + url + ", archiveUrl=" + archiveUrl + ", assigneesUrl=" + assigneesUrl
                 + ", blobsUrl=" + blobsUrl + ", branchesUrl=" + branchesUrl + ", collaboratorsUrl=" + collaboratorsUrl
                 + ", commentsUrl=" + commentsUrl + ", commitsUrl=" + commitsUrl + ", compareUrl=" + compareUrl

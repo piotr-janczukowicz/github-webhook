@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class PageBuildCatalogFixturesTest {
 
     @Test
-    void webhookPageBuildEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPageBuildEventIsCopied() {
         final GitHubWebhookPageBuildEvent fixture = PageBuildCatalogFixtures.webhookPageBuildEvent();
 
         assertThat(GitHubWebhookPageBuildEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPageBuildValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPageBuildValueIsCopied() {
         final GitHubWebhookPageBuildValue fixture = PageBuildCatalogFixtures.webhookPageBuildValue();
 
         assertThat(GitHubWebhookPageBuildValueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookPageBuildValueError_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPageBuildValueErrorIsCopied() {
         final GitHubWebhookPageBuildValueError fixture = PageBuildCatalogFixtures.webhookPageBuildValueError();
 
         assertThat(GitHubWebhookPageBuildValueErrorBuilder.builder(fixture).build())

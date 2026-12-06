@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class MetaCatalogFixturesTest {
 
     @Test
-    void webhookMetaDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMetaDeletedEventIsCopied() {
         final GitHubWebhookMetaDeletedEvent fixture = MetaCatalogFixtures.webhookMetaDeletedEvent();
 
         assertThat(GitHubWebhookMetaDeletedEventBuilder.builder(fixture).build())
@@ -17,14 +17,14 @@ class MetaCatalogFixturesTest {
     }
 
     @Test
-    void webhookMetaDeletedHook_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMetaDeletedHookIsCopied() {
         final GitHubWebhookMetaDeletedHook fixture = MetaCatalogFixtures.webhookMetaDeletedHook();
 
         assertThat(GitHubWebhookMetaDeletedHookBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMetaDeletedHookConfig_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMetaDeletedHookConfigIsCopied() {
         final GitHubWebhookMetaDeletedHookConfig fixture = MetaCatalogFixtures.webhookMetaDeletedHookConfig();
 
         assertThat(GitHubWebhookMetaDeletedHookConfigBuilder.builder(fixture).build())

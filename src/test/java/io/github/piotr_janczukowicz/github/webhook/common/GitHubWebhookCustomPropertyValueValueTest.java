@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -97,5 +98,29 @@ class GitHubWebhookCustomPropertyValueValueTest {
                 new GitHubWebhookCustomPropertyValueValueUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyValueValueUnknownHoldsAMap() {
+        final GitHubWebhookCustomPropertyValueValueUnknown unknown =
+                new GitHubWebhookCustomPropertyValueValueUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookCustomPropertyValueValueUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyValueValueUnknownHoldsAList() {
+        final GitHubWebhookCustomPropertyValueValueUnknown unknown =
+                new GitHubWebhookCustomPropertyValueValueUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookCustomPropertyValueValueUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookCustomPropertyValueValueUnknownHoldsAFlag() {
+        final GitHubWebhookCustomPropertyValueValueUnknown unknown =
+                new GitHubWebhookCustomPropertyValueValueUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookCustomPropertyValueValueUnknown[type=Boolean]");
     }
 }

@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookDismissalRequestSecretScanningEvent extends
                 GitHubWebhookDismissalRequestSecretScanningCreatedEvent,
                 GitHubWebhookDismissalRequestSecretScanningResponseDismissedEvent,
                 GitHubWebhookDismissalRequestSecretScanningResponseSubmittedEvent,
-                GitHubWebhookDismissalRequestSecretScanningUnknownActionEvent {}
+                GitHubWebhookDismissalRequestSecretScanningUnknownEvent {}

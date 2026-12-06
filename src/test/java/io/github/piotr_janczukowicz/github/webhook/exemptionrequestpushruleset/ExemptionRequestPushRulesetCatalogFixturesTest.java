@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class ExemptionRequestPushRulesetCatalogFixturesTest {
 
     @Test
-    void webhookExemptionRequestPushRulesetCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestPushRulesetCancelledEventIsCopied() {
         final GitHubWebhookExemptionRequestPushRulesetCancelledEvent fixture =
                 ExemptionRequestPushRulesetCatalogFixtures.webhookExemptionRequestPushRulesetCancelledEvent();
 
@@ -19,7 +19,7 @@ class ExemptionRequestPushRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionRequestPushRulesetCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestPushRulesetCompletedEventIsCopied() {
         final GitHubWebhookExemptionRequestPushRulesetCompletedEvent fixture =
                 ExemptionRequestPushRulesetCatalogFixtures.webhookExemptionRequestPushRulesetCompletedEvent();
 
@@ -29,7 +29,7 @@ class ExemptionRequestPushRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionRequestPushRulesetCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestPushRulesetCreatedEventIsCopied() {
         final GitHubWebhookExemptionRequestPushRulesetCreatedEvent fixture =
                 ExemptionRequestPushRulesetCatalogFixtures.webhookExemptionRequestPushRulesetCreatedEvent();
 
@@ -39,7 +39,7 @@ class ExemptionRequestPushRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionRequestPushRulesetResponseDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestPushRulesetResponseDismissedEventIsCopied() {
         final GitHubWebhookExemptionRequestPushRulesetResponseDismissedEvent fixture =
                 ExemptionRequestPushRulesetCatalogFixtures.webhookExemptionRequestPushRulesetResponseDismissedEvent();
 
@@ -49,7 +49,7 @@ class ExemptionRequestPushRulesetCatalogFixturesTest {
     }
 
     @Test
-    void webhookExemptionRequestPushRulesetResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookExemptionRequestPushRulesetResponseSubmittedEventIsCopied() {
         final GitHubWebhookExemptionRequestPushRulesetResponseSubmittedEvent fixture =
                 ExemptionRequestPushRulesetCatalogFixtures.webhookExemptionRequestPushRulesetResponseSubmittedEvent();
 

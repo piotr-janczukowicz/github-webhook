@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class TeamCatalogFixturesTest {
 
     @Test
-    void webhookRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryIsCopied() {
         final GitHubWebhookRepository fixture = TeamCatalogFixtures.webhookRepository();
 
         assertThat(GitHubWebhookRepositoryBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamIsCopied() {
         final GitHubWebhookTeam fixture = TeamCatalogFixtures.webhookTeam();
 
         assertThat(GitHubWebhookTeamBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamAddedToRepositoryEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamAddedToRepositoryEventIsCopied() {
         final GitHubWebhookTeamAddedToRepositoryEvent fixture = TeamCatalogFixtures.webhookTeamAddedToRepositoryEvent();
 
         assertThat(GitHubWebhookTeamAddedToRepositoryEventBuilder.builder(fixture)
@@ -32,7 +32,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamCreatedEventIsCopied() {
         final GitHubWebhookTeamCreatedEvent fixture = TeamCatalogFixtures.webhookTeamCreatedEvent();
 
         assertThat(GitHubWebhookTeamCreatedEventBuilder.builder(fixture).build())
@@ -40,7 +40,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamDeletedEventIsCopied() {
         final GitHubWebhookTeamDeletedEvent fixture = TeamCatalogFixtures.webhookTeamDeletedEvent();
 
         assertThat(GitHubWebhookTeamDeletedEventBuilder.builder(fixture).build())
@@ -48,7 +48,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamEditedChangesIsCopied() {
         final GitHubWebhookTeamEditedChanges fixture = TeamCatalogFixtures.webhookTeamEditedChanges();
 
         assertThat(GitHubWebhookTeamEditedChangesBuilder.builder(fixture).build())
@@ -56,7 +56,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamEditedChangesRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamEditedChangesRepositoryIsCopied() {
         final GitHubWebhookTeamEditedChangesRepository fixture =
                 TeamCatalogFixtures.webhookTeamEditedChangesRepository();
 
@@ -66,7 +66,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamEditedChangesRepositoryPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamEditedChangesRepositoryPermissionsIsCopied() {
         final GitHubWebhookTeamEditedChangesRepositoryPermissions fixture =
                 TeamCatalogFixtures.webhookTeamEditedChangesRepositoryPermissions();
 
@@ -76,7 +76,7 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamEditedChangesRepositoryPermissionsFrom_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamEditedChangesRepositoryPermissionsFromIsCopied() {
         final GitHubWebhookTeamEditedChangesRepositoryPermissionsFrom fixture =
                 TeamCatalogFixtures.webhookTeamEditedChangesRepositoryPermissionsFrom();
 
@@ -86,21 +86,21 @@ class TeamCatalogFixturesTest {
     }
 
     @Test
-    void webhookTeamEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamEditedEventIsCopied() {
         final GitHubWebhookTeamEditedEvent fixture = TeamCatalogFixtures.webhookTeamEditedEvent();
 
         assertThat(GitHubWebhookTeamEditedEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamParent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamParentIsCopied() {
         final GitHubWebhookTeamParent fixture = TeamCatalogFixtures.webhookTeamParent();
 
         assertThat(GitHubWebhookTeamParentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamRemovedFromRepositoryEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamRemovedFromRepositoryEventIsCopied() {
         final GitHubWebhookTeamRemovedFromRepositoryEvent fixture =
                 TeamCatalogFixtures.webhookTeamRemovedFromRepositoryEvent();
 

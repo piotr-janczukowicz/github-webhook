@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class BranchProtectionRuleCatalogFixturesTest {
 
     @Test
-    void webhookBranchProtectionRule_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleIsCopied() {
         final GitHubWebhookBranchProtectionRule fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRule();
 
@@ -18,7 +18,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleCreatedEventIsCopied() {
         final GitHubWebhookBranchProtectionRuleCreatedEvent fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleCreatedEvent();
 
@@ -28,7 +28,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleDeletedEventIsCopied() {
         final GitHubWebhookBranchProtectionRuleDeletedEvent fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleDeletedEvent();
 
@@ -38,7 +38,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleEditedChangesIsCopied() {
         final GitHubWebhookBranchProtectionRuleEditedChanges fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleEditedChanges();
 
@@ -48,7 +48,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleEditedChangesAdminEnforced_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleEditedChangesAdminEnforcedIsCopied() {
         final GitHubWebhookBranchProtectionRuleEditedChangesAdminEnforced fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleEditedChangesAdminEnforced();
 
@@ -58,7 +58,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleEditedChangesAuthorizedActorNames_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleEditedChangesAuthorizedActorNamesIsCopied() {
         final GitHubWebhookBranchProtectionRuleEditedChangesAuthorizedActorNames fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleEditedChangesAuthorizedActorNames();
 
@@ -68,7 +68,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionRuleEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionRuleEditedEventIsCopied() {
         final GitHubWebhookBranchProtectionRuleEditedEvent fixture =
                 BranchProtectionRuleCatalogFixtures.webhookBranchProtectionRuleEditedEvent();
 
@@ -78,7 +78,7 @@ class BranchProtectionRuleCatalogFixturesTest {
     }
 
     @Test
-    void webhookEditedChangesLinearHistoryRequirementEnforcementLevel_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookEditedChangesLinearHistoryRequirementEnforcementLevelIsCopied() {
         final GitHubWebhookEditedChangesLinearHistoryRequirementEnforcementLevel fixture =
                 BranchProtectionRuleCatalogFixtures.webhookEditedChangesLinearHistoryRequirementEnforcementLevel();
 

@@ -9,21 +9,21 @@ import org.junit.jupiter.api.Test;
 class TeamAddCatalogFixturesTest {
 
     @Test
-    void webhookTeam_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamIsCopied() {
         final GitHubWebhookTeam fixture = TeamAddCatalogFixtures.webhookTeam();
 
         assertThat(GitHubWebhookTeamBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamAddEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamAddEventIsCopied() {
         final GitHubWebhookTeamAddEvent fixture = TeamAddCatalogFixtures.webhookTeamAddEvent();
 
         assertThat(GitHubWebhookTeamAddEventBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookTeamParent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookTeamParentIsCopied() {
         final GitHubWebhookTeamParent fixture = TeamAddCatalogFixtures.webhookTeamParent();
 
         assertThat(GitHubWebhookTeamParentBuilder.builder(fixture).build()).isEqualTo(fixture);

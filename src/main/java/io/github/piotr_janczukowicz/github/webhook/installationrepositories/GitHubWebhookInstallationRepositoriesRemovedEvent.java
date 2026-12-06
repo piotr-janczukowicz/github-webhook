@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.installationrepositories;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookEnterprise;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookForkRepository;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookInstallation;
@@ -16,7 +15,6 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookInstallationRepositoriesRemovedEvent(
         @Nullable GitHubWebhookEnterprise enterprise,
         GitHubWebhookInstallation installation,

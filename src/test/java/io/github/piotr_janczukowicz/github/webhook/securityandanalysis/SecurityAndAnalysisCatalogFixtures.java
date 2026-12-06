@@ -32,7 +32,7 @@ final class SecurityAndAnalysisCatalogFixtures {
                 .name("Hello-World")
                 .fullName("octocat/Hello-World")
                 .owner(CommonCatalogFixtures.webhookSimpleUser())
-                .privateValue(true)
+                .isPrivate(true)
                 .htmlUrl("https://github.com/octocat/Hello-World")
                 .description("This your first repo!")
                 .fork(true)

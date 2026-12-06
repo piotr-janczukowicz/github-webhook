@@ -12,6 +12,17 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknownTest {
 
     @Test
+    void toString_shouldNameTheKeysAndNoValue_whenTheBodyHoldsValues() {
+        final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown unknown =
+                new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown(
+                        Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo(
+                        "GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown[propertyKeys=[key]]");
+    }
+
+    @Test
     void properties_shouldBeTheBody_whenGiven() {
         final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown unknown =
                 new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown(
@@ -21,17 +32,14 @@ class GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknownT
     }
 
     @Test
-    void constructor_shouldCopyTheBodyKeepingNulls_whenGiven() {
+    void constructor_shouldKeepTheBody_whenGiven() {
         final Map<String, Object> body = new HashMap<>();
         body.put("unrecognized_field", null);
+
         final GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown unknown =
                 new GitHubWebhookProjectsV2ItemEditedChangesFieldValueValueFromDetailsUnknown(body);
 
-        body.put("other", "value");
-
-        assertThat(unknown.properties())
-                .containsOnlyKeys("unrecognized_field")
-                .containsEntry("unrecognized_field", null);
+        assertThat(unknown.properties()).isSameAs(body);
     }
 
     @Test

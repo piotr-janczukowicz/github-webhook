@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.registrypackage;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRubyGemsMetadata;
 import java.time.Instant;
@@ -12,14 +11,12 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
         GitHubWebhookRegistryPackageUpdatedRegistryPackageOwner author,
         String body,
         String bodyHtml,
 
         Instant createdAt,
-
         String description,
         @Nullable List<@Nullable GitHubWebhookPackageUpdatedPackagePackageVersionDockerMetadata> dockerMetadata,
         @Nullable Boolean draft,
@@ -40,7 +37,6 @@ public record GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersion(
         String targetOid,
 
         Instant updatedAt,
-
         String version) {
     public GitHubWebhookRegistryPackageUpdatedRegistryPackagePackageVersion {
         requireNonNull(author, "author");

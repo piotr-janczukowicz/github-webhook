@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookDeploymentReviewEvent extends GitHubWebhook
         permits GitHubWebhookDeploymentReviewApprovedEvent,
                 GitHubWebhookDeploymentReviewRejectedEvent,
                 GitHubWebhookDeploymentReviewRequestedEvent,
-                GitHubWebhookDeploymentReviewUnknownActionEvent {}
+                GitHubWebhookDeploymentReviewUnknownEvent {}

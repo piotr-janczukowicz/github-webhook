@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DismissalRequestDependabotCatalogFixturesTest {
 
     @Test
-    void webhookDismissalRequestDependabotCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestDependabotCancelledEventIsCopied() {
         final GitHubWebhookDismissalRequestDependabotCancelledEvent fixture =
                 DismissalRequestDependabotCatalogFixtures.webhookDismissalRequestDependabotCancelledEvent();
 
@@ -19,7 +19,7 @@ class DismissalRequestDependabotCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestDependabotCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestDependabotCreatedEventIsCopied() {
         final GitHubWebhookDismissalRequestDependabotCreatedEvent fixture =
                 DismissalRequestDependabotCatalogFixtures.webhookDismissalRequestDependabotCreatedEvent();
 
@@ -29,7 +29,7 @@ class DismissalRequestDependabotCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestDependabotResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestDependabotResponseSubmittedEventIsCopied() {
         final GitHubWebhookDismissalRequestDependabotResponseSubmittedEvent fixture =
                 DismissalRequestDependabotCatalogFixtures.webhookDismissalRequestDependabotResponseSubmittedEvent();
 

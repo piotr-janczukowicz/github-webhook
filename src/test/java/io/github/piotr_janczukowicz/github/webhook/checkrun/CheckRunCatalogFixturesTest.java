@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class CheckRunCatalogFixturesTest {
 
     @Test
-    void webhookCheckRun_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunIsCopied() {
         final GitHubWebhookCheckRun fixture = CheckRunCatalogFixtures.webhookCheckRun();
 
         assertThat(GitHubWebhookCheckRunBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCheckRunCheckSuite_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunCheckSuiteIsCopied() {
         final GitHubWebhookCheckRunCheckSuite fixture = CheckRunCatalogFixtures.webhookCheckRunCheckSuite();
 
         assertThat(GitHubWebhookCheckRunCheckSuiteBuilder.builder(fixture).build())
@@ -24,7 +24,7 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunCompletedEventIsCopied() {
         final GitHubWebhookCheckRunCompletedEvent fixture = CheckRunCatalogFixtures.webhookCheckRunCompletedEvent();
 
         assertThat(GitHubWebhookCheckRunCompletedEventBuilder.builder(fixture).build())
@@ -32,7 +32,7 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunCreatedEventIsCopied() {
         final GitHubWebhookCheckRunCreatedEvent fixture = CheckRunCatalogFixtures.webhookCheckRunCreatedEvent();
 
         assertThat(GitHubWebhookCheckRunCreatedEventBuilder.builder(fixture).build())
@@ -40,14 +40,14 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunOutput_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunOutputIsCopied() {
         final GitHubWebhookCheckRunOutput fixture = CheckRunCatalogFixtures.webhookCheckRunOutput();
 
         assertThat(GitHubWebhookCheckRunOutputBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCheckRunRequestedActionEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunRequestedActionEventIsCopied() {
         final GitHubWebhookCheckRunRequestedActionEvent fixture =
                 CheckRunCatalogFixtures.webhookCheckRunRequestedActionEvent();
 
@@ -57,7 +57,7 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunRequestedActionValue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunRequestedActionValueIsCopied() {
         final GitHubWebhookCheckRunRequestedActionValue fixture =
                 CheckRunCatalogFixtures.webhookCheckRunRequestedActionValue();
 
@@ -67,7 +67,7 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckRunRerequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckRunRerequestedEventIsCopied() {
         final GitHubWebhookCheckRunRerequestedEvent fixture = CheckRunCatalogFixtures.webhookCheckRunRerequestedEvent();
 
         assertThat(GitHubWebhookCheckRunRerequestedEventBuilder.builder(fixture).build())
@@ -75,21 +75,21 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookCodeOfConduct_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCodeOfConductIsCopied() {
         final GitHubWebhookCodeOfConduct fixture = CheckRunCatalogFixtures.webhookCodeOfConduct();
 
         assertThat(GitHubWebhookCodeOfConductBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookDeployment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDeploymentIsCopied() {
         final GitHubWebhookDeployment fixture = CheckRunCatalogFixtures.webhookDeployment();
 
         assertThat(GitHubWebhookDeploymentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookMinimalRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMinimalRepositoryIsCopied() {
         final GitHubWebhookMinimalRepository fixture = CheckRunCatalogFixtures.webhookMinimalRepository();
 
         assertThat(GitHubWebhookMinimalRepositoryBuilder.builder(fixture).build())
@@ -97,7 +97,7 @@ class CheckRunCatalogFixturesTest {
     }
 
     @Test
-    void webhookMinimalRepositoryLicense_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMinimalRepositoryLicenseIsCopied() {
         final GitHubWebhookMinimalRepositoryLicense fixture = CheckRunCatalogFixtures.webhookMinimalRepositoryLicense();
 
         assertThat(GitHubWebhookMinimalRepositoryLicenseBuilder.builder(fixture).build())

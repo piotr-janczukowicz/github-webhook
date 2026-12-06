@@ -25,4 +25,4 @@ public sealed interface GitHubWebhookPullRequestEvent extends GitHubWebhookEvent
                 GitHubWebhookPullRequestUnassignedEvent,
                 GitHubWebhookPullRequestUnlabeledEvent,
                 GitHubWebhookPullRequestUnlockedEvent,
-                GitHubWebhookPullRequestUnknownActionEvent {}
+                GitHubWebhookPullRequestUnknownEvent {}

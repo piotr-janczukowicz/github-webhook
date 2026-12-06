@@ -3,16 +3,13 @@ package io.github.piotr_janczukowicz.github.webhook.deployment;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookUser;
 import java.time.Instant;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookDeployment(
         Instant createdAt,
-
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookUser creator,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         String environment,
@@ -30,7 +27,6 @@ public record GitHubWebhookDeployment(
         @Nullable Boolean transientEnvironment,
 
         Instant updatedAt,
-
         String url) {
     public GitHubWebhookDeployment {
         requireNonNull(createdAt, "createdAt");

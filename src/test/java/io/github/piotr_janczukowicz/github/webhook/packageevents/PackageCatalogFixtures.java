@@ -105,7 +105,7 @@ final class PackageCatalogFixtures {
                 .bin(Map.of("key", "value"))
                 .man(Map.of("key", "value"))
                 .directories(Map.of("key", "value"))
-                .os(List.of("o"))
+                .os(List.of("os"))
                 .cpu(List.of("cpu"))
                 .readme("readme")
                 .installationCommand("installation_command")

@@ -8,4 +8,4 @@ public sealed interface GitHubWebhookOrganizationEvent extends GitHubWebhookEven
                 GitHubWebhookOrganizationMemberInvitedEvent,
                 GitHubWebhookOrganizationMemberRemovedEvent,
                 GitHubWebhookOrganizationRenamedEvent,
-                GitHubWebhookOrganizationUnknownActionEvent {}
+                GitHubWebhookOrganizationUnknownEvent {}

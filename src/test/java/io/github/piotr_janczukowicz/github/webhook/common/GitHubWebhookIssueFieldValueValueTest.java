@@ -5,6 +5,8 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 @UnitTest
@@ -57,5 +59,28 @@ class GitHubWebhookIssueFieldValueValueTest {
         final GitHubWebhookIssueFieldValueValueUnknown value = new GitHubWebhookIssueFieldValueValueUnknown(true);
 
         assertThat((Boolean) value.value()).isTrue();
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookIssueFieldValueValueUnknownHoldsAMap() {
+        final GitHubWebhookIssueFieldValueValueUnknown unknown =
+                new GitHubWebhookIssueFieldValueValueUnknown(Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookIssueFieldValueValueUnknown[keys=[key]]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookIssueFieldValueValueUnknownHoldsAList() {
+        final GitHubWebhookIssueFieldValueValueUnknown unknown =
+                new GitHubWebhookIssueFieldValueValueUnknown(List.of("secret-value"));
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookIssueFieldValueValueUnknown[type=List]");
+    }
+
+    @Test
+    void toString_shouldNameNoValue_whenGitHubWebhookIssueFieldValueValueUnknownHoldsAFlag() {
+        final GitHubWebhookIssueFieldValueValueUnknown unknown = new GitHubWebhookIssueFieldValueValueUnknown(true);
+
+        assertThat(unknown.toString()).isEqualTo("GitHubWebhookIssueFieldValueValueUnknown[type=Boolean]");
     }
 }

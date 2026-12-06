@@ -2,22 +2,20 @@ package io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitori
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.Flavors;
 import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookFlavor;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookSimpleUser;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@Flavors({GitHubWebhookFlavor.GHEC})
-@RecordBuilder
+@Flavors(GitHubWebhookFlavor.GHEC)
 public record GitHubWebhookPublicMonitoringAlertWebhookRepository(
         @Nullable Long id,
         @Nullable String nodeId,
         @Nullable String name,
         @Nullable String fullName,
         @Nullable GitHubWebhookSimpleUser owner,
-        @JsonProperty("private") @Nullable Boolean privateValue,
+        @JsonProperty("private") @Nullable Boolean isPrivate,
         @Nullable String htmlUrl,
         @Nullable String description,
         @Nullable Boolean fork,

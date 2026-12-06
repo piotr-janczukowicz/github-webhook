@@ -50,8 +50,9 @@ final class PingCatalogFixtures {
 
     static GitHubWebhookPingHookConfig webhookPingHookConfig() {
         return GitHubWebhookPingHookConfigBuilder.builder()
-                .contentType("\"json\"")
-                .insecureSsl(GitHubWebhookPingHookConfigInsecureSsl.of("text"))
+                .contentType(GitHubWebhookPingHookConfigContentType.JSON)
+                .insecureSsl(
+                        GitHubWebhookPingHookConfigInsecureSsl.of(GitHubWebhookPingHookConfigInsecureSslText.VERIFIED))
                 .secret("\"********\"")
                 .url("https://example.com/webhook")
                 .build();

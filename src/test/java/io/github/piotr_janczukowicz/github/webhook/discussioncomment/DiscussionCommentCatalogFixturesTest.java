@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DiscussionCommentCatalogFixturesTest {
 
     @Test
-    void webhookDiscussionCommentCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCommentCreatedEventIsCopied() {
         final GitHubWebhookDiscussionCommentCreatedEvent fixture =
                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentCreatedEvent();
 
@@ -19,7 +19,7 @@ class DiscussionCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCommentDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCommentDeletedEventIsCopied() {
         final GitHubWebhookDiscussionCommentDeletedEvent fixture =
                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentDeletedEvent();
 
@@ -29,7 +29,7 @@ class DiscussionCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCommentEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCommentEditedChangesIsCopied() {
         final GitHubWebhookDiscussionCommentEditedChanges fixture =
                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedChanges();
 
@@ -39,7 +39,7 @@ class DiscussionCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCommentEditedComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCommentEditedCommentIsCopied() {
         final GitHubWebhookDiscussionCommentEditedComment fixture =
                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedComment();
 
@@ -49,7 +49,7 @@ class DiscussionCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookDiscussionCommentEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDiscussionCommentEditedEventIsCopied() {
         final GitHubWebhookDiscussionCommentEditedEvent fixture =
                 DiscussionCommentCatalogFixtures.webhookDiscussionCommentEditedEvent();
 

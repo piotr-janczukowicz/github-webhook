@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookCustomPropertyEvent extends GitHubWebhookEv
                 GitHubWebhookCustomPropertyDeletedEvent,
                 GitHubWebhookCustomPropertyPromoteToEnterpriseEvent,
                 GitHubWebhookCustomPropertyUpdatedEvent,
-                GitHubWebhookCustomPropertyUnknownActionEvent {}
+                GitHubWebhookCustomPropertyUnknownEvent {}

@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookDismissalRequestDependabotEvent extends Git
         permits GitHubWebhookDismissalRequestDependabotCancelledEvent,
                 GitHubWebhookDismissalRequestDependabotCreatedEvent,
                 GitHubWebhookDismissalRequestDependabotResponseSubmittedEvent,
-                GitHubWebhookDismissalRequestDependabotUnknownActionEvent {}
+                GitHubWebhookDismissalRequestDependabotUnknownEvent {}

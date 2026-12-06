@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class DismissalRequestLicenseComplianceCatalogFixturesTest {
 
     @Test
-    void webhookDismissalRequestLicenseComplianceCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestLicenseComplianceCancelledEventIsCopied() {
         final GitHubWebhookDismissalRequestLicenseComplianceCancelledEvent fixture =
                 DismissalRequestLicenseComplianceCatalogFixtures
                         .webhookDismissalRequestLicenseComplianceCancelledEvent();
@@ -20,7 +20,7 @@ class DismissalRequestLicenseComplianceCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestLicenseComplianceCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestLicenseComplianceCreatedEventIsCopied() {
         final GitHubWebhookDismissalRequestLicenseComplianceCreatedEvent fixture =
                 DismissalRequestLicenseComplianceCatalogFixtures.webhookDismissalRequestLicenseComplianceCreatedEvent();
 
@@ -30,7 +30,7 @@ class DismissalRequestLicenseComplianceCatalogFixturesTest {
     }
 
     @Test
-    void webhookDismissalRequestLicenseComplianceResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookDismissalRequestLicenseComplianceResponseSubmittedEventIsCopied() {
         final GitHubWebhookDismissalRequestLicenseComplianceResponseSubmittedEvent fixture =
                 DismissalRequestLicenseComplianceCatalogFixtures
                         .webhookDismissalRequestLicenseComplianceResponseSubmittedEvent();

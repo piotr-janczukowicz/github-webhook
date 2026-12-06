@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class OrganizationCatalogFixturesTest {
 
     @Test
-    void webhookMembership_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMembershipIsCopied() {
         final GitHubWebhookMembership fixture = OrganizationCatalogFixtures.webhookMembership();
 
         assertThat(GitHubWebhookMembershipBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookOrganizationDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationDeletedEventIsCopied() {
         final GitHubWebhookOrganizationDeletedEvent fixture =
                 OrganizationCatalogFixtures.webhookOrganizationDeletedEvent();
 
@@ -25,7 +25,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationMemberAddedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationMemberAddedEventIsCopied() {
         final GitHubWebhookOrganizationMemberAddedEvent fixture =
                 OrganizationCatalogFixtures.webhookOrganizationMemberAddedEvent();
 
@@ -35,7 +35,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationMemberInvitedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationMemberInvitedEventIsCopied() {
         final GitHubWebhookOrganizationMemberInvitedEvent fixture =
                 OrganizationCatalogFixtures.webhookOrganizationMemberInvitedEvent();
 
@@ -45,7 +45,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationMemberInvitedInvitation_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationMemberInvitedInvitationIsCopied() {
         final GitHubWebhookOrganizationMemberInvitedInvitation fixture =
                 OrganizationCatalogFixtures.webhookOrganizationMemberInvitedInvitation();
 
@@ -55,7 +55,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationMemberRemovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationMemberRemovedEventIsCopied() {
         final GitHubWebhookOrganizationMemberRemovedEvent fixture =
                 OrganizationCatalogFixtures.webhookOrganizationMemberRemovedEvent();
 
@@ -65,7 +65,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRenamedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRenamedChangesIsCopied() {
         final GitHubWebhookOrganizationRenamedChanges fixture =
                 OrganizationCatalogFixtures.webhookOrganizationRenamedChanges();
 
@@ -75,7 +75,7 @@ class OrganizationCatalogFixturesTest {
     }
 
     @Test
-    void webhookOrganizationRenamedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationRenamedEventIsCopied() {
         final GitHubWebhookOrganizationRenamedEvent fixture =
                 OrganizationCatalogFixtures.webhookOrganizationRenamedEvent();
 

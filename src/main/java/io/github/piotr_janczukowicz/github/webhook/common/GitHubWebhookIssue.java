@@ -3,13 +3,11 @@ package io.github.piotr_janczukowicz.github.webhook.common;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookIssue(
         long id,
         String nodeId,
@@ -43,7 +41,7 @@ public record GitHubWebhookIssue(
         @Nullable String timelineUrl,
         @Nullable GitHubWebhookIssueType type,
         @Nullable GitHubWebhookRepository repository,
-        @Nullable GitHubWebhookGitHubApp performedViaGithubApp,
+        @Nullable GitHubWebhookIntegration performedViaGithubApp,
         @Nullable GitHubWebhookIssueAuthorAssociation authorAssociation,
         @Nullable GitHubWebhookReactions reactions,
         @Nullable GitHubWebhookSubIssuesSummary subIssuesSummary,

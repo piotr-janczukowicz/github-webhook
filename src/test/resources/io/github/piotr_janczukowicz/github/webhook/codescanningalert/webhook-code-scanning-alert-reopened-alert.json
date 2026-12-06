@@ -31,7 +31,7 @@
     "key": "value"
   },
   "dismissed_comment": "dismissed_comment",
-  "dismissed_reason": "dismissed_reason",
+  "dismissed_reason": "false positive",
   "html_url": "html_url",
   "instances_url": "instances_url",
   "most_recent_instance": {

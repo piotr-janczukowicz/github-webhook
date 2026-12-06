@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PersonalAccessTokenRequestCatalogFixturesTest {
 
     @Test
-    void webhookPersonalAccessTokenRequest_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequest fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequest();
 
@@ -19,7 +19,7 @@ class PersonalAccessTokenRequestCatalogFixturesTest {
     }
 
     @Test
-    void webhookPersonalAccessTokenRequestApprovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestApprovedEventIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequestApprovedEvent fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestApprovedEvent();
 
@@ -29,7 +29,7 @@ class PersonalAccessTokenRequestCatalogFixturesTest {
     }
 
     @Test
-    void webhookPersonalAccessTokenRequestCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestCancelledEventIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequestCancelledEvent fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestCancelledEvent();
 
@@ -39,7 +39,7 @@ class PersonalAccessTokenRequestCatalogFixturesTest {
     }
 
     @Test
-    void webhookPersonalAccessTokenRequestCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestCreatedEventIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequestCreatedEvent fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestCreatedEvent();
 
@@ -49,7 +49,7 @@ class PersonalAccessTokenRequestCatalogFixturesTest {
     }
 
     @Test
-    void webhookPersonalAccessTokenRequestDeniedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestDeniedEventIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequestDeniedEvent fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestDeniedEvent();
 
@@ -59,7 +59,7 @@ class PersonalAccessTokenRequestCatalogFixturesTest {
     }
 
     @Test
-    void webhookPersonalAccessTokenRequestPermissionsAdded_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPersonalAccessTokenRequestPermissionsAddedIsCopied() {
         final GitHubWebhookPersonalAccessTokenRequestPermissionsAdded fixture =
                 PersonalAccessTokenRequestCatalogFixtures.webhookPersonalAccessTokenRequestPermissionsAdded();
 

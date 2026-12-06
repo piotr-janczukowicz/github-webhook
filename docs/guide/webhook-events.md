@@ -2,7 +2,7 @@
 
 314 events in 88 families. Generated from the events table; do not edit.
 
-| `X-GitHub-Event` | Action | Type | GitHub.com | Enterprise Cloud | Enterprise Server |
+| `X-GitHub-Event` | Selector value | Type | GitHub.com | Enterprise Cloud | Enterprise Server |
 |---|---|---|---|---|---|
 | `branch_protection_configuration` | `disabled` | `GitHubWebhookBranchProtectionConfigurationDisabledEvent` | yes | yes | yes |
 | `branch_protection_configuration` | `enabled` | `GitHubWebhookBranchProtectionConfigurationEnabledEvent` | yes | yes | yes |

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class BranchProtectionConfigurationCatalogFixturesTest {
 
     @Test
-    void webhookBranchProtectionConfigurationDisabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionConfigurationDisabledEventIsCopied() {
         final GitHubWebhookBranchProtectionConfigurationDisabledEvent fixture =
                 BranchProtectionConfigurationCatalogFixtures.webhookBranchProtectionConfigurationDisabledEvent();
 
@@ -19,7 +19,7 @@ class BranchProtectionConfigurationCatalogFixturesTest {
     }
 
     @Test
-    void webhookBranchProtectionConfigurationEnabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBranchProtectionConfigurationEnabledEventIsCopied() {
         final GitHubWebhookBranchProtectionConfigurationEnabledEvent fixture =
                 BranchProtectionConfigurationCatalogFixtures.webhookBranchProtectionConfigurationEnabledEvent();
 

@@ -3,7 +3,6 @@ package io.github.piotr_janczukowicz.github.webhook.issuecomment;
 import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueActiveLockReason;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAssignee;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookIssueAuthorAssociation;
@@ -20,21 +19,16 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookIssueCommentCreatedIssue(
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueActiveLockReason activeLockReason,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueAssignee assignee,
         List<@Nullable GitHubWebhookIssueAssignee> assignees,
         GitHubWebhookIssueAuthorAssociation authorAssociation,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String body,
-
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable Instant closedAt,
-
         int comments,
         String commentsUrl,
-
         Instant createdAt,
-
         @Nullable Boolean draft,
         String eventsUrl,
         String htmlUrl,
@@ -56,9 +50,7 @@ public record GitHubWebhookIssueCommentCreatedIssue(
         @Nullable String timelineUrl,
         String title,
         @Nullable GitHubWebhookIssueType type,
-
         Instant updatedAt,
-
         String url,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable GitHubWebhookIssueAssignee user) {
     public GitHubWebhookIssueCommentCreatedIssue {

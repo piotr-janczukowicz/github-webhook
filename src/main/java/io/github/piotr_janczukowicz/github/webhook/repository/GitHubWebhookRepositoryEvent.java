@@ -14,4 +14,4 @@ public sealed interface GitHubWebhookRepositoryEvent extends GitHubWebhookEvent
                 GitHubWebhookRepositoryRenamedEvent,
                 GitHubWebhookRepositoryTransferredEvent,
                 GitHubWebhookRepositoryUnarchivedEvent,
-                GitHubWebhookRepositoryUnknownActionEvent {}
+                GitHubWebhookRepositoryUnknownEvent {}

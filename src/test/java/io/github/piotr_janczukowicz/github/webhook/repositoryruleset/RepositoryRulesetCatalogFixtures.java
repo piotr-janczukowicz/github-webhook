@@ -237,7 +237,7 @@ final class RepositoryRulesetCatalogFixtures {
         return GitHubWebhookOrganizationRulesetConditionsRepositoryNameBuilder.builder()
                 .include(List.of("include"))
                 .exclude(List.of("exclude"))
-                .protectedValue(true)
+                .isProtected(true)
                 .build();
     }
 

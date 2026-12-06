@@ -9,35 +9,35 @@ import org.junit.jupiter.api.Test;
 class IssueCommentCatalogFixturesTest {
 
     @Test
-    void webhookApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppIsCopied() {
         final GitHubWebhookApp fixture = IssueCommentCatalogFixtures.webhookApp();
 
         assertThat(GitHubWebhookAppBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppPermissionsIsCopied() {
         final GitHubWebhookAppPermissions fixture = IssueCommentCatalogFixtures.webhookAppPermissions();
 
         assertThat(GitHubWebhookAppPermissionsBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueIsCopied() {
         final GitHubWebhookIssue fixture = IssueCommentCatalogFixtures.webhookIssue();
 
         assertThat(GitHubWebhookIssueBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentIsCopied() {
         final GitHubWebhookIssueComment fixture = IssueCommentCatalogFixtures.webhookIssueComment();
 
         assertThat(GitHubWebhookIssueCommentBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookIssueCommentCreatedComment_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentCreatedCommentIsCopied() {
         final GitHubWebhookIssueCommentCreatedComment fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentCreatedComment();
 
@@ -47,7 +47,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentCreatedEventIsCopied() {
         final GitHubWebhookIssueCommentCreatedEvent fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentCreatedEvent();
 
@@ -56,7 +56,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentCreatedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentCreatedIssueIsCopied() {
         final GitHubWebhookIssueCommentCreatedIssue fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentCreatedIssue();
 
@@ -65,7 +65,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentCreatedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentCreatedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssueCommentCreatedIssuePerformedViaGithubApp fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentCreatedIssuePerformedViaGithubApp();
 
@@ -75,7 +75,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentDeletedEventIsCopied() {
         final GitHubWebhookIssueCommentDeletedEvent fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentDeletedEvent();
 
@@ -84,7 +84,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentDeletedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentDeletedIssueIsCopied() {
         final GitHubWebhookIssueCommentDeletedIssue fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentDeletedIssue();
 
@@ -93,7 +93,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentEditedEventIsCopied() {
         final GitHubWebhookIssueCommentEditedEvent fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentEditedEvent();
 
@@ -102,7 +102,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentEditedIssue_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentEditedIssueIsCopied() {
         final GitHubWebhookIssueCommentEditedIssue fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentEditedIssue();
 
@@ -111,7 +111,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentEditedIssuePerformedViaGithubApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentEditedIssuePerformedViaGithubAppIsCopied() {
         final GitHubWebhookIssueCommentEditedIssuePerformedViaGithubApp fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentEditedIssuePerformedViaGithubApp();
 
@@ -121,7 +121,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentPinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentPinnedEventIsCopied() {
         final GitHubWebhookIssueCommentPinnedEvent fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentPinnedEvent();
 
@@ -130,7 +130,7 @@ class IssueCommentCatalogFixturesTest {
     }
 
     @Test
-    void webhookIssueCommentUnpinnedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookIssueCommentUnpinnedEventIsCopied() {
         final GitHubWebhookIssueCommentUnpinnedEvent fixture =
                 IssueCommentCatalogFixtures.webhookIssueCommentUnpinnedEvent();
 

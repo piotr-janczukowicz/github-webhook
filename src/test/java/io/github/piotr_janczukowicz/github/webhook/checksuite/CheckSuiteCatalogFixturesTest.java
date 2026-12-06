@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class CheckSuiteCatalogFixturesTest {
 
     @Test
-    void webhookApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookAppIsCopied() {
         final GitHubWebhookApp fixture = CheckSuiteCatalogFixtures.webhookApp();
 
         assertThat(GitHubWebhookAppBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookCheckSuiteCompletedCheckSuite_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteCompletedCheckSuiteIsCopied() {
         final GitHubWebhookCheckSuiteCompletedCheckSuite fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedCheckSuite();
 
@@ -26,7 +26,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteCompletedEventIsCopied() {
         final GitHubWebhookCheckSuiteCompletedEvent fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteCompletedEvent();
 
@@ -35,7 +35,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRequestedCheckSuite_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRequestedCheckSuiteIsCopied() {
         final GitHubWebhookCheckSuiteRequestedCheckSuite fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRequestedCheckSuite();
 
@@ -45,7 +45,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRequestedCheckSuiteApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRequestedCheckSuiteAppIsCopied() {
         final GitHubWebhookCheckSuiteRequestedCheckSuiteApp fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRequestedCheckSuiteApp();
 
@@ -55,7 +55,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRequestedCheckSuiteAppPermissions_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRequestedCheckSuiteAppPermissionsIsCopied() {
         final GitHubWebhookCheckSuiteRequestedCheckSuiteAppPermissions fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRequestedCheckSuiteAppPermissions();
 
@@ -65,7 +65,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRequestedEventIsCopied() {
         final GitHubWebhookCheckSuiteRequestedEvent fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRequestedEvent();
 
@@ -74,7 +74,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRerequestedCheckSuite_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRerequestedCheckSuiteIsCopied() {
         final GitHubWebhookCheckSuiteRerequestedCheckSuite fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRerequestedCheckSuite();
 
@@ -84,7 +84,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRerequestedCheckSuiteApp_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRerequestedCheckSuiteAppIsCopied() {
         final GitHubWebhookCheckSuiteRerequestedCheckSuiteApp fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRerequestedCheckSuiteApp();
 
@@ -94,7 +94,7 @@ class CheckSuiteCatalogFixturesTest {
     }
 
     @Test
-    void webhookCheckSuiteRerequestedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookCheckSuiteRerequestedEventIsCopied() {
         final GitHubWebhookCheckSuiteRerequestedEvent fixture =
                 CheckSuiteCatalogFixtures.webhookCheckSuiteRerequestedEvent();
 

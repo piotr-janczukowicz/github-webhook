@@ -192,7 +192,7 @@ final class CodeScanningAlertCatalogFixtures {
                 .dismissedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .dismissedBy(Map.of("key", "value"))
                 .dismissedComment("dismissed_comment")
-                .dismissedReason("dismissed_reason")
+                .dismissedReason(GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason.FALSE_POSITIVE)
                 .htmlUrl("html_url")
                 .instancesUrl("instances_url")
                 .mostRecentInstance(webhookAlertInstance())

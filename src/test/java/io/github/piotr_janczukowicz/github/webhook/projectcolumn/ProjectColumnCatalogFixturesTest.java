@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class ProjectColumnCatalogFixturesTest {
 
     @Test
-    void webhookProjectColumn_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnIsCopied() {
         final GitHubWebhookProjectColumn fixture = ProjectColumnCatalogFixtures.webhookProjectColumn();
 
         assertThat(GitHubWebhookProjectColumnBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookProjectColumnCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnCreatedEventIsCopied() {
         final GitHubWebhookProjectColumnCreatedEvent fixture =
                 ProjectColumnCatalogFixtures.webhookProjectColumnCreatedEvent();
 
@@ -26,7 +26,7 @@ class ProjectColumnCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectColumnDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnDeletedEventIsCopied() {
         final GitHubWebhookProjectColumnDeletedEvent fixture =
                 ProjectColumnCatalogFixtures.webhookProjectColumnDeletedEvent();
 
@@ -36,7 +36,7 @@ class ProjectColumnCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectColumnEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnEditedChangesIsCopied() {
         final GitHubWebhookProjectColumnEditedChanges fixture =
                 ProjectColumnCatalogFixtures.webhookProjectColumnEditedChanges();
 
@@ -46,7 +46,7 @@ class ProjectColumnCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectColumnEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnEditedEventIsCopied() {
         final GitHubWebhookProjectColumnEditedEvent fixture =
                 ProjectColumnCatalogFixtures.webhookProjectColumnEditedEvent();
 
@@ -55,7 +55,7 @@ class ProjectColumnCatalogFixturesTest {
     }
 
     @Test
-    void webhookProjectColumnMovedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookProjectColumnMovedEventIsCopied() {
         final GitHubWebhookProjectColumnMovedEvent fixture =
                 ProjectColumnCatalogFixtures.webhookProjectColumnMovedEvent();
 

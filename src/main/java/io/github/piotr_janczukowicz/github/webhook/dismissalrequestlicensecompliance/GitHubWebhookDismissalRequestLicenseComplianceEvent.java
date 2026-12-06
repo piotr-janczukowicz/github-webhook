@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookDismissalRequestLicenseComplianceEvent exte
         permits GitHubWebhookDismissalRequestLicenseComplianceCancelledEvent,
                 GitHubWebhookDismissalRequestLicenseComplianceCreatedEvent,
                 GitHubWebhookDismissalRequestLicenseComplianceResponseSubmittedEvent,
-                GitHubWebhookDismissalRequestLicenseComplianceUnknownActionEvent {}
+                GitHubWebhookDismissalRequestLicenseComplianceUnknownEvent {}

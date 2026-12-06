@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class MarketplacePurchaseCatalogFixturesTest {
 
     @Test
-    void webhookMarketplacePurchase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseIsCopied() {
         final GitHubWebhookMarketplacePurchase fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchase();
 
@@ -18,7 +18,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchaseAccount_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseAccountIsCopied() {
         final GitHubWebhookMarketplacePurchaseAccount fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseAccount();
 
@@ -28,7 +28,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchaseCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseCancelledEventIsCopied() {
         final GitHubWebhookMarketplacePurchaseCancelledEvent fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseCancelledEvent();
 
@@ -38,7 +38,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseCancelledPreviousMarketplacePurchaseIsCopied() {
         final GitHubWebhookMarketplacePurchaseCancelledPreviousMarketplacePurchase fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseCancelledPreviousMarketplacePurchase();
 
@@ -48,7 +48,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchaseChangedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseChangedEventIsCopied() {
         final GitHubWebhookMarketplacePurchaseChangedEvent fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseChangedEvent();
 
@@ -58,7 +58,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchaseChangedPreviousMarketplacePurchase_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchaseChangedPreviousMarketplacePurchaseIsCopied() {
         final GitHubWebhookMarketplacePurchaseChangedPreviousMarketplacePurchase fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchaseChangedPreviousMarketplacePurchase();
 
@@ -68,7 +68,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchasePendingChangeCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchasePendingChangeCancelledEventIsCopied() {
         final GitHubWebhookMarketplacePurchasePendingChangeCancelledEvent fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePendingChangeCancelledEvent();
 
@@ -78,7 +78,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchasePendingChangeEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchasePendingChangeEventIsCopied() {
         final GitHubWebhookMarketplacePurchasePendingChangeEvent fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePendingChangeEvent();
 
@@ -88,7 +88,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchasePlan_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchasePlanIsCopied() {
         final GitHubWebhookMarketplacePurchasePlan fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePlan();
 
@@ -97,7 +97,7 @@ class MarketplacePurchaseCatalogFixturesTest {
     }
 
     @Test
-    void webhookMarketplacePurchasePurchasedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMarketplacePurchasePurchasedEventIsCopied() {
         final GitHubWebhookMarketplacePurchasePurchasedEvent fixture =
                 MarketplacePurchaseCatalogFixtures.webhookMarketplacePurchasePurchasedEvent();
 

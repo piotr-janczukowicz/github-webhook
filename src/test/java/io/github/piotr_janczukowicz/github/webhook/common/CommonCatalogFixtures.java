@@ -190,7 +190,7 @@ public final class CommonCatalogFixtures {
                 .repositoryUrl("https://api.github.com/repos/octocat/example")
                 .transientEnvironment(true)
                 .productionEnvironment(true)
-                .performedViaGithubApp(webhookGitHubApp())
+                .performedViaGithubApp(webhookIntegration())
                 .build();
     }
 
@@ -254,7 +254,7 @@ public final class CommonCatalogFixtures {
                 .nodeId("node_id")
                 .notificationsUrl("notifications_url")
                 .owner(webhookRepositoryTemplateRepositoryOwner())
-                .privateValue(true)
+                .isPrivate(true)
                 .pullsUrl("pulls_url")
                 .releasesUrl("releases_url")
                 .stargazersUrl("stargazers_url")
@@ -358,7 +358,7 @@ public final class CommonCatalogFixtures {
     public static GitHubWebhookExemptionRequestMetadata webhookExemptionRequestMetadata() {
         return GitHubWebhookExemptionRequestMetadataBuilder.builder()
                 .label("label")
-                .reason(GitHubWebhookExemptionRequestMetadataReason.FIXED_LATER)
+                .reason(GitHubWebhookExemptionRequestMetadataReason.AMENDMENT)
                 .build();
     }
 
@@ -384,7 +384,7 @@ public final class CommonCatalogFixtures {
                 .forks(1)
                 .permissions(webhookRepositoryPermissions())
                 .owner(webhookSimpleUser())
-                .privateValue(true)
+                .isPrivate(true)
                 .htmlUrl("https://github.com/octocat/Hello-World")
                 .description("This your first repo!")
                 .fork(true)
@@ -502,36 +502,6 @@ public final class CommonCatalogFixtures {
                 .build();
     }
 
-    public static GitHubWebhookGitHubApp webhookGitHubApp() {
-        return GitHubWebhookGitHubAppBuilder.builder()
-                .id(3_000_000_000L)
-                .slug("probot-owners")
-                .nodeId("MDExOkludGVncmF0aW9uMQ==")
-                .clientId("\"Iv1.25b5d1e65ffc4022\"")
-                .owner(webhookSimpleUser())
-                .name("Probot Owners")
-                .description("The description of the app.")
-                .externalUrl("https://example.com")
-                .htmlUrl("https://github.com/apps/super-ci")
-                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
-                .permissions(webhookGitHubAppPermissions())
-                .events(List.of("event"))
-                .installationsCount(1)
-                .build();
-    }
-
-    public static GitHubWebhookGitHubAppPermissions webhookGitHubAppPermissions() {
-        return GitHubWebhookGitHubAppPermissionsBuilder.builder()
-                .issues("issues")
-                .checks("checks")
-                .metadata("metadata")
-                .contents("contents")
-                .deployments("deployments")
-                .additionalProperties(Map.of())
-                .build();
-    }
-
     public static GitHubWebhookInstallation webhookInstallation() {
         return GitHubWebhookInstallationBuilder.builder()
                 .id(3_000_000_000L)
@@ -564,7 +534,37 @@ public final class CommonCatalogFixtures {
                 .id(3_000_000_000L)
                 .name("name")
                 .nodeId("node_id")
-                .privateValue(true)
+                .isPrivate(true)
+                .build();
+    }
+
+    public static GitHubWebhookIntegration webhookIntegration() {
+        return GitHubWebhookIntegrationBuilder.builder()
+                .id(3_000_000_000L)
+                .slug("probot-owners")
+                .nodeId("MDExOkludGVncmF0aW9uMQ==")
+                .clientId("\"Iv1.25b5d1e65ffc4022\"")
+                .owner(webhookSimpleUser())
+                .name("Probot Owners")
+                .description("The description of the app.")
+                .externalUrl("https://example.com")
+                .htmlUrl("https://github.com/apps/super-ci")
+                .createdAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
+                .permissions(webhookIntegrationPermissions())
+                .events(List.of("event"))
+                .installationsCount(1)
+                .build();
+    }
+
+    public static GitHubWebhookIntegrationPermissions webhookIntegrationPermissions() {
+        return GitHubWebhookIntegrationPermissionsBuilder.builder()
+                .issues("issues")
+                .checks("checks")
+                .metadata("metadata")
+                .contents("contents")
+                .deployments("deployments")
+                .additionalProperties(Map.of())
                 .build();
     }
 
@@ -603,7 +603,7 @@ public final class CommonCatalogFixtures {
                 .timelineUrl("timeline_url")
                 .type(webhookIssueType())
                 .repository(webhookRepository())
-                .performedViaGithubApp(webhookGitHubApp())
+                .performedViaGithubApp(webhookIntegration())
                 .authorAssociation(GitHubWebhookIssueAuthorAssociation.COLLABORATOR)
                 .reactions(webhookReactions())
                 .subIssuesSummary(webhookSubIssuesSummary())
@@ -655,7 +655,7 @@ public final class CommonCatalogFixtures {
                 .updatedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .issueUrl("issue_url")
                 .authorAssociation(GitHubWebhookIssueAuthorAssociation.COLLABORATOR)
-                .performedViaGithubApp(webhookGitHubApp())
+                .performedViaGithubApp(webhookIntegration())
                 .reactions(webhookReactions())
                 .pin(webhookPinnedIssueComment())
                 .minimized(webhookMinimizedIssueComment())
@@ -745,7 +745,7 @@ public final class CommonCatalogFixtures {
                 .name("name")
                 .description("description")
                 .color("color")
-                .defaultValue(true)
+                .isDefault(true)
                 .archivedBy(webhookSimpleUser())
                 .build();
     }
@@ -935,7 +935,7 @@ public final class CommonCatalogFixtures {
     public static GitHubWebhookLabel webhookLabel() {
         return GitHubWebhookLabelBuilder.builder()
                 .color("color")
-                .defaultValue(true)
+                .isDefault(true)
                 .description("description")
                 .id(3_000_000_000L)
                 .name("name")
@@ -1122,7 +1122,7 @@ public final class CommonCatalogFixtures {
                 .name("name")
                 .description("description")
                 .color("color")
-                .defaultValue(true)
+                .isDefault(true)
                 .archivedBy(webhookSimpleUser())
                 .build();
     }
@@ -1135,7 +1135,7 @@ public final class CommonCatalogFixtures {
                 .name("bug")
                 .description("Something isn't working")
                 .color("FFFFFF")
-                .defaultValue(true)
+                .isDefault(true)
                 .archivedAt(Instant.parse("2026-01-01T00:00:00Z"))
                 .archivedBy(webhookSimpleUser())
                 .build();
@@ -1288,7 +1288,7 @@ public final class CommonCatalogFixtures {
                 .forks(1)
                 .permissions(webhookRepositoryPermissions())
                 .owner(webhookSimpleUser())
-                .privateValue(true)
+                .isPrivate(true)
                 .htmlUrl("https://github.com/octocat/Hello-World")
                 .description("This your first repo!")
                 .fork(true)
@@ -1409,7 +1409,7 @@ public final class CommonCatalogFixtures {
                 .name("name")
                 .fullName("full_name")
                 .owner(webhookRepositoryTemplateRepositoryOwner())
-                .privateValue(true)
+                .isPrivate(true)
                 .htmlUrl("html_url")
                 .description("description")
                 .fork(true)

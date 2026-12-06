@@ -1,13 +1,11 @@
 package io.github.piotr_janczukowicz.github.webhook.registrypackage;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersionNpmMetadata(
         @Nullable String name,
         @Nullable String version,
@@ -16,13 +14,9 @@ public record GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersion
         @Nullable GitHubWebhookNpmMetadataBugs bugs,
 
         @Nullable Map<String, Object> dependencies,
-
         @Nullable Map<String, Object> devDependencies,
-
         @Nullable Map<String, Object> peerDependencies,
-
         @Nullable Map<String, Object> optionalDependencies,
-
         @Nullable String description,
         @Nullable GitHubWebhookNpmMetadataDist dist,
         @Nullable String gitHead,
@@ -32,7 +26,6 @@ public record GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersion
         @Nullable GitHubWebhookNpmMetadataRepository repository,
 
         @Nullable Map<String, Object> scripts,
-
         @Nullable String id,
         @Nullable String nodeVersion,
         @Nullable String npmVersion,
@@ -41,14 +34,11 @@ public record GitHubWebhookRegistryPackagePublishedRegistryPackagePackageVersion
         @Nullable List<String> contributors,
 
         @Nullable Map<String, Object> engines,
-
         @Nullable List<String> keywords,
         @Nullable List<String> files,
 
         @Nullable Map<String, Object> bin,
-
         @Nullable Map<String, Object> man,
-
         @Nullable GitHubWebhookNpmMetadataDirectories directories,
         @Nullable List<String> os,
         @Nullable List<String> cpu,

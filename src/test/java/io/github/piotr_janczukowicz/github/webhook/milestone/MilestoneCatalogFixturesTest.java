@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class MilestoneCatalogFixturesTest {
 
     @Test
-    void webhookMilestoneClosedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneClosedEventIsCopied() {
         final GitHubWebhookMilestoneClosedEvent fixture = MilestoneCatalogFixtures.webhookMilestoneClosedEvent();
 
         assertThat(GitHubWebhookMilestoneClosedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneCreatedEventIsCopied() {
         final GitHubWebhookMilestoneCreatedEvent fixture = MilestoneCatalogFixtures.webhookMilestoneCreatedEvent();
 
         assertThat(GitHubWebhookMilestoneCreatedEventBuilder.builder(fixture).build())
@@ -25,7 +25,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneDeletedEventIsCopied() {
         final GitHubWebhookMilestoneDeletedEvent fixture = MilestoneCatalogFixtures.webhookMilestoneDeletedEvent();
 
         assertThat(GitHubWebhookMilestoneDeletedEventBuilder.builder(fixture).build())
@@ -33,7 +33,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneEditedChangesIsCopied() {
         final GitHubWebhookMilestoneEditedChanges fixture = MilestoneCatalogFixtures.webhookMilestoneEditedChanges();
 
         assertThat(GitHubWebhookMilestoneEditedChangesBuilder.builder(fixture).build())
@@ -41,7 +41,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneEditedEventIsCopied() {
         final GitHubWebhookMilestoneEditedEvent fixture = MilestoneCatalogFixtures.webhookMilestoneEditedEvent();
 
         assertThat(GitHubWebhookMilestoneEditedEventBuilder.builder(fixture).build())
@@ -49,7 +49,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneOpenedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneOpenedEventIsCopied() {
         final GitHubWebhookMilestoneOpenedEvent fixture = MilestoneCatalogFixtures.webhookMilestoneOpenedEvent();
 
         assertThat(GitHubWebhookMilestoneOpenedEventBuilder.builder(fixture).build())
@@ -57,7 +57,7 @@ class MilestoneCatalogFixturesTest {
     }
 
     @Test
-    void webhookMilestoneOpenedMilestone_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookMilestoneOpenedMilestoneIsCopied() {
         final GitHubWebhookMilestoneOpenedMilestone fixture =
                 MilestoneCatalogFixtures.webhookMilestoneOpenedMilestone();
 

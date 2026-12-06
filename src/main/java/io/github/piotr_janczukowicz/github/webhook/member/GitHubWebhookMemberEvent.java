@@ -6,4 +6,4 @@ public sealed interface GitHubWebhookMemberEvent extends GitHubWebhookEvent
         permits GitHubWebhookMemberAddedEvent,
                 GitHubWebhookMemberEditedEvent,
                 GitHubWebhookMemberRemovedEvent,
-                GitHubWebhookMemberUnknownActionEvent {}
+                GitHubWebhookMemberUnknownEvent {}

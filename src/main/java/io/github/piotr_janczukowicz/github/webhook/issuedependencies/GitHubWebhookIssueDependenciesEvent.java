@@ -7,4 +7,4 @@ public sealed interface GitHubWebhookIssueDependenciesEvent extends GitHubWebhoo
                 GitHubWebhookIssueDependenciesBlockedByRemovedEvent,
                 GitHubWebhookIssueDependenciesBlockingAddedEvent,
                 GitHubWebhookIssueDependenciesBlockingRemovedEvent,
-                GitHubWebhookIssueDependenciesUnknownActionEvent {}
+                GitHubWebhookIssueDependenciesUnknownEvent {}

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class BypassRequestSecretScanningCatalogFixturesTest {
 
     @Test
-    void webhookBypassRequestSecretScanningCancelledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBypassRequestSecretScanningCancelledEventIsCopied() {
         final GitHubWebhookBypassRequestSecretScanningCancelledEvent fixture =
                 BypassRequestSecretScanningCatalogFixtures.webhookBypassRequestSecretScanningCancelledEvent();
 
@@ -19,7 +19,7 @@ class BypassRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookBypassRequestSecretScanningCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBypassRequestSecretScanningCompletedEventIsCopied() {
         final GitHubWebhookBypassRequestSecretScanningCompletedEvent fixture =
                 BypassRequestSecretScanningCatalogFixtures.webhookBypassRequestSecretScanningCompletedEvent();
 
@@ -29,7 +29,7 @@ class BypassRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookBypassRequestSecretScanningCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBypassRequestSecretScanningCreatedEventIsCopied() {
         final GitHubWebhookBypassRequestSecretScanningCreatedEvent fixture =
                 BypassRequestSecretScanningCatalogFixtures.webhookBypassRequestSecretScanningCreatedEvent();
 
@@ -39,7 +39,7 @@ class BypassRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookBypassRequestSecretScanningResponseDismissedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBypassRequestSecretScanningResponseDismissedEventIsCopied() {
         final GitHubWebhookBypassRequestSecretScanningResponseDismissedEvent fixture =
                 BypassRequestSecretScanningCatalogFixtures.webhookBypassRequestSecretScanningResponseDismissedEvent();
 
@@ -49,7 +49,7 @@ class BypassRequestSecretScanningCatalogFixturesTest {
     }
 
     @Test
-    void webhookBypassRequestSecretScanningResponseSubmittedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookBypassRequestSecretScanningResponseSubmittedEventIsCopied() {
         final GitHubWebhookBypassRequestSecretScanningResponseSubmittedEvent fixture =
                 BypassRequestSecretScanningCatalogFixtures.webhookBypassRequestSecretScanningResponseSubmittedEvent();
 

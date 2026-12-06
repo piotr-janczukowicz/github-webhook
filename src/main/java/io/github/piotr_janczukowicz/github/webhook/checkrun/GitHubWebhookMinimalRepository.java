@@ -4,7 +4,6 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookFullRepositorySecurityAndAnalysis;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositoryPullRequestCreationPolicy;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookRepositoryTemplateRepositoryPermissions;
@@ -15,14 +14,13 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookMinimalRepository(
         long id,
         String nodeId,
         String name,
         String fullName,
         GitHubWebhookSimpleUser owner,
-        @JsonProperty("private") boolean privateValue,
+        @JsonProperty("private") boolean isPrivate,
         String htmlUrl,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         boolean fork,
@@ -159,34 +157,34 @@ public record GitHubWebhookMinimalRepository(
     @Override
     public String toString() {
         return "GitHubWebhookMinimalRepository[id=" + id + ", nodeId=" + nodeId + ", name=" + name + ", fullName="
-                + fullName + ", owner=" + owner + ", privateValue=" + privateValue + ", htmlUrl=" + htmlUrl
-                + ", description=" + description + ", fork=" + fork + ", url=" + url + ", archiveUrl=" + archiveUrl
-                + ", assigneesUrl=" + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl=" + branchesUrl
-                + ", collaboratorsUrl=" + collaboratorsUrl + ", commentsUrl=" + commentsUrl + ", commitsUrl="
-                + commitsUrl + ", compareUrl=" + compareUrl + ", contentsUrl=" + contentsUrl + ", contributorsUrl="
-                + contributorsUrl + ", deploymentsUrl=" + deploymentsUrl + ", downloadsUrl=" + downloadsUrl
-                + ", eventsUrl=" + eventsUrl + ", forksUrl=" + forksUrl + ", gitCommitsUrl=" + gitCommitsUrl
-                + ", gitRefsUrl=" + gitRefsUrl + ", gitTagsUrl=" + gitTagsUrl + ", gitUrl=" + gitUrl
-                + ", issueCommentUrl=" + issueCommentUrl + ", issueEventsUrl=" + issueEventsUrl + ", issuesUrl="
-                + issuesUrl + ", keysUrl=" + keysUrl + ", labelsUrl=" + labelsUrl + ", languagesUrl=" + languagesUrl
-                + ", mergesUrl=" + mergesUrl + ", milestonesUrl=" + milestonesUrl + ", notificationsUrl="
-                + notificationsUrl + ", pullsUrl=" + pullsUrl + ", releasesUrl=" + releasesUrl + ", sshUrl=" + sshUrl
-                + ", stargazersUrl=" + stargazersUrl + ", statusesUrl=" + statusesUrl + ", subscribersUrl="
-                + subscribersUrl + ", subscriptionUrl=" + subscriptionUrl + ", tagsUrl=" + tagsUrl + ", teamsUrl="
-                + teamsUrl + ", treesUrl=" + treesUrl + ", cloneUrl=" + cloneUrl + ", mirrorUrl=" + mirrorUrl
-                + ", hooksUrl=" + hooksUrl + ", svnUrl=" + svnUrl + ", homepage=" + homepage + ", language=" + language
-                + ", forksCount=" + forksCount + ", stargazersCount=" + stargazersCount + ", watchersCount="
-                + watchersCount + ", size=" + size + ", defaultBranch=" + defaultBranch + ", openIssuesCount="
-                + openIssuesCount + ", isTemplate=" + isTemplate + ", topics=" + topics + ", hasIssues=" + hasIssues
-                + ", hasProjects=" + hasProjects + ", hasWiki=" + hasWiki + ", hasPages=" + hasPages
-                + ", hasDiscussions=" + hasDiscussions + ", hasPullRequests=" + hasPullRequests
-                + ", pullRequestCreationPolicy=" + pullRequestCreationPolicy + ", archived=" + archived + ", disabled="
-                + disabled + ", visibility=" + visibility + ", pushedAt=" + pushedAt + ", createdAt=" + createdAt
-                + ", updatedAt=" + updatedAt + ", permissions=" + permissions + ", roleName=" + roleName
-                + ", tempCloneToken=<redacted>, deleteBranchOnMerge=" + deleteBranchOnMerge + ", subscribersCount="
-                + subscribersCount + ", networkCount=" + networkCount + ", codeOfConduct=" + codeOfConduct
-                + ", license=" + license + ", forks=" + forks + ", openIssues=" + openIssues + ", watchers=" + watchers
-                + ", allowForking=" + allowForking + ", webCommitSignoffRequired=" + webCommitSignoffRequired
-                + ", securityAndAnalysis=" + securityAndAnalysis + ", customProperties=" + customProperties + "]";
+                + fullName + ", owner=" + owner + ", isPrivate=" + isPrivate + ", htmlUrl=" + htmlUrl + ", description="
+                + description + ", fork=" + fork + ", url=" + url + ", archiveUrl=" + archiveUrl + ", assigneesUrl="
+                + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl=" + branchesUrl + ", collaboratorsUrl="
+                + collaboratorsUrl + ", commentsUrl=" + commentsUrl + ", commitsUrl=" + commitsUrl + ", compareUrl="
+                + compareUrl + ", contentsUrl=" + contentsUrl + ", contributorsUrl=" + contributorsUrl
+                + ", deploymentsUrl=" + deploymentsUrl + ", downloadsUrl=" + downloadsUrl + ", eventsUrl=" + eventsUrl
+                + ", forksUrl=" + forksUrl + ", gitCommitsUrl=" + gitCommitsUrl + ", gitRefsUrl=" + gitRefsUrl
+                + ", gitTagsUrl=" + gitTagsUrl + ", gitUrl=" + gitUrl + ", issueCommentUrl=" + issueCommentUrl
+                + ", issueEventsUrl=" + issueEventsUrl + ", issuesUrl=" + issuesUrl + ", keysUrl=" + keysUrl
+                + ", labelsUrl=" + labelsUrl + ", languagesUrl=" + languagesUrl + ", mergesUrl=" + mergesUrl
+                + ", milestonesUrl=" + milestonesUrl + ", notificationsUrl=" + notificationsUrl + ", pullsUrl="
+                + pullsUrl + ", releasesUrl=" + releasesUrl + ", sshUrl=" + sshUrl + ", stargazersUrl=" + stargazersUrl
+                + ", statusesUrl=" + statusesUrl + ", subscribersUrl=" + subscribersUrl + ", subscriptionUrl="
+                + subscriptionUrl + ", tagsUrl=" + tagsUrl + ", teamsUrl=" + teamsUrl + ", treesUrl=" + treesUrl
+                + ", cloneUrl=" + cloneUrl + ", mirrorUrl=" + mirrorUrl + ", hooksUrl=" + hooksUrl + ", svnUrl="
+                + svnUrl + ", homepage=" + homepage + ", language=" + language + ", forksCount=" + forksCount
+                + ", stargazersCount=" + stargazersCount + ", watchersCount=" + watchersCount + ", size=" + size
+                + ", defaultBranch=" + defaultBranch + ", openIssuesCount=" + openIssuesCount + ", isTemplate="
+                + isTemplate + ", topics=" + topics + ", hasIssues=" + hasIssues + ", hasProjects=" + hasProjects
+                + ", hasWiki=" + hasWiki + ", hasPages=" + hasPages + ", hasDiscussions=" + hasDiscussions
+                + ", hasPullRequests=" + hasPullRequests + ", pullRequestCreationPolicy=" + pullRequestCreationPolicy
+                + ", archived=" + archived + ", disabled=" + disabled + ", visibility=" + visibility + ", pushedAt="
+                + pushedAt + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", permissions=" + permissions
+                + ", roleName=" + roleName + ", tempCloneToken=<redacted>, deleteBranchOnMerge=" + deleteBranchOnMerge
+                + ", subscribersCount=" + subscribersCount + ", networkCount=" + networkCount + ", codeOfConduct="
+                + codeOfConduct + ", license=" + license + ", forks=" + forks + ", openIssues=" + openIssues
+                + ", watchers=" + watchers + ", allowForking=" + allowForking + ", webCommitSignoffRequired="
+                + webCommitSignoffRequired + ", securityAndAnalysis=" + securityAndAnalysis + ", customProperties="
+                + customProperties + "]";
     }
 }

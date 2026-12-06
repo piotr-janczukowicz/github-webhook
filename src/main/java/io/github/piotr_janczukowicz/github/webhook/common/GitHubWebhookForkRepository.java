@@ -4,14 +4,12 @@ import static io.github.piotr_janczukowicz.util.ValidationUtils.requireNonNull;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import io.github.piotr_janczukowicz.annotation.RecordBuilder;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@RecordBuilder
 public record GitHubWebhookForkRepository(
         long id,
         String nodeId,
@@ -22,7 +20,7 @@ public record GitHubWebhookForkRepository(
         int forks,
         @Nullable GitHubWebhookRepositoryPermissions permissions,
         GitHubWebhookSimpleUser owner,
-        @JsonProperty("private") boolean privateValue,
+        @JsonProperty("private") boolean isPrivate,
         String htmlUrl,
         @JsonInclude(JsonInclude.Include.ALWAYS) @Nullable String description,
         boolean fork,
@@ -113,7 +111,6 @@ public record GitHubWebhookForkRepository(
         int watchers,
 
         @Nullable Instant starredAt,
-
         @Nullable Boolean anonymousAccessEnabled) {
     public GitHubWebhookForkRepository {
         requireNonNull(nodeId, "nodeId");
@@ -174,7 +171,7 @@ public record GitHubWebhookForkRepository(
     public String toString() {
         return "GitHubWebhookForkRepository[id=" + id + ", nodeId=" + nodeId + ", name=" + name + ", fullName="
                 + fullName + ", license=" + license + ", organization=" + organization + ", forks=" + forks
-                + ", permissions=" + permissions + ", owner=" + owner + ", privateValue=" + privateValue + ", htmlUrl="
+                + ", permissions=" + permissions + ", owner=" + owner + ", isPrivate=" + isPrivate + ", htmlUrl="
                 + htmlUrl + ", description=" + description + ", fork=" + fork + ", url=" + url + ", archiveUrl="
                 + archiveUrl + ", assigneesUrl=" + assigneesUrl + ", blobsUrl=" + blobsUrl + ", branchesUrl="
                 + branchesUrl + ", collaboratorsUrl=" + collaboratorsUrl + ", commentsUrl=" + commentsUrl

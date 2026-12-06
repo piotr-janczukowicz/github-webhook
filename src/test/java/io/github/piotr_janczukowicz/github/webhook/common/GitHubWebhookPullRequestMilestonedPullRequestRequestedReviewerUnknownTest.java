@@ -12,6 +12,16 @@ import org.junit.jupiter.api.Test;
 class GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknownTest {
 
     @Test
+    void toString_shouldNameTheKeysAndNoValue_whenTheBodyHoldsValues() {
+        final GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown unknown =
+                new GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown(
+                        Map.of("key", "secret-value"));
+
+        assertThat(unknown.toString())
+                .isEqualTo("GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown[propertyKeys=[key]]");
+    }
+
+    @Test
     void properties_shouldBeTheBody_whenGiven() {
         final GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown unknown =
                 new GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown(
@@ -21,17 +31,14 @@ class GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknownTest 
     }
 
     @Test
-    void constructor_shouldCopyTheBodyKeepingNulls_whenGiven() {
+    void constructor_shouldKeepTheBody_whenGiven() {
         final Map<String, Object> body = new HashMap<>();
         body.put("unrecognized_field", null);
+
         final GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown unknown =
                 new GitHubWebhookPullRequestMilestonedPullRequestRequestedReviewerUnknown(body);
 
-        body.put("other", "value");
-
-        assertThat(unknown.properties())
-                .containsOnlyKeys("unrecognized_field")
-                .containsEntry("unrecognized_field", null);
+        assertThat(unknown.properties()).isSameAs(body);
     }
 
     @Test

@@ -9,14 +9,14 @@ import org.junit.jupiter.api.Test;
 class RepositoryCatalogFixturesTest {
 
     @Test
-    void webhookOrganization_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookOrganizationIsCopied() {
         final GitHubWebhookOrganization fixture = RepositoryCatalogFixtures.webhookOrganization();
 
         assertThat(GitHubWebhookOrganizationBuilder.builder(fixture).build()).isEqualTo(fixture);
     }
 
     @Test
-    void webhookRepositoryAnonymousAccessDisabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAnonymousAccessDisabledEventIsCopied() {
         final GitHubWebhookRepositoryAnonymousAccessDisabledEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryAnonymousAccessDisabledEvent();
 
@@ -26,7 +26,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryAnonymousAccessEnabledEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryAnonymousAccessEnabledEventIsCopied() {
         final GitHubWebhookRepositoryAnonymousAccessEnabledEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryAnonymousAccessEnabledEvent();
 
@@ -36,7 +36,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryArchivedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryArchivedEventIsCopied() {
         final GitHubWebhookRepositoryArchivedEvent fixture = RepositoryCatalogFixtures.webhookRepositoryArchivedEvent();
 
         assertThat(GitHubWebhookRepositoryArchivedEventBuilder.builder(fixture).build())
@@ -44,7 +44,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryCreatedEventIsCopied() {
         final GitHubWebhookRepositoryCreatedEvent fixture = RepositoryCatalogFixtures.webhookRepositoryCreatedEvent();
 
         assertThat(GitHubWebhookRepositoryCreatedEventBuilder.builder(fixture).build())
@@ -52,7 +52,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryDeletedEventIsCopied() {
         final GitHubWebhookRepositoryDeletedEvent fixture = RepositoryCatalogFixtures.webhookRepositoryDeletedEvent();
 
         assertThat(GitHubWebhookRepositoryDeletedEventBuilder.builder(fixture).build())
@@ -60,7 +60,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryEditedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryEditedChangesIsCopied() {
         final GitHubWebhookRepositoryEditedChanges fixture = RepositoryCatalogFixtures.webhookRepositoryEditedChanges();
 
         assertThat(GitHubWebhookRepositoryEditedChangesBuilder.builder(fixture).build())
@@ -68,7 +68,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryEditedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryEditedEventIsCopied() {
         final GitHubWebhookRepositoryEditedEvent fixture = RepositoryCatalogFixtures.webhookRepositoryEditedEvent();
 
         assertThat(GitHubWebhookRepositoryEditedEventBuilder.builder(fixture).build())
@@ -76,7 +76,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryPrivatizedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryPrivatizedEventIsCopied() {
         final GitHubWebhookRepositoryPrivatizedEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryPrivatizedEvent();
 
@@ -86,7 +86,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryPublicizedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryPublicizedEventIsCopied() {
         final GitHubWebhookRepositoryPublicizedEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryPublicizedEvent();
 
@@ -96,7 +96,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRenamedChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRenamedChangesIsCopied() {
         final GitHubWebhookRepositoryRenamedChanges fixture =
                 RepositoryCatalogFixtures.webhookRepositoryRenamedChanges();
 
@@ -105,7 +105,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRenamedChangesRepository_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRenamedChangesRepositoryIsCopied() {
         final GitHubWebhookRepositoryRenamedChangesRepository fixture =
                 RepositoryCatalogFixtures.webhookRepositoryRenamedChangesRepository();
 
@@ -115,7 +115,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryRenamedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryRenamedEventIsCopied() {
         final GitHubWebhookRepositoryRenamedEvent fixture = RepositoryCatalogFixtures.webhookRepositoryRenamedEvent();
 
         assertThat(GitHubWebhookRepositoryRenamedEventBuilder.builder(fixture).build())
@@ -123,7 +123,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTransferredChanges_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTransferredChangesIsCopied() {
         final GitHubWebhookRepositoryTransferredChanges fixture =
                 RepositoryCatalogFixtures.webhookRepositoryTransferredChanges();
 
@@ -133,7 +133,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTransferredChangesOwner_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTransferredChangesOwnerIsCopied() {
         final GitHubWebhookRepositoryTransferredChangesOwner fixture =
                 RepositoryCatalogFixtures.webhookRepositoryTransferredChangesOwner();
 
@@ -143,7 +143,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTransferredChangesOwnerFrom_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTransferredChangesOwnerFromIsCopied() {
         final GitHubWebhookRepositoryTransferredChangesOwnerFrom fixture =
                 RepositoryCatalogFixtures.webhookRepositoryTransferredChangesOwnerFrom();
 
@@ -153,7 +153,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryTransferredEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryTransferredEventIsCopied() {
         final GitHubWebhookRepositoryTransferredEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryTransferredEvent();
 
@@ -163,7 +163,7 @@ class RepositoryCatalogFixturesTest {
     }
 
     @Test
-    void webhookRepositoryUnarchivedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookRepositoryUnarchivedEventIsCopied() {
         final GitHubWebhookRepositoryUnarchivedEvent fixture =
                 RepositoryCatalogFixtures.webhookRepositoryUnarchivedEvent();
 

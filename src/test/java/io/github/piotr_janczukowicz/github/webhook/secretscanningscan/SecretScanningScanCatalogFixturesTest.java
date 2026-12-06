@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class SecretScanningScanCatalogFixturesTest {
 
     @Test
-    void webhookSecretScanningScanCompletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookSecretScanningScanCompletedEventIsCopied() {
         final GitHubWebhookSecretScanningScanCompletedEvent fixture =
                 SecretScanningScanCatalogFixtures.webhookSecretScanningScanCompletedEvent();
 

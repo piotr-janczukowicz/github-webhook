@@ -2,12 +2,11 @@ package io.github.piotr_janczukowicz.github.webhook.common;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import io.github.piotr_janczukowicz.github.webhook.GitHubWebhookMappingTest;
+import io.github.piotr_janczukowicz.github.webhook.BaseMappingTest;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class GitHubWebhookPullRequestReviewCommentCreatedPullRequestRequestedReviewerMappingTest
-        extends GitHubWebhookMappingTest {
+class GitHubWebhookPullRequestReviewCommentCreatedPullRequestRequestedReviewerMappingTest extends BaseMappingTest {
 
     @Test
     void decode_shouldGiveTheUnknownBranch_whenNoBranchTakesTheValue() {

@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class StarCatalogFixturesTest {
 
     @Test
-    void webhookStarCreatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStarCreatedEventIsCopied() {
         final GitHubWebhookStarCreatedEvent fixture = StarCatalogFixtures.webhookStarCreatedEvent();
 
         assertThat(GitHubWebhookStarCreatedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class StarCatalogFixturesTest {
     }
 
     @Test
-    void webhookStarDeletedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookStarDeletedEventIsCopied() {
         final GitHubWebhookStarDeletedEvent fixture = StarCatalogFixtures.webhookStarDeletedEvent();
 
         assertThat(GitHubWebhookStarDeletedEventBuilder.builder(fixture).build())

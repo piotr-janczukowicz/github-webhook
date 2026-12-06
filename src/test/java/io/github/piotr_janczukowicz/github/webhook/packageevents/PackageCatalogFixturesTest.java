@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 class PackageCatalogFixturesTest {
 
     @Test
-    void webhookPackagePublishedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedEventIsCopied() {
         final GitHubWebhookPackagePublishedEvent fixture = PackageCatalogFixtures.webhookPackagePublishedEvent();
 
         assertThat(GitHubWebhookPackagePublishedEventBuilder.builder(fixture).build())
@@ -17,7 +17,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackageIsCopied() {
         final GitHubWebhookPackagePublishedPackage fixture = PackageCatalogFixtures.webhookPackagePublishedPackage();
 
         assertThat(GitHubWebhookPackagePublishedPackageBuilder.builder(fixture).build())
@@ -25,7 +25,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersion fixture =
                 PackageCatalogFixtures.webhookPackagePublishedPackagePackageVersion();
 
@@ -35,7 +35,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersionNpmMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionNpmMetadataIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersionNpmMetadata fixture =
                 PackageCatalogFixtures.webhookPackagePublishedPackagePackageVersionNpmMetadata();
 
@@ -45,7 +45,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersionNugetMetadata_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionNugetMetadataIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadata fixture =
                 PackageCatalogFixtures.webhookPackagePublishedPackagePackageVersionNugetMetadata();
 
@@ -55,7 +55,8 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersionNugetMetadataValueDetails_shouldEqualItsBuilderCopy() {
+    void
+            builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionNugetMetadataValueDetailsIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersionNugetMetadataValueDetails fixture =
                 PackageCatalogFixtures.webhookPackagePublishedPackagePackageVersionNugetMetadataValueDetails();
 
@@ -65,7 +66,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackagePublishedPackagePackageVersionRelease_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackagePublishedPackagePackageVersionReleaseIsCopied() {
         final GitHubWebhookPackagePublishedPackagePackageVersionRelease fixture =
                 PackageCatalogFixtures.webhookPackagePublishedPackagePackageVersionRelease();
 
@@ -75,7 +76,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedEvent_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedEventIsCopied() {
         final GitHubWebhookPackageUpdatedEvent fixture = PackageCatalogFixtures.webhookPackageUpdatedEvent();
 
         assertThat(GitHubWebhookPackageUpdatedEventBuilder.builder(fixture).build())
@@ -83,7 +84,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackage_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackageIsCopied() {
         final GitHubWebhookPackageUpdatedPackage fixture = PackageCatalogFixtures.webhookPackageUpdatedPackage();
 
         assertThat(GitHubWebhookPackageUpdatedPackageBuilder.builder(fixture).build())
@@ -91,7 +92,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackagePackageVersion_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackagePackageVersionIsCopied() {
         final GitHubWebhookPackageUpdatedPackagePackageVersion fixture =
                 PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersion();
 
@@ -101,7 +102,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackagePackageVersionPackageFile_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackagePackageVersionPackageFileIsCopied() {
         final GitHubWebhookPackageUpdatedPackagePackageVersionPackageFile fixture =
                 PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionPackageFile();
 
@@ -111,7 +112,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackagePackageVersionRelease_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackagePackageVersionReleaseIsCopied() {
         final GitHubWebhookPackageUpdatedPackagePackageVersionRelease fixture =
                 PackageCatalogFixtures.webhookPackageUpdatedPackagePackageVersionRelease();
 
@@ -121,7 +122,7 @@ class PackageCatalogFixturesTest {
     }
 
     @Test
-    void webhookPackageUpdatedPackageRegistry_shouldEqualItsBuilderCopy() {
+    void builder_shouldEqualTheFixture_whenWebhookPackageUpdatedPackageRegistryIsCopied() {
         final GitHubWebhookPackageUpdatedPackageRegistry fixture =
                 PackageCatalogFixtures.webhookPackageUpdatedPackageRegistry();
 
