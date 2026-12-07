@@ -27,4 +27,6 @@ public record GitHubWebhookSecretScanningAlertLocationCreatedLocationDetails(
         @Nullable String pullRequestBodyUrl,
         @Nullable String pullRequestCommentUrl,
         @Nullable String pullRequestReviewUrl,
-        @Nullable String pullRequestReviewCommentUrl) {}
+        @Nullable String pullRequestReviewCommentUrl,
+        @Nullable Long workflowRunId,
+        @Nullable Long jobId) {}

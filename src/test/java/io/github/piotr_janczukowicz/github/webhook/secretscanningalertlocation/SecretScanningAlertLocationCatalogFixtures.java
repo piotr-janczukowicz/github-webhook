@@ -36,10 +36,10 @@ final class SecretScanningAlertLocationCatalogFixtures {
                 .endColumn(1)
                 .blobSha("af5626b4a114abcb82d63db7c8082c3c4756e51b")
                 .blobUrl("blob_url")
-                .commitSha("302c0b7e200761c9dd9b57e57db540ee0b4293a5")
+                .commitSha("commit_sha")
                 .commitUrl(
                         "https://github.com/octocat/Hello-World/wiki/_compare/302c0b7e200761c9dd9b57e57db540ee0b4293a5")
-                .htmlUrl("https://github.com/octocat/Hello-World/pull/2846#discussion_r12")
+                .htmlUrl("https://github.com/octocat/Hello-World/actions/runs/31745613608/job/94599319428#step:4:12")
                 .build();
     }
 }
