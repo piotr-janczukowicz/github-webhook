@@ -27,6 +27,8 @@ public final class GitHubWebhookSecretScanningAlertLocationCreatedLocationDetail
     private String pullRequestCommentUrl;
     private String pullRequestReviewUrl;
     private String pullRequestReviewCommentUrl;
+    private Long workflowRunId;
+    private Long jobId;
 
     private GitHubWebhookSecretScanningAlertLocationCreatedLocationDetailsBuilder() {}
 
@@ -57,7 +59,9 @@ public final class GitHubWebhookSecretScanningAlertLocationCreatedLocationDetail
                 .pullRequestBodyUrl(from.pullRequestBodyUrl())
                 .pullRequestCommentUrl(from.pullRequestCommentUrl())
                 .pullRequestReviewUrl(from.pullRequestReviewUrl())
-                .pullRequestReviewCommentUrl(from.pullRequestReviewCommentUrl());
+                .pullRequestReviewCommentUrl(from.pullRequestReviewCommentUrl())
+                .workflowRunId(from.workflowRunId())
+                .jobId(from.jobId());
     }
 
     public GitHubWebhookSecretScanningAlertLocationCreatedLocationDetailsBuilder path(final String path) {
@@ -170,7 +174,17 @@ public final class GitHubWebhookSecretScanningAlertLocationCreatedLocationDetail
         return this;
     }
 
+    public GitHubWebhookSecretScanningAlertLocationCreatedLocationDetailsBuilder workflowRunId(final Long workflowRunId) {
+        this.workflowRunId = workflowRunId;
+        return this;
+    }
+
+    public GitHubWebhookSecretScanningAlertLocationCreatedLocationDetailsBuilder jobId(final Long jobId) {
+        this.jobId = jobId;
+        return this;
+    }
+
     public GitHubWebhookSecretScanningAlertLocationCreatedLocationDetails build() {
-        return new GitHubWebhookSecretScanningAlertLocationCreatedLocationDetails(path, startLine, endLine, startColumn, endColumn, blobSha, blobUrl, commitSha, commitUrl, htmlUrl, pageUrl, issueTitleUrl, issueBodyUrl, issueCommentUrl, discussionTitleUrl, discussionBodyUrl, discussionCommentUrl, pullRequestTitleUrl, pullRequestBodyUrl, pullRequestCommentUrl, pullRequestReviewUrl, pullRequestReviewCommentUrl);
+        return new GitHubWebhookSecretScanningAlertLocationCreatedLocationDetails(path, startLine, endLine, startColumn, endColumn, blobSha, blobUrl, commitSha, commitUrl, htmlUrl, pageUrl, issueTitleUrl, issueBodyUrl, issueCommentUrl, discussionTitleUrl, discussionBodyUrl, discussionCommentUrl, pullRequestTitleUrl, pullRequestBodyUrl, pullRequestCommentUrl, pullRequestReviewUrl, pullRequestReviewCommentUrl, workflowRunId, jobId);
     }
 }
