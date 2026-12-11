@@ -337,6 +337,8 @@ import io.github.piotr_janczukowicz.github.webhook.secretscanningalert.GitHubWeb
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalert.GitHubWebhookSecretScanningAlertValidatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation.GitHubWebhookSecretScanningAlertLocationCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation.GitHubWebhookSecretScanningAlertLocationUnknownEvent;
+import io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternBulkDryRunCompletedEvent;
+import io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookSecretScanningPublicMonitoringAlertCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEvent;
@@ -1136,6 +1138,14 @@ final class GitHubWebhookFamilies {
                             Map.ofEntries(
                                     Map.entry(CREATED, GitHubWebhookSecretScanningAlertLocationCreatedEvent.class)),
                             GitHubWebhookSecretScanningAlertLocationUnknownEvent::new)),
+            Map.entry(
+                    "secret_scanning_custom_pattern",
+                    WebhookFamily.<GitHubWebhookEvent>selected(
+                            ACTION,
+                            Map.ofEntries(Map.entry(
+                                    "bulk_dry_run_completed",
+                                    GitHubWebhookSecretScanningCustomPatternBulkDryRunCompletedEvent.class)),
+                            GitHubWebhookSecretScanningCustomPatternUnknownEvent::new)),
             Map.entry(
                     "secret_scanning_public_monitoring_alert",
                     WebhookFamily.<GitHubWebhookEvent>selected(
