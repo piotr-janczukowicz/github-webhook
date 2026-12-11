@@ -73,6 +73,7 @@ import io.github.piotr_janczukowicz.github.webhook.repositoryruleset.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.repositoryvulnerabilityalert.GitHubWebhookRepositoryVulnerabilityAlertEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalert.GitHubWebhookSecretScanningAlertEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation.GitHubWebhookSecretScanningAlertLocationEvent;
+import io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookSecretScanningPublicMonitoringAlertEvent;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningscan.GitHubWebhookSecretScanningScanEvent;
 import io.github.piotr_janczukowicz.github.webhook.securityadvisory.GitHubWebhookSecurityAdvisoryEvent;
@@ -163,6 +164,7 @@ public sealed interface GitHubWebhookEvent
                 GitHubWebhookRepositoryVulnerabilityAlertEvent,
                 GitHubWebhookSecretScanningAlertEvent,
                 GitHubWebhookSecretScanningAlertLocationEvent,
+                GitHubWebhookSecretScanningCustomPatternEvent,
                 GitHubWebhookSecretScanningPublicMonitoringAlertEvent,
                 GitHubWebhookSecretScanningScanEvent,
                 GitHubWebhookSecurityAdvisoryEvent,

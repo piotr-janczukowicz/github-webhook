@@ -3,6 +3,8 @@ package io.github.piotr_janczukowicz.github.webhook;
 import io.github.piotr_janczukowicz.webhook.internal.DecodedDelivery;
 import io.github.piotr_janczukowicz.webhook.internal.WebhookDecoding;
 import io.github.piotr_janczukowicz.webhook.internal.WebhookReceiving;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
@@ -98,6 +100,25 @@ public final class GitHubWebhookReceiver {
     }
 
     /**
+     * Reads one delivery from {@code body}, then verifies and decodes it as {@link #receive(Function, byte[])} does.
+     * The read stops at the first byte above 25 MiB, so a sender cannot make the receiver hold a larger body in memory;
+     * pass the request stream here instead of reading it first.
+     *
+     * @param header the value of a request header by its name, or {@code null} when absent
+     * @param body the raw request body; read to its end and not closed
+     * @return the typed event, or an unknown event
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws IOException if reading the body fails
+     * @throws GitHubWebhookAuthenticationException if no verifier accepts the delivery
+     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before any check, or cannot be
+     *     decoded
+     */
+    public GitHubWebhookEvent receive(final Function<String, @Nullable String> header, final InputStream body)
+            throws IOException {
+        return receiving.receive(header, body).event();
+    }
+
+    /**
      * Verifies and decodes one delivery, and keeps its body and its id next to the typed event. The id is not covered
      * by the signature: see {@link GitHubWebhookDelivery#deliveryId()}.
      *
@@ -111,7 +132,29 @@ public final class GitHubWebhookReceiver {
      *     decoded
      */
     public GitHubWebhookDelivery receiveDelivery(final Function<String, @Nullable String> header, final byte[] body) {
-        final DecodedDelivery<GitHubWebhookEvent> decoded = receiving.receive(header, body);
+        return delivery(header, receiving.receive(header, body));
+    }
+
+    /**
+     * Reads one delivery from {@code body} as {@link #receive(Function, InputStream)} does, and keeps its body and its
+     * id next to the typed event as {@link #receiveDelivery(Function, byte[])} does.
+     *
+     * @param header the value of a request header by its name, or {@code null} when absent
+     * @param body the raw request body; read to its end and not closed
+     * @return the typed event with the body as a map
+     * @throws NullPointerException if an argument is {@code null}
+     * @throws IOException if reading the body fails
+     * @throws GitHubWebhookAuthenticationException if no verifier accepts the delivery
+     * @throws GitHubWebhookDecodeException if the body is above 25 MiB, which is refused before any check, or cannot be
+     *     decoded
+     */
+    public GitHubWebhookDelivery receiveDelivery(
+            final Function<String, @Nullable String> header, final InputStream body) throws IOException {
+        return delivery(header, receiving.receive(header, body));
+    }
+
+    private GitHubWebhookDelivery delivery(
+            final Function<String, @Nullable String> header, final DecodedDelivery<GitHubWebhookEvent> decoded) {
         return new GitHubWebhookDelivery(
                 decoded.eventName(),
                 receiving.deliveryId(header),

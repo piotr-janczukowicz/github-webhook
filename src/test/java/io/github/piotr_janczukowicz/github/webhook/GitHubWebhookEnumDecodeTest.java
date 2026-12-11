@@ -163,6 +163,8 @@ import io.github.piotr_janczukowicz.github.webhook.repositoryvulnerabilityalert.
 import io.github.piotr_janczukowicz.github.webhook.repositoryvulnerabilityalert.GitHubWebhookRepositoryVulnerabilityAlertDismissAlertState;
 import io.github.piotr_janczukowicz.github.webhook.repositoryvulnerabilityalert.GitHubWebhookRepositoryVulnerabilityAlertResolveAlertState;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation.GitHubWebhookSecretScanningAlertLocationCreatedLocationType;
+import io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternBulkDryRunStatusStatus;
+import io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternDryRunResultStatus;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningscan.GitHubWebhookSecretScanningScanCompletedCustomPatternScope;
 import io.github.piotr_janczukowicz.github.webhook.secretscanningscan.GitHubWebhookSecretScanningScanCompletedSource;
@@ -1030,6 +1032,16 @@ class GitHubWebhookEnumDecodeTest extends BaseMappingTest {
                         GitHubWebhookSecretScanningAlertLocationCreatedLocationType.class,
                         "\"__unknown__\"",
                         GitHubWebhookSecretScanningAlertLocationCreatedLocationType.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternBulkDryRunStatusStatus",
+                        GitHubWebhookSecretScanningCustomPatternBulkDryRunStatusStatus.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookSecretScanningCustomPatternBulkDryRunStatusStatus.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern.GitHubWebhookSecretScanningCustomPatternDryRunResultStatus",
+                        GitHubWebhookSecretScanningCustomPatternDryRunResultStatus.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookSecretScanningCustomPatternDryRunResultStatus.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert.GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod",
                         GitHubWebhookPublicMonitoringAlertWebhookAttributionMethod.class,

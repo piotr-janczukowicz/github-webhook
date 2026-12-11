@@ -83,6 +83,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     exports io.github.piotr_janczukowicz.github.webhook.repositoryvulnerabilityalert;
     exports io.github.piotr_janczukowicz.github.webhook.secretscanningalert;
     exports io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation;
+    exports io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern;
     exports io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert;
     exports io.github.piotr_janczukowicz.github.webhook.secretscanningscan;
     exports io.github.piotr_janczukowicz.github.webhook.securityadvisory;
@@ -319,6 +320,9 @@ module io.github.piotr_janczukowicz.githubwebhook {
             tools.jackson.databind,
             common.core;
     opens io.github.piotr_janczukowicz.github.webhook.secretscanningalertlocation to
+            tools.jackson.databind,
+            common.core;
+    opens io.github.piotr_janczukowicz.github.webhook.secretscanningcustompattern to
             tools.jackson.databind,
             common.core;
     opens io.github.piotr_janczukowicz.github.webhook.secretscanningpublicmonitoringalert to

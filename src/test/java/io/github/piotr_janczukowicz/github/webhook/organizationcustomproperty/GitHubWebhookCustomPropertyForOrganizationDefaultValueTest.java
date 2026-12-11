@@ -51,7 +51,9 @@ class GitHubWebhookCustomPropertyForOrganizationDefaultValueTest {
         final Throwable thrown = catchThrowable(
                 () -> new GitHubWebhookCustomPropertyForOrganizationDefaultValue.Texts(Arrays.asList("a", null)));
 
-        assertThat(thrown).isInstanceOf(NullPointerException.class);
+        assertThat(thrown)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("must not contain null elements");
     }
 
     @Test

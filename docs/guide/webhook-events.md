@@ -1,6 +1,6 @@
 # Supported webhook events
 
-314 events in 88 families. Generated from the events table; do not edit.
+315 events in 89 families. Generated from the events table; do not edit.
 
 | `X-GitHub-Event` | Selector value | Type | GitHub.com | Enterprise Cloud | Enterprise Server |
 |---|---|---|---|---|---|
@@ -279,6 +279,7 @@
 | `secret_scanning_alert` | `unassigned` | `GitHubWebhookSecretScanningAlertUnassignedEvent` | yes | yes | yes |
 | `secret_scanning_alert` | `validated` | `GitHubWebhookSecretScanningAlertValidatedEvent` | yes | yes | yes |
 | `secret_scanning_alert_location` | `created` | `GitHubWebhookSecretScanningAlertLocationCreatedEvent` | yes | yes | yes |
+| `secret_scanning_custom_pattern` | `bulk_dry_run_completed` | `GitHubWebhookSecretScanningCustomPatternBulkDryRunCompletedEvent` | yes | yes | - |
 | `secret_scanning_public_monitoring_alert` | `created` | `GitHubWebhookSecretScanningPublicMonitoringAlertCreatedEvent` | - | yes | - |
 | `secret_scanning_public_monitoring_alert` | `dismissed` | `GitHubWebhookSecretScanningPublicMonitoringAlertDismissedEvent` | - | yes | - |
 | `secret_scanning_public_monitoring_alert` | `reopened` | `GitHubWebhookSecretScanningPublicMonitoringAlertReopenedEvent` | - | yes | - |
