@@ -57,7 +57,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     exports io.github.piotr_janczukowicz.github.webhook.organizationcustomproperty;
     exports io.github.piotr_janczukowicz.github.webhook.organizationcustompropertyvalues;
     exports io.github.piotr_janczukowicz.github.webhook.orgblock;
-    exports io.github.piotr_janczukowicz.github.webhook.packageevents;
+    exports io.github.piotr_janczukowicz.github.webhook.package_;
     exports io.github.piotr_janczukowicz.github.webhook.pagebuild;
     exports io.github.piotr_janczukowicz.github.webhook.personalaccesstokenrequest;
     exports io.github.piotr_janczukowicz.github.webhook.ping;
@@ -67,7 +67,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     exports io.github.piotr_janczukowicz.github.webhook.projectsv2;
     exports io.github.piotr_janczukowicz.github.webhook.projectsv2item;
     exports io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate;
-    exports io.github.piotr_janczukowicz.github.webhook.publicevents;
+    exports io.github.piotr_janczukowicz.github.webhook.public_;
     exports io.github.piotr_janczukowicz.github.webhook.pullrequest;
     exports io.github.piotr_janczukowicz.github.webhook.pullrequestreview;
     exports io.github.piotr_janczukowicz.github.webhook.pullrequestreviewcomment;
@@ -244,7 +244,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     opens io.github.piotr_janczukowicz.github.webhook.orgblock to
             tools.jackson.databind,
             common.util;
-    opens io.github.piotr_janczukowicz.github.webhook.packageevents to
+    opens io.github.piotr_janczukowicz.github.webhook.package_ to
             tools.jackson.databind,
             common.util;
     opens io.github.piotr_janczukowicz.github.webhook.pagebuild to
@@ -274,7 +274,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     opens io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate to
             tools.jackson.databind,
             common.util;
-    opens io.github.piotr_janczukowicz.github.webhook.publicevents to
+    opens io.github.piotr_janczukowicz.github.webhook.public_ to
             tools.jackson.databind,
             common.util;
     opens io.github.piotr_janczukowicz.github.webhook.pullrequest to
