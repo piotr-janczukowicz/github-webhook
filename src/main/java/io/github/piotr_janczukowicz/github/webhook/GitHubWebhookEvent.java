@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.github.webhook.cachesync.GitHubWebhookCacheS
 import io.github.piotr_janczukowicz.github.webhook.checkrun.GitHubWebhookCheckRunEvent;
 import io.github.piotr_janczukowicz.github.webhook.checksuite.GitHubWebhookCheckSuiteEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentEvent;
 import io.github.piotr_janczukowicz.github.webhook.create.GitHubWebhookCreateEvent;
 import io.github.piotr_janczukowicz.github.webhook.customproperty.GitHubWebhookCustomPropertyEvent;
@@ -47,7 +48,7 @@ import io.github.piotr_janczukowicz.github.webhook.organization.GitHubWebhookOrg
 import io.github.piotr_janczukowicz.github.webhook.organizationcustomproperty.GitHubWebhookOrganizationCustomPropertyEvent;
 import io.github.piotr_janczukowicz.github.webhook.organizationcustompropertyvalues.GitHubWebhookOrganizationCustomPropertyValuesEvent;
 import io.github.piotr_janczukowicz.github.webhook.orgblock.GitHubWebhookOrgBlockEvent;
-import io.github.piotr_janczukowicz.github.webhook.packageevents.GitHubWebhookPackageEvent;
+import io.github.piotr_janczukowicz.github.webhook.package_.GitHubWebhookPackageEvent;
 import io.github.piotr_janczukowicz.github.webhook.pagebuild.GitHubWebhookPageBuildEvent;
 import io.github.piotr_janczukowicz.github.webhook.personalaccesstokenrequest.GitHubWebhookPersonalAccessTokenRequestEvent;
 import io.github.piotr_janczukowicz.github.webhook.ping.GitHubWebhookPingEvent;
@@ -57,7 +58,7 @@ import io.github.piotr_janczukowicz.github.webhook.projectcolumn.GitHubWebhookPr
 import io.github.piotr_janczukowicz.github.webhook.projectsv2.GitHubWebhookProjectsV2Event;
 import io.github.piotr_janczukowicz.github.webhook.projectsv2item.GitHubWebhookProjectsV2ItemEvent;
 import io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate.GitHubWebhookProjectsV2StatusUpdateEvent;
-import io.github.piotr_janczukowicz.github.webhook.publicevents.GitHubWebhookPublicEvent;
+import io.github.piotr_janczukowicz.github.webhook.public_.GitHubWebhookPublicEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequest.GitHubWebhookPullRequestEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequestreview.GitHubWebhookPullRequestReviewEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequestreviewcomment.GitHubWebhookPullRequestReviewCommentEvent;
@@ -98,6 +99,7 @@ public sealed interface GitHubWebhookEvent
                 GitHubWebhookCheckRunEvent,
                 GitHubWebhookCheckSuiteEvent,
                 GitHubWebhookCodeScanningAlertEvent,
+                GitHubWebhookCodeScanningAnalysisEvent,
                 GitHubWebhookCommitCommentEvent,
                 GitHubWebhookCreateEvent,
                 GitHubWebhookCustomPropertyEvent,

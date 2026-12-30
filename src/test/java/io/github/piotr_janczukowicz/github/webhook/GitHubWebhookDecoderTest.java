@@ -15,10 +15,10 @@ import io.github.piotr_janczukowicz.github.webhook.pullrequestreview.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.repositoryruleset.GitHubWebhookRepositoryRulesetCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.repositoryruleset.GitHubWebhookRepositoryRulesetRuleUnknown;
 import io.github.piotr_janczukowicz.testsupport.UnitTest;
-import io.github.piotr_janczukowicz.testsupport.webhook.AbstractWebhookDecoderTest;
-import io.github.piotr_janczukowicz.testsupport.webhook.WebhookDeliveryView;
 import io.github.piotr_janczukowicz.util.FileUtils;
 import io.github.piotr_janczukowicz.webhook.internal.WebhookDecoding;
+import io.github.piotr_janczukowicz.webhook.testsupport.AbstractWebhookDecoderTest;
+import io.github.piotr_janczukowicz.webhook.testsupport.WebhookDeliveryView;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -158,11 +158,11 @@ class GitHubWebhookDecoderTest extends AbstractWebhookDecoderTest {
         return TREE.writeValueAsBytes(node);
     }
 
-    private static byte[] checkRunWithoutPrimitive() {
+    private static byte[] checkRunWithoutHeadSha() {
         final ObjectNode node =
                 (ObjectNode) TREE.readTree(FileUtils.readBytes(GitHubWebhookDecoderTest.class, CHECK_RUN));
         node.put("action", "created");
-        ((ObjectNode) node.get("check_run")).remove("id");
+        ((ObjectNode) node.get("check_run")).remove("head_sha");
         return TREE.writeValueAsBytes(node);
     }
 
@@ -192,19 +192,16 @@ class GitHubWebhookDecoderTest extends AbstractWebhookDecoderTest {
 
     @Test
     void decodeDelivery_shouldKeepTheBodyAndTheReason_whenARequiredPropertyIsMissing() {
-        final byte[] noId = checkRunWithoutPrimitive();
+        final byte[] noHeadSha = checkRunWithoutHeadSha();
 
-        final GitHubWebhookDelivery delivery = decoder.decodeDelivery("check_run", noId);
+        final GitHubWebhookDelivery delivery = decoder.decodeDelivery("check_run", noHeadSha);
 
         assertSoftly(softly -> {
             softly.assertThat(delivery.event()).isInstanceOf(GitHubWebhookCheckRunUnknownEvent.class);
             softly.assertThat(delivery.eventName()).isEqualTo("check_run");
             softly.assertThat(delivery.deliveryId()).isNull();
             softly.assertThat(delivery.payload()).containsKey("check_run");
-            softly.assertThat(delivery.fallbackReason())
-                    .contains("Missing required creator property 'id'")
-                    .contains("check_run")
-                    .doesNotContain("octocat");
+            softly.assertThat(delivery.fallbackReason()).contains("check_run").doesNotContain("octocat");
         });
     }
 

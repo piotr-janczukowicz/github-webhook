@@ -8,6 +8,7 @@ public enum GitHubWebhookSecretScanningScanCompletedType {
     BACKFILL("backfill"),
     CUSTOM_PATTERN_BACKFILL("custom-pattern-backfill"),
     PATTERN_VERSION_BACKFILL("pattern-version-backfill"),
+    GENERIC_SECRETS_BACKFILL("generic-secrets-backfill"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitHubWebhookSecretScanningScanCompletedType> VALUE_INDEX =

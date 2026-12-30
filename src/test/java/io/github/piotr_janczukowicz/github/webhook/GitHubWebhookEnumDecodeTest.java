@@ -18,6 +18,7 @@ import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertFixedAlertState;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedAlertDismissedReason;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedByUserAlertState;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsActions;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsOrganizationCopilotRequests;
 import io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppPermissionsOrganizationProjects;
@@ -277,6 +278,11 @@ class GitHubWebhookEnumDecodeTest extends BaseMappingTest {
                         GitHubWebhookCodeScanningAlertReopenedByUserAlertState.class,
                         "\"__unknown__\"",
                         GitHubWebhookCodeScanningAlertReopenedByUserAlertState.UNRECOGNIZED),
+                Arguments.of(
+                        "io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion",
+                        GitHubWebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion.class,
+                        "\"__unknown__\"",
+                        GitHubWebhookCodeScanningAnalysisCompletedCodeScanningAnalysisConclusion.UNRECOGNIZED),
                 Arguments.of(
                         "io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppEvent",
                         io.github.piotr_janczukowicz.github.webhook.common.GitHubWebhookAppEvent.class,

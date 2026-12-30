@@ -31,6 +31,8 @@ import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisCompletedEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.create.GitHubWebhookCreateEvent;
@@ -207,9 +209,9 @@ import io.github.piotr_janczukowicz.github.webhook.organizationcustompropertyval
 import io.github.piotr_janczukowicz.github.webhook.orgblock.GitHubWebhookOrgBlockBlockedEvent;
 import io.github.piotr_janczukowicz.github.webhook.orgblock.GitHubWebhookOrgBlockUnblockedEvent;
 import io.github.piotr_janczukowicz.github.webhook.orgblock.GitHubWebhookOrgBlockUnknownEvent;
-import io.github.piotr_janczukowicz.github.webhook.packageevents.GitHubWebhookPackagePublishedEvent;
-import io.github.piotr_janczukowicz.github.webhook.packageevents.GitHubWebhookPackageUnknownEvent;
-import io.github.piotr_janczukowicz.github.webhook.packageevents.GitHubWebhookPackageUpdatedEvent;
+import io.github.piotr_janczukowicz.github.webhook.package_.GitHubWebhookPackagePublishedEvent;
+import io.github.piotr_janczukowicz.github.webhook.package_.GitHubWebhookPackageUnknownEvent;
+import io.github.piotr_janczukowicz.github.webhook.package_.GitHubWebhookPackageUpdatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.pagebuild.GitHubWebhookPageBuildEvent;
 import io.github.piotr_janczukowicz.github.webhook.personalaccesstokenrequest.GitHubWebhookPersonalAccessTokenRequestApprovedEvent;
 import io.github.piotr_janczukowicz.github.webhook.personalaccesstokenrequest.GitHubWebhookPersonalAccessTokenRequestCancelledEvent;
@@ -252,7 +254,7 @@ import io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate.GitHub
 import io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate.GitHubWebhookProjectsV2StatusUpdateDeletedEvent;
 import io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate.GitHubWebhookProjectsV2StatusUpdateEditedEvent;
 import io.github.piotr_janczukowicz.github.webhook.projectsv2statusupdate.GitHubWebhookProjectsV2StatusUpdateUnknownEvent;
-import io.github.piotr_janczukowicz.github.webhook.publicevents.GitHubWebhookPublicEvent;
+import io.github.piotr_janczukowicz.github.webhook.public_.GitHubWebhookPublicEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequest.GitHubWebhookPullRequestAssignedEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequest.GitHubWebhookPullRequestAutoMergeDisabledEvent;
 import io.github.piotr_janczukowicz.github.webhook.pullrequest.GitHubWebhookPullRequestAutoMergeEnabledEvent;
@@ -498,6 +500,12 @@ final class GitHubWebhookFamilies {
                                             "updated_assignment",
                                             GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent.class)),
                             GitHubWebhookCodeScanningAlertUnknownEvent::new)),
+            Map.entry(
+                    "code_scanning_analysis",
+                    WebhookFamily.<GitHubWebhookEvent>selected(
+                            ACTION,
+                            Map.ofEntries(Map.entry(COMPLETED, GitHubWebhookCodeScanningAnalysisCompletedEvent.class)),
+                            GitHubWebhookCodeScanningAnalysisUnknownEvent::new)),
             Map.entry(
                     "commit_comment",
                     WebhookFamily.<GitHubWebhookEvent>selected(
