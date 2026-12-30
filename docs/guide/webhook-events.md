@@ -1,6 +1,6 @@
 # Supported webhook events
 
-315 events in 89 families. Generated from the events table; do not edit.
+316 events in 90 families. Generated from the events table; do not edit.
 
 | `X-GitHub-Event` | Selector value | Type | GitHub.com | Enterprise Cloud | Enterprise Server |
 |---|---|---|---|---|---|
@@ -29,6 +29,7 @@
 | `code_scanning_alert` | `reopened` | `GitHubWebhookCodeScanningAlertReopenedEvent` | yes | yes | yes |
 | `code_scanning_alert` | `reopened_by_user` | `GitHubWebhookCodeScanningAlertReopenedByUserEvent` | yes | yes | yes |
 | `code_scanning_alert` | `updated_assignment` | `GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent` | yes | yes | yes |
+| `code_scanning_analysis` | `completed` | `GitHubWebhookCodeScanningAnalysisCompletedEvent` | yes | yes | - |
 | `commit_comment` | `created` | `GitHubWebhookCommitCommentCreatedEvent` | yes | yes | yes |
 | `create` |  | `GitHubWebhookCreateEvent` | yes | yes | yes |
 | `custom_property_values` | `updated` | `GitHubWebhookCustomPropertyValuesUpdatedEvent` | yes | yes | yes |

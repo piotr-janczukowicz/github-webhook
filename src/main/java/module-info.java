@@ -16,6 +16,7 @@ module io.github.piotr_janczukowicz.githubwebhook {
     exports io.github.piotr_janczukowicz.github.webhook.checkrun;
     exports io.github.piotr_janczukowicz.github.webhook.checksuite;
     exports io.github.piotr_janczukowicz.github.webhook.codescanningalert;
+    exports io.github.piotr_janczukowicz.github.webhook.codescanninganalysis;
     exports io.github.piotr_janczukowicz.github.webhook.commitcomment;
     exports io.github.piotr_janczukowicz.github.webhook.common;
     exports io.github.piotr_janczukowicz.github.webhook.create;
@@ -119,6 +120,9 @@ module io.github.piotr_janczukowicz.githubwebhook {
             tools.jackson.databind,
             common.util;
     opens io.github.piotr_janczukowicz.github.webhook.codescanningalert to
+            tools.jackson.databind,
+            common.util;
+    opens io.github.piotr_janczukowicz.github.webhook.codescanninganalysis to
             tools.jackson.databind,
             common.util;
     opens io.github.piotr_janczukowicz.github.webhook.commitcomment to

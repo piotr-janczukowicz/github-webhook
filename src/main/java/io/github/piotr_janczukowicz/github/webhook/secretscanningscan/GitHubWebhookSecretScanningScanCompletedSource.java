@@ -10,6 +10,7 @@ public enum GitHubWebhookSecretScanningScanCompletedSource {
     PULL_REQUESTS("pull-requests"),
     DISCUSSIONS("discussions"),
     WIKI("wiki"),
+    MIXED("mixed"),
     UNRECOGNIZED("unrecognized");
 
     private static final EnumUtils.ValueIndex<GitHubWebhookSecretScanningScanCompletedSource> VALUE_INDEX =

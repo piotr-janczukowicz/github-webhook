@@ -7,6 +7,7 @@ import io.github.piotr_janczukowicz.github.webhook.cachesync.GitHubWebhookCacheS
 import io.github.piotr_janczukowicz.github.webhook.checkrun.GitHubWebhookCheckRunEvent;
 import io.github.piotr_janczukowicz.github.webhook.checksuite.GitHubWebhookCheckSuiteEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentEvent;
 import io.github.piotr_janczukowicz.github.webhook.create.GitHubWebhookCreateEvent;
 import io.github.piotr_janczukowicz.github.webhook.customproperty.GitHubWebhookCustomPropertyEvent;
@@ -98,6 +99,7 @@ public sealed interface GitHubWebhookEvent
                 GitHubWebhookCheckRunEvent,
                 GitHubWebhookCheckSuiteEvent,
                 GitHubWebhookCodeScanningAlertEvent,
+                GitHubWebhookCodeScanningAnalysisEvent,
                 GitHubWebhookCommitCommentEvent,
                 GitHubWebhookCreateEvent,
                 GitHubWebhookCustomPropertyEvent,

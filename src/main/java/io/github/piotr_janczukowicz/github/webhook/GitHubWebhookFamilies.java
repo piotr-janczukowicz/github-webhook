@@ -31,6 +31,8 @@ import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebho
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertReopenedEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.codescanningalert.GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisCompletedEvent;
+import io.github.piotr_janczukowicz.github.webhook.codescanninganalysis.GitHubWebhookCodeScanningAnalysisUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentCreatedEvent;
 import io.github.piotr_janczukowicz.github.webhook.commitcomment.GitHubWebhookCommitCommentUnknownEvent;
 import io.github.piotr_janczukowicz.github.webhook.create.GitHubWebhookCreateEvent;
@@ -498,6 +500,12 @@ final class GitHubWebhookFamilies {
                                             "updated_assignment",
                                             GitHubWebhookCodeScanningAlertUpdatedAssignmentEvent.class)),
                             GitHubWebhookCodeScanningAlertUnknownEvent::new)),
+            Map.entry(
+                    "code_scanning_analysis",
+                    WebhookFamily.<GitHubWebhookEvent>selected(
+                            ACTION,
+                            Map.ofEntries(Map.entry(COMPLETED, GitHubWebhookCodeScanningAnalysisCompletedEvent.class)),
+                            GitHubWebhookCodeScanningAnalysisUnknownEvent::new)),
             Map.entry(
                     "commit_comment",
                     WebhookFamily.<GitHubWebhookEvent>selected(
